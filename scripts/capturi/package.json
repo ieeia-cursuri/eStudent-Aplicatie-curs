@@ -1,0 +1,9 @@
+{
+  "name": "capturi",
+  "private": true,
+  "description": "Instrumentul autorului pentru capturile de ecran si diagramele din lectii (nu face parte din curs)",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

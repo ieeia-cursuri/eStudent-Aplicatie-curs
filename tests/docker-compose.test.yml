@@ -1,0 +1,28 @@
+# Server PostgreSQL separat, folosit DOAR de teste (containerul estudent-app-test).
+# Se initializeaza exact ca baza de lucru (scripturile din sql/), dar tine datele
+# in memorie (tmpfs): la fiecare rulare a testelor baza porneste de la zero,
+# iar baza voastra de lucru (estudent-app-db) nu este atinsa.
+name: estudent-app-test
+
+services:
+  db:
+    image: postgres:18
+    container_name: estudent-app-test
+    environment:
+      POSTGRES_DB: estudent
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      TZ: Europe/Bucharest
+    command: ["postgres", "-c", "timezone=Europe/Bucharest"]
+    ports:
+      - "127.0.0.1:${TEST_DB_PORT:-55440}:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    volumes:
+      - ../sql:/docker-entrypoint-initdb.d:ro
+      - ./:/teste:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "estudent"]
+      interval: 2s
+      timeout: 3s
+      retries: 60

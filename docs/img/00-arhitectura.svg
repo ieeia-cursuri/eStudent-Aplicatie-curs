@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<rect width="980" height="330" fill="#ffffff"/>
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F3864"/></marker></defs>
+<rect x="20" y="40" width="250" height="230" rx="10" fill="#EAF0F8" stroke="#2F5496" stroke-width="1.5"/>
+<text x="145" y="68" text-anchor="middle" font-weight="bold" font-size="15" fill="#1F3864">Browserul</text>
+<text x="145" y="90" text-anchor="middle" fill="#333">interfața: web/ (React + Vite)</text>
+<rect x="45" y="108" width="200" height="40" rx="6" fill="#fff" stroke="#9AA9C3"/><text x="145" y="133" text-anchor="middle">pagini și componente React</text>
+<rect x="45" y="160" width="200" height="40" rx="6" fill="#fff" stroke="#9AA9C3"/><text x="145" y="185" text-anchor="middle">cereri fetch → /api/...</text>
+<text x="145" y="230" text-anchor="middle" fill="#555" font-size="12">dezvoltare: http://localhost:5173</text>
+<text x="145" y="248" text-anchor="middle" fill="#555" font-size="12">(serverul Vite)</text>
+<rect x="365" y="40" width="300" height="230" rx="10" fill="#E6F4F1" stroke="#00695C" stroke-width="1.5"/>
+<text x="515" y="68" text-anchor="middle" font-weight="bold" font-size="15" fill="#00695C">Serverul</text>
+<text x="515" y="90" text-anchor="middle" fill="#333">api/ (NestJS, Node.js)</text>
+<rect x="390" y="108" width="250" height="36" rx="6" fill="#fff" stroke="#8CC5BA"/><text x="515" y="131" text-anchor="middle">controlere: rutele HTTP</text>
+<rect x="390" y="152" width="250" height="36" rx="6" fill="#fff" stroke="#8CC5BA"/><text x="515" y="175" text-anchor="middle">servicii: regulile aplicației</text>
+<rect x="390" y="196" width="250" height="36" rx="6" fill="#fff" stroke="#8CC5BA"/><text x="515" y="219" text-anchor="middle">Prisma: accesul la baza de date</text>
+<text x="515" y="256" text-anchor="middle" fill="#555" font-size="12">http://localhost:3000/api</text>
+<rect x="760" y="40" width="200" height="230" rx="10" fill="#F6F0EC" stroke="#5D4037" stroke-width="1.5"/>
+<text x="860" y="68" text-anchor="middle" font-weight="bold" font-size="15" fill="#5D4037">Baza de date</text>
+<text x="860" y="90" text-anchor="middle" fill="#333">PostgreSQL 18</text>
+<text x="860" y="108" text-anchor="middle" fill="#333">în Docker</text>
+<rect x="785" y="125" width="150" height="70" rx="8" fill="#fff" stroke="#BCAAA4"/>
+<text x="860" y="150" text-anchor="middle" font-weight="bold">estudent</text>
+<text x="860" y="170" text-anchor="middle" font-size="12">9 tabele, date de lucru</text>
+<text x="860" y="186" text-anchor="middle" font-size="12">(scripturile din sql/)</text>
+<text x="860" y="230" text-anchor="middle" fill="#555" font-size="12">container estudent-app-db</text>
+<text x="860" y="248" text-anchor="middle" fill="#555" font-size="12">port 5440</text>
+<path d="M270,125 H365" stroke="#1F3864" stroke-width="2" marker-end="url(#s)"/>
+<path d="M365,175 H270" stroke="#1F3864" stroke-width="2" marker-end="url(#s)"/>
+<text x="317" y="115" text-anchor="middle" font-size="12" fill="#1F3864">cerere HTTP</text>
+<text x="317" y="195" text-anchor="middle" font-size="12" fill="#1F3864">răspuns JSON</text>
+<path d="M665,140 H760" stroke="#1F3864" stroke-width="2" marker-end="url(#s)"/>
+<path d="M760,190 H665" stroke="#1F3864" stroke-width="2" marker-end="url(#s)"/>
+<text x="712" y="130" text-anchor="middle" font-size="12" fill="#1F3864">SQL</text>
+<text x="712" y="210" text-anchor="middle" font-size="12" fill="#1F3864">linii</text>
+<text x="490" y="305" text-anchor="middle" fill="#333" font-size="13">Același limbaj, TypeScript, în browser și pe server. Baza de date nu este accesibilă direct din browser: trece întotdeauna prin server.</text>
+</svg>

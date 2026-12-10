@@ -1,0 +1,28 @@
+# pachetele instalate cu npm si rezultatele compilarii
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+# secretele locale nu se pun in Git (modelul lor este .env.example)
+.env
+# codul generat de "prisma generate"
+api/src/generated/
+# instructiunile pentru asistentii AI adaugate de generatoare (Nest CLI, Prisma)
+api/AGENTS.md
+api/CLAUDE.md
+api/.agents/
+api/.claude/
+api/.windsurf/
+api/skills-lock.json
+# rezultatele testelor Playwright
+test-results/
+playwright-report/
+# fisiere de lucru ale autorului
+.lucru/
+# fisiere temporare Word (cand documentul este deschis)
+~$*.docx
+# editoare si sistem
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

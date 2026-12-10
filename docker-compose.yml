@@ -1,0 +1,42 @@
+# eStudent - serviciile Docker.
+#
+#   docker compose up -d db        porneste baza de date (containerul estudent-app-db)
+#   docker compose ps              starea containerului (healthy = gata de lucru)
+#   docker compose stop            oprire (datele raman in volum)
+#   docker compose down -v         oprire si STERGEREA datelor (baza se recreeaza la urmatoarea pornire)
+#
+# La PRIMA pornire (volum gol), PostgreSQL ruleaza automat, in ordine alfabetica,
+# scripturile din sql/ (montat in /docker-entrypoint-initdb.d): baza se creeaza
+# si se populeaza singura.
+#
+# Portul si parola se pot schimba intr-un fisier .env langa acest fisier
+# (modelul: .env.example). Fara .env se folosesc valorile implicite de laborator.
+name: estudent-app
+
+services:
+  db:
+    image: postgres:18
+    container_name: estudent-app-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: estudent
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}     # doar pentru laboratorul local
+      TZ: Europe/Bucharest
+    command: ["postgres", "-c", "timezone=Europe/Bucharest"]
+    ports:
+      # doar pe calculatorul local (127.0.0.1); alt port: DB_PORT=5441 in fisierul .env
+      - "127.0.0.1:${DB_PORT:-5440}:5432"
+    volumes:
+      - estudent-app-date:/var/lib/postgresql         # datele bazei (persista intre reporniri)
+      - ./sql:/docker-entrypoint-initdb.d:ro          # scripturile rulate la prima pornire
+    healthcheck:
+      # -h 127.0.0.1: serverul temporar din timpul initializarii nu asculta pe TCP,
+      # deci baza este "sanatoasa" doar dupa ce au rulat toate scripturile
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "estudent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+volumes:
+  estudent-app-date:
