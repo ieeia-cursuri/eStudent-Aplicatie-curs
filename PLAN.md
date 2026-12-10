@@ -28,7 +28,7 @@ Nivelul: mediu, pentru studenți aflați la început cu programarea.
 Stare:
 
 - [x] `etapa-00` – Instalarea mediului de lucru și baza de date eStudent
-- [ ] `etapa-01` – Primul server și prima pagină
+- [x] `etapa-01` – Primul server și prima pagină
 - [ ] `etapa-02` – Structura facultății, din baza de date
 - [ ] `etapa-03` – Lista studenților: căutare și paginare
 - [ ] `etapa-04` – Fișa studentului: situația școlară

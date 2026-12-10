@@ -1,0 +1,43 @@
+// Capturile de ecran din lectii: deschide interfata (Vite, http://localhost:5173)
+// in Chrome si salveaza imaginile in docs/img/. Serverul (api) si interfata (web)
+// trebuie sa fie pornite, pe baza de lucru.
+// Utilizare: node scripts/capturi/capturi.mjs <etapa>     (ex. 1)
+import { mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { porneste } from './browser.mjs';
+
+const WEB = process.env.WEB_URL ?? 'http://localhost:5173';
+const IMG = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'docs', 'img');
+mkdirSync(IMG, { recursive: true });
+
+// pentru fiecare etapa: lista capturilor { fisier, pagina, inainte?, latime?, inaltime?, element? }
+const CAPTURI = {
+  1: [
+    { fisier: '01-pagina-start.png', pagina: '/', inaltime: 420 },
+    { fisier: '01-api-stare.png', pagina: '/api/stare', latime: 640, inaltime: 120 },
+  ],
+};
+
+const etapa = Number(process.argv[2]);
+const lista = CAPTURI[etapa];
+if (!lista) throw new Error(`Nu exista capturi pentru etapa ${process.argv[2]}`);
+
+const browser = await porneste();
+for (const c of lista) {
+  const context = await browser.newContext({
+    viewport: { width: c.latime ?? 1200, height: c.inaltime ?? 720 },
+    deviceScaleFactor: 1,
+    locale: 'ro-RO',
+  });
+  const pagina = await context.newPage();
+  if (c.autentificare) await c.autentificare(pagina, WEB);
+  await pagina.goto(WEB + c.pagina, { waitUntil: 'networkidle' });
+  if (c.inainte) await c.inainte(pagina);
+  await pagina.waitForTimeout(300);
+  const tinta = c.element ? pagina.locator(c.element) : pagina;
+  await tinta.screenshot({ path: join(IMG, c.fisier), fullPage: !c.element && c.intreaga });
+  console.log('scris', c.fisier);
+  await context.close();
+}
+await browser.close();

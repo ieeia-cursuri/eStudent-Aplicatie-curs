@@ -19,6 +19,16 @@ docker compose up -d db        # baza de date: containerul estudent-app-db, port
 
 La prima pornire, baza `estudent` se creează și se populează singură din scripturile `sql/`.
 
+Din capitolul 1, serverul și interfața se pornesc în două ferestre separate:
+
+```powershell
+cd api; npm install; npm run start:dev     # serverul: http://localhost:3000/api
+```
+
+```powershell
+cd web; npm install; npm run dev           # interfața: http://localhost:5173
+```
+
 ## Testele
 
 ```powershell
@@ -32,6 +42,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | Etapa | Capitolul |
 |---|---|
 | [`etapa-00`](docs/00-introducere.md) | Introducere: aplicația eStudent și mediul de lucru |
+| [`etapa-01`](docs/01-primul-server-si-prima-pagina.md) | Primul server și prima pagină |
 
 ## Documentul Word
 
