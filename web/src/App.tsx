@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { StudentPage } from './pages/StudentPage.tsx'
 import { StudentsPage } from './pages/StudentsPage.tsx'
 
 // Componenta principala: tabelul rutelor aplicatiei.
@@ -12,6 +13,7 @@ function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="studenti" element={<StudentsPage />} />
+        <Route path="studenti/:id" element={<StudentPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

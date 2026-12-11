@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { getJson, type Page, type StudentRow } from '../api.ts'
 
 const PER_PAGE = 10 // cati studenti afisam pe o pagina
@@ -93,7 +93,9 @@ export function StudentsPage() {
               {data.elemente.map((s, i) => (
                 <tr key={s.pk_student}>
                   <td className="slab">{(page - 1) * PER_PAGE + i + 1}</td>
-                  <td>{s.nume_student}</td>
+                  <td>
+                    <Link to={`/studenti/${s.pk_student}`}>{s.nume_student}</Link>
+                  </td>
                   <td>{s.prenume_student}</td>
                   <td>{s.nr_matricol ?? '–'}</td>
                   <td>{s.email ?? '–'}</td>

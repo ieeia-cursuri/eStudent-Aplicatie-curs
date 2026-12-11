@@ -1,5 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { earnedCredits, weightedAverage } from './average.js';
 
 // O pagina din lista studentilor: elementele si informatiile pentru paginare.
 export interface Page<T> {
@@ -43,6 +44,42 @@ export class StudentsService {
       }),
     ]);
     return { elemente, total, pagina: page, pe_pagina: perPage };
+  }
+
+  // Fisa unui student: datele lui si inscrierile pe ani, fiecare cu grupa si notele.
+  // include = aduce si liniile din tabelele legate (relatiile din schema Prisma).
+  async findOne(id: number) {
+    const student = await this.prisma.studenti.findUnique({
+      where: { pk_student: id },
+      include: {
+        studenti_grupe: {
+          orderBy: { ani_universitari: { cod_an_universitar: 'asc' } },
+          include: {
+            ani_universitari: true,
+            grupe: { include: { specializari: true, ani_studiu: true } },
+            note: {
+              orderBy: [{ discipline: { semestru: 'asc' } }, { discipline: { denumire_disciplina: 'asc' } }],
+              include: { discipline: true },
+            },
+          },
+        },
+      },
+    });
+    if (!student) {
+      // Nest transforma exceptia in raspunsul 404 Not Found
+      throw new NotFoundException(`Studentul ${id} nu exista`);
+    }
+    // pentru fiecare an: media ponderata si creditele obtinute
+    // "...inscriere" copiaza toate campurile inscrierii, apoi adaugam doua campuri noi
+    const inscrieri = student.studenti_grupe.map((inscriere) => {
+      const grades = inscriere.note.map((n) => ({ nota: n.nota, credite: n.discipline.credite }));
+      return {
+        ...inscriere,
+        media_ponderata: weightedAverage(grades),
+        credite_obtinute: earnedCredits(grades),
+      };
+    });
+    return { ...student, studenti_grupe: inscrieri };
   }
 }
 
