@@ -9,6 +9,7 @@ const MENU: { to: string; label: string; roles: readonly Role[] }[] = [
   { to: '/studenti', label: 'Studenți', roles: ['secretariat', 'profesor'] },
   { to: '/inscrieri', label: 'Înscrieri', roles: ['secretariat'] },
   { to: '/catalog', label: 'Catalog', roles: ['secretariat', 'profesor'] },
+  { to: '/rapoarte', label: 'Rapoarte', roles: ['secretariat', 'profesor'] },
   { to: '/situatia-mea', label: 'Situația mea', roles: ['student'] },
 ]
 

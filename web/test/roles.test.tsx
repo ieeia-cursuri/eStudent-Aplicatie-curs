@@ -32,10 +32,10 @@ describe('interfata in functie de rol', () => {
   it('meniul secretariatului, al profesorului si al studentului', () => {
     mockFetch(structure)
     renderAt('/')
-    expect(menuLinks()).toEqual(['Acasă', 'Studenți', 'Înscrieri', 'Catalog'])
+    expect(menuLinks()).toEqual(['Acasă', 'Studenți', 'Înscrieri', 'Catalog', 'Rapoarte'])
     cleanup()
     renderAt('/', PROFESOR)
-    expect(menuLinks()).toEqual(['Acasă', 'Studenți', 'Catalog'])
+    expect(menuLinks()).toEqual(['Acasă', 'Studenți', 'Catalog', 'Rapoarte'])
     cleanup()
     renderAt('/', STUDENT)
     expect(menuLinks()).toEqual(['Acasă', 'Situația mea'])

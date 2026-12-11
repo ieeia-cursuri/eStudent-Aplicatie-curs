@@ -234,3 +234,12 @@ export function enrolStudents(data: EnrolStudents): Promise<{ inscrisi: number }
 export function signIn(nume_utilizator: string, parola: string): Promise<Session> {
   return sendJson<Session>('POST', '/api/autentificare', { nume_utilizator, parola })
 }
+
+// Rapoartele (capitolul 11)
+export interface GroupReport {
+  pk_grupa: number
+  cod_grupa: string
+  studenti: number
+  promovati: number
+  media: number | null
+}

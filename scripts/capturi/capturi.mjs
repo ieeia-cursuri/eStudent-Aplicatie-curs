@@ -199,6 +199,29 @@ const CAPTURI = {
       autentificare,
     },
   ],
+  11: [
+    {
+      fisier: '11-rapoarte.png',
+      pagina: '/rapoarte?an=2',
+      intreaga: true,
+      autentificare: (p, web) => autentificare(p, web, 'profesor'),
+      inainte: async (p) => {
+        await p.locator('svg.recharts-surface').nth(1).waitFor();
+      },
+    },
+    {
+      // eticheta (Tooltip) aparuta deasupra barei notei 8
+      fisier: '11-tooltip.png',
+      pagina: '/rapoarte?an=2',
+      element: '.raport >> nth=0',
+      autentificare: (p, web) => autentificare(p, web, 'profesor'),
+      inainte: async (p) => {
+        const bar = p.locator('.recharts-bar-rectangle').nth(4);
+        await bar.hover();
+        await p.locator('.recharts-tooltip-wrapper').first().waitFor();
+      },
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

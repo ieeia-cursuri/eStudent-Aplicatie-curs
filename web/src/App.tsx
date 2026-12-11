@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { MyRecordPage } from './pages/MyRecordPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { ReportsPage } from './pages/ReportsPage.tsx'
 import { StudentFormPage } from './pages/StudentFormPage.tsx'
 import { StudentPage } from './pages/StudentPage.tsx'
 import { StudentsPage } from './pages/StudentsPage.tsx'
@@ -26,6 +27,7 @@ function App() {
             <Route path="studenti" element={<StudentsPage />} />
             <Route path="studenti/:id" element={<StudentPage />} />
             <Route path="catalog" element={<CatalogPage />} />
+            <Route path="rapoarte" element={<ReportsPage />} />
           </Route>
           <Route element={<RequireAuth roles={['secretariat']} />}>
             <Route path="studenti/nou" element={<StudentFormPage />} />

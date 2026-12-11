@@ -24,7 +24,7 @@ export function HomePage() {
         {hasRole(user, 'student') && (
           <Card title="Situația mea" description="Notele, mediile și creditele mele." to="/situatia-mea" />
         )}
-        <Card title="Rapoarte" description="Medii, promovabilitate, grafice." />
+        {staff && <Card title="Rapoarte" description="Medii, promovabilitate, grafice." to="/rapoarte" />}
       </div>
       <h2 className="sectiune">Structura facultății</h2>
       <FacultyStructure />
