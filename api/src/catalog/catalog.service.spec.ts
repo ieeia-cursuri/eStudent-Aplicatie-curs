@@ -13,10 +13,13 @@ describe('CatalogService.saveGrades', () => {
     discipline: { findUnique: vi.fn() },
     studenti_grupe: { findMany: vi.fn() },
     note: { create: vi.fn(), updateMany: vi.fn(), deleteMany: vi.fn() },
+    // tranzactia simulata (capitolul 8): apeleaza functia primita cu acelasi mock
+    $transaction: vi.fn(),
   };
 
   beforeEach(async () => {
     vi.resetAllMocks();
+    prisma.$transaction.mockImplementation((fn: (tx: typeof prisma) => Promise<unknown>) => fn(prisma));
     // grupa 6403: specializarea 1, anul de studiu 4
     prisma.grupe.findUnique.mockResolvedValue({
       pk_grupa: 5,

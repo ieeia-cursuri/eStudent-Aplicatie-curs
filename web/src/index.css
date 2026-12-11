@@ -468,3 +468,65 @@ select,
   background: #e8f5e9;
   color: var(--verde);
 }
+
+/* inscrierile si fereastra de dialog (capitolul 8) */
+.fundal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.dialog {
+  width: min(560px, 92vw);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.dialog h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.dialog .continut {
+  overflow-y: auto;
+}
+
+.dialog .actiuni {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bife {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bife li label {
+  display: flex;
+  gap: 8px;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--bordura);
+}
+
+button.legatura {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--albastru-deschis);
+  text-decoration: underline;
+}
+
+.comenzi {
+  margin: 0 0 6px;
+  font-size: 14px;
+}

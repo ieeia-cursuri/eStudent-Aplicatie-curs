@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout.tsx'
 import { CatalogPage } from './pages/CatalogPage.tsx'
+import { EnrolmentsPage } from './pages/EnrolmentsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { StudentFormPage } from './pages/StudentFormPage.tsx'
@@ -19,6 +20,7 @@ function App() {
         <Route path="studenti/:id" element={<StudentPage />} />
         <Route path="studenti/:id/modifica" element={<StudentFormPage />} />
         <Route path="catalog" element={<CatalogPage />} />
+        <Route path="inscrieri" element={<EnrolmentsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

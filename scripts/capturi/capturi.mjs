@@ -98,6 +98,55 @@ const CAPTURI = {
       },
     },
   ],
+  8: [
+    { fisier: '08-inscrieri.png', pagina: '/inscrieri?an=2&grupa=5', intreaga: true },
+    {
+      // fereastra de dialog, cu trei studenti bifati
+      fisier: '08-dialog.png',
+      pagina: '/inscrieri?an=3&grupa=3',
+      inaltime: 760,
+      inainte: async (p) => {
+        await p.getByRole('button', { name: 'Înscrie studenți...' }).click();
+        const d = p.getByRole('dialog');
+        for (const nume of [/Andrieș Ioana/, /Bălan Mihai/, /Burlacu Cosmin/]) await d.getByLabel(nume).check();
+      },
+    },
+    {
+      // inscrierea scrie in baza de lucru; autorul sterge apoi inscrierile (vezi lectia 8)
+      fisier: '08-inscriere-reusita.png',
+      pagina: '/inscrieri?an=3&grupa=3',
+      intreaga: true,
+      inainte: async (p) => {
+        await p.getByRole('button', { name: 'Înscrie studenți...' }).click();
+        const d = p.getByRole('dialog');
+        for (const nume of [/Andrieș Ioana/, /Bălan Mihai/, /Burlacu Cosmin/]) await d.getByLabel(nume).check();
+        await d.getByRole('button', { name: 'Înscrie (3)' }).click();
+        await p.getByRole('status').waitFor();
+      },
+    },
+    {
+      // intre deschiderea ferestrei si trimitere, studentul a fost inscris in alta grupa
+      // (simulam a doua secretara cu o cerere fetch); serverul refuza (409)
+      fisier: '08-inscriere-refuzata.png',
+      pagina: '/inscrieri?an=3&grupa=4',
+      inaltime: 760,
+      inainte: async (p) => {
+        await p.getByRole('button', { name: 'Înscrie studenți...' }).click();
+        const d = p.getByRole('dialog');
+        await d.getByLabel(/Burlacu Lucian/).check();
+        await d.getByLabel(/Chiriac Ionuț/).check();
+        await p.evaluate(() =>
+          fetch('/api/inscrieri', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ pk_grupa: 3, pk_an_universitar: 3, studenti: [5] }),
+          }),
+        );
+        await d.getByRole('button', { name: 'Înscrie (2)' }).click();
+        await d.locator('.eroare').waitFor();
+      },
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

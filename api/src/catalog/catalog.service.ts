@@ -70,27 +70,30 @@ export class CatalogService {
 
     const changes = planGradeChanges(current, dto.note);
     const data_examen = new Date(dto.data_examen);
-    for (const c of changes.create) {
-      await this.prisma.note.create({
-        data: {
-          pk_student_grupa: c.pk_student_grupa,
-          pk_disciplina: dto.disciplina,
-          nota: c.nota,
-          data_examen,
-        },
-      });
-    }
-    for (const c of changes.update) {
-      await this.prisma.note.updateMany({
-        where: { pk_student_grupa: c.pk_student_grupa, pk_disciplina: dto.disciplina },
-        data: { nota: c.nota, data_examen },
-      });
-    }
-    if (changes.remove.length > 0) {
-      await this.prisma.note.deleteMany({
-        where: { pk_student_grupa: { in: changes.remove }, pk_disciplina: dto.disciplina },
-      });
-    }
+    // toate scrierile intr-o tranzactie (capitolul 8): se salveaza toate notele sau niciuna
+    await this.prisma.$transaction(async (tx) => {
+      for (const c of changes.create) {
+        await tx.note.create({
+          data: {
+            pk_student_grupa: c.pk_student_grupa,
+            pk_disciplina: dto.disciplina,
+            nota: c.nota,
+            data_examen,
+          },
+        });
+      }
+      for (const c of changes.update) {
+        await tx.note.updateMany({
+          where: { pk_student_grupa: c.pk_student_grupa, pk_disciplina: dto.disciplina },
+          data: { nota: c.nota, data_examen },
+        });
+      }
+      if (changes.remove.length > 0) {
+        await tx.note.deleteMany({
+          where: { pk_student_grupa: { in: changes.remove }, pk_disciplina: dto.disciplina },
+        });
+      }
+    });
     return {
       adaugate: changes.create.length,
       modificate: changes.update.length,
