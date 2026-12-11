@@ -1,0 +1,54 @@
+# Capitolul 14: toata aplicatia, pentru testele end-to-end (proiectul Compose estudent-app-e2e).
+# Aceleasi imagini ca in docker-compose.yml (capitolul 13), dar cu o baza de date NOUA, tinuta
+# in memorie (tmpfs): testele pot adauga studenti si note, iar baza voastra de lucru ramane neatinsa.
+# Pornirea si oprirea le fac global-setup.ts si global-teardown.ts.
+name: estudent-app-e2e
+
+services:
+  db:
+    image: postgres:18
+    container_name: estudent-app-e2e-db
+    environment:
+      POSTGRES_DB: estudent
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      TZ: Europe/Bucharest
+    command: ["postgres", "-c", "timezone=Europe/Bucharest"]
+    tmpfs:
+      - /var/lib/postgresql
+    volumes:
+      - ../sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "estudent"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  api:
+    build: ../api
+    image: estudent-app-api
+    container_name: estudent-app-e2e-api
+    environment:
+      DATABASE_URL: postgresql://estudent_app:estudent_app_parola@db:5432/estudent
+      JWT_SECRET: cheie-doar-pentru-testele-end-to-end-0123456789
+      TZ: Europe/Bucharest
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/stare/baza').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+
+  web:
+    build: ../web
+    image: estudent-app-web
+    container_name: estudent-app-e2e-web
+    ports:
+      - "127.0.0.1:${E2E_PORT:-8089}:80"
+    depends_on:
+      api:
+        condition: service_healthy

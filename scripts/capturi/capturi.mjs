@@ -272,6 +272,32 @@ const CAPTURI = {
     // interfata din "npm run dev": antetul cu eticheta VITE_MEDIU
     { fisier: '13-dezvoltare.png', pagina: '/', element: '.antet', autentificare },
   ],
+  14: [
+    {
+      // a sasea incercare gresita pentru acelasi cont, in mai putin de un minut: 429
+      fisier: '14-limita.png',
+      pagina: '/login',
+      inaltime: 460,
+      inainte: async (p) => {
+        await p.getByLabel('Nume de utilizator').fill('atacator');
+        for (let i = 1; i <= 6; i++) {
+          await p.getByLabel('Parola').fill('parola-' + i);
+          await p.getByRole('button', { name: 'Intră în aplicație' }).click();
+          await p.getByRole('alert').waitFor();
+          await p.waitForTimeout(150);
+        }
+        await p.getByText('Prea multe').waitFor();
+        await p.evaluate(() => window.scrollTo(0, 0));
+      },
+    },
+    {
+      // raportul HTML al ultimei rulari a testelor end-to-end (e2e/playwright-report)
+      fisier: '14-raport-e2e.png',
+      web: new URL('../../e2e/playwright-report', import.meta.url).href,
+      pagina: '/index.html',
+      intreaga: true,
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

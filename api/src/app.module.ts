@@ -1,5 +1,6 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { SecurityHeadersMiddleware } from './common/security-headers.middleware.js';
 import { validateEnvironment } from './config/environment.js';
 import { EnrolmentsModule } from './enrolments/enrolments.module.js';
 import { FacultyModule } from './faculty/faculty.module.js';
@@ -26,4 +27,9 @@ import { StudentsModule } from './students/students.module.js';
     ReportsModule,
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  // capitolul 14: middleware-ul se inregistreaza in modul, cu rutele la care se aplica ('*path' = toate)
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(SecurityHeadersMiddleware).forRoutes('*path');
+  }
+}

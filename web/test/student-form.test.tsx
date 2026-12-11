@@ -92,3 +92,18 @@ describe('formularul Modifica', () => {
     expect(link.getAttribute('href')).toBe('/studenti/21/modifica')
   })
 })
+
+// Capitolul 14: accesibilitatea formularului. Numele accesibil al unui camp este cel citit de un
+// cititor de ecran (si folosit de getByRole); steluta este ascunsa (aria-hidden), iar campurile
+// obligatorii au atributul required.
+describe('formularul este accesibil', () => {
+  it('campurile obligatorii: numele fara steluta, cu required', () => {
+    mockFetch({})
+    renderAt('/studenti/nou')
+    const nume = screen.getByRole('textbox', { name: 'Nume' }) as HTMLInputElement
+    const prenume = screen.getByRole('textbox', { name: 'Prenume' }) as HTMLInputElement
+    expect(nume.required).toBe(true)
+    expect(prenume.required).toBe(true)
+    expect((screen.getByRole('textbox', { name: 'Email' }) as HTMLInputElement).required).toBe(false)
+  })
+})

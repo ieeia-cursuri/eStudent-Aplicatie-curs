@@ -55,6 +55,14 @@ node tests/ruleaza.mjs
 
 Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440), rulează toate testele etapei și oprește baza de test.
 
+Din capitolul 14, testele end-to-end (Playwright, în browser, cu toată aplicația pornită din Docker pe portul 8089) rulează la cerere:
+
+```powershell
+cd e2e; npm install; npx playwright install chromium; npm test
+```
+
+sau `node tests/ruleaza.mjs --e2e`. Cu `$env:E2E_BROWSER = 'msedge'` se folosește Edge-ul instalat, fără descărcarea Chromium.
+
 ## Cuprinsul
 
 | Etapa | Capitolul |
@@ -73,6 +81,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | [`etapa-11`](docs/11-rapoarte.md) | Rapoarte și grafice |
 | [`etapa-12`](docs/12-import-export.md) | Importul și exportul datelor |
 | [`etapa-13`](docs/13-docker.md) | Configurarea și livrarea cu Docker |
+| [`etapa-14`](docs/14-securitate-e2e.md) | Securitate și testarea end-to-end |
 
 ## Documentul Word
 

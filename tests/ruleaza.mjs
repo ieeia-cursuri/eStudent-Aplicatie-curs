@@ -5,9 +5,10 @@
 //      creata din scripturile sql/ exact ca baza de lucru, si ruleaza tests/db/*.sql;
 //   3. pentru fiecare aplicatie (api/, web/) care exista: instaleaza pachetele
 //      (daca lipsesc) si ruleaza "npm test";
-//   4. opreste si sterge baza de test.
+//   4. opreste si sterge baza de test;
+//   5. cu --e2e (capitolul 14): testele end-to-end din e2e/ (Playwright, aplicatia din Docker).
 // Utilizare (din radacina proiectului):
-//   node tests/ruleaza.mjs [--pastreaza-baza]
+//   node tests/ruleaza.mjs [--pastreaza-baza] [--e2e]
 // Necesita: Node.js 24 si Docker pornit.
 // =====================================================================
 import { spawnSync } from 'node:child_process';
@@ -19,6 +20,7 @@ const radacina = join(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(radacina);
 
 const PASTREAZA = process.argv.includes('--pastreaza-baza');
+const E2E = process.argv.includes('--e2e');
 const PORT = process.env.TEST_DB_PORT ?? '55440';
 const PE_WINDOWS = process.platform === 'win32';
 const COMPOSE = ['compose', '-f', 'tests/docker-compose.test.yml'];
@@ -105,6 +107,26 @@ try {
   }
 } finally {
   if (!PASTREAZA) ruleaza('docker', [...COMPOSE, 'down']);
+}
+
+// 5. testele end-to-end ---------------------------------------------
+// Construiesc imaginile Docker si pornesc toata aplicatia (cateva minute), deci doar la cerere.
+if (existsSync('e2e/package.json')) {
+  console.log('Testele end-to-end (e2e/):');
+  if (!E2E) {
+    console.log('  [--]   nerulate (node tests/ruleaza.mjs --e2e)');
+  } else {
+    if (process.env.CI || !existsSync('e2e/node_modules')) {
+      const inst = ruleaza('npm', ['ci', '--no-audit', '--no-fund'], { cwd: 'e2e' });
+      rezultat(inst.ok, 'npm ci', inst.iesire);
+    }
+    const r = ruleaza('npm', ['test', '--', '--reporter=line'], { cwd: 'e2e' });
+    rezultat(r.ok, 'npm test', r.iesire);
+    if (r.ok) {
+      const rez = r.iesire.split('\n').filter((l) => /^\s*\d+ (passed|failed|skipped|flaky)/.test(l));
+      rez.forEach((l) => console.log('         ' + l.replace(/\x1b\[[0-9;]*m/g, '').trim()));
+    }
+  }
 }
 
 if (esecuri === 0) {

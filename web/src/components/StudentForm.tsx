@@ -36,13 +36,19 @@ export function StudentForm({ initialValues, saving, errors, onSave, onCancel }:
       )}
       {/* noValidate: regulile sunt verificate de server, intr-un singur loc */}
       <form className="formular" onSubmit={onSubmit} noValidate>
+        {/* capitolul 14: steluta se vede, dar nu face parte din numele campului (aria-hidden): un cititor
+            de ecran spune "Nume, obligatoriu" (din atributul required), nu "Nume steluta" */}
         <label>
-          Nume *
-          <input name="nume_student" value={values.nume_student} onChange={onChange} />
+          <span>
+            Nume <span aria-hidden="true">*</span>
+          </span>
+          <input name="nume_student" value={values.nume_student} onChange={onChange} required />
         </label>
         <label>
-          Prenume *
-          <input name="prenume_student" value={values.prenume_student} onChange={onChange} />
+          <span>
+            Prenume <span aria-hidden="true">*</span>
+          </span>
+          <input name="prenume_student" value={values.prenume_student} onChange={onChange} required />
         </label>
         <label>
           Număr matricol
