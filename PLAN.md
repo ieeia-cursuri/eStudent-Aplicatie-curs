@@ -48,7 +48,7 @@ Stare:
 Deciziile marcate cu **(de confirmat)** așteaptă confirmarea titularului.
 
 1. **Numele repo-ului:** `ieeia-cursuri/eStudent-Aplicatie-curs`, la fel ca folderul local.
-2. **Publicarea (de confirmat):** lucrul s-a făcut **numai local**: `git init`, câte un commit și un tag adnotat `etapa-NN` pentru fiecare etapă. Repository-ul GitHub, push-ul, release-urile și catalogul (`_catalog`) se fac doar după confirmarea titularului, cu pașii din `../CLAUDE.md`.
+2. **Publicarea (confirmată pe 11.12.2026):** cursul s-a construit local (câte un commit și un tag adnotat `etapa-NN` pe etapă), apoi, după confirmarea titularului, s-a publicat: repo-ul public `ieeia-cursuri/eStudent-Aplicatie-curs`, push cu toate tag-urile, câte un release pentru fiecare tag (cu documentul Word de la acel tag) și rândul din catalogul organizației.
 3. **Proiect independent.** Repo-ul conține de la `etapa-00` scripturile bazei:
    - `sql/01_schema.sql` – cele 9 tabele ale schemei STUD din cursul de baze de date (Anexa A), traduse din Oracle în PostgreSQL. Numele tabelelor, coloanelor și constrângerilor sunt păstrate, ca studenții care urmează ambele cursuri să recunoască baza;
    - `sql/02_date.sql` – aceleași date (Anexa B): 20 de studenți, 6 grupe, 11 discipline, 35 de înscrieri, 65 de note;

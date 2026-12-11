@@ -3,7 +3,7 @@
 Citește întâi `../CLAUDE.md` (regulile comune) și `PLAN.md` (etapele și deciziile).
 
 ## Proiectul
-- Repo: `ieeia-cursuri/eStudent-Aplicatie-curs` (public, încă necreat: vezi PLAN.md, „Publicarea”). Folder local: `D:\ieeia-cursuri\eStudent-Aplicatie-curs`.
+- Repo: `ieeia-cursuri/eStudent-Aplicatie-curs` (public, publicat pe 11.12.2026: vezi PLAN.md, „Publicarea”). Folder local: `D:\ieeia-cursuri\eStudent-Aplicatie-curs`.
 - Curs în 14 capitole + `etapa-00` (instalarea de la zero). Fiecare capitol adaugă o funcționalitate care merge și explică, în paralel, un concept NestJS și un concept React/Vite; noțiunile de TypeScript/POO apar în casete **Observație**.
 - Domeniul: studenții și notele unei facultăți. Tabelele au numele din cursul „Baze de date și limbajul SQL” (schema STUD), traduse în PostgreSQL în `sql/`.
 - Proiect independent: baza se creează din `sql/` prin initdb, la prima pornire a containerului.
