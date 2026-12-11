@@ -23,14 +23,54 @@ export interface Group {
   pk_an_studiu: number
 }
 
+// O eroare primita de la server: codul HTTP si mesajele trimise de server (capitolul 6).
+// Clasa extinde Error, deci se poate arunca si prinde ca orice exceptie.
+export class ApiError extends Error {
+  readonly status: number
+  readonly messages: string[]
+
+  constructor(status: number, messages: string[]) {
+    super(messages.join('\n')) // constructorul clasei Error primeste mesajul
+    this.name = 'ApiError'
+    this.status = status
+    this.messages = messages
+  }
+}
+
 // Cere de la server un raspuns JSON. <T> este tipul asteptat al raspunsului.
-// Un raspuns cu cod de eroare (4xx, 5xx) devine o exceptie, cu un mesaj clar.
+// Un raspuns cu cod de eroare (4xx, 5xx) devine un ApiError, cu mesajele serverului.
 export async function getJson<T>(url: string): Promise<T> {
   const raspuns = await fetch(url)
+  return readResponse<T>(raspuns, url)
+}
+
+// Trimite o cerere care modifica date: POST = creare, PATCH = modificare, DELETE = stergere.
+export async function sendJson<T>(method: 'POST' | 'PATCH' | 'DELETE', url: string, body?: unknown): Promise<T> {
+  const raspuns = await fetch(url, {
+    method,
+    headers: { 'content-type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  return readResponse<T>(raspuns, url)
+}
+
+async function readResponse<T>(raspuns: Response, url: string): Promise<T> {
+  if (raspuns.status === 204) return undefined as T // 204 No Content: raspuns fara corp
+  const data: unknown = await raspuns.json().catch(() => null) // corpul poate sa nu fie JSON
   if (!raspuns.ok) {
-    throw new Error(`Serverul a răspuns ${raspuns.status} la ${url}`)
+    throw new ApiError(raspuns.status, errorMessages(data) ?? [`Serverul a răspuns ${raspuns.status} la ${url}`])
   }
-  return (await raspuns.json()) as T
+  return data as T
+}
+
+// Mesajele dintr-un raspuns de eroare NestJS: { message: 'text' } sau { message: ['text', ...] }.
+// data are tipul unknown: nu stim ce a trimis serverul, deci verificam inainte sa folosim.
+function errorMessages(data: unknown): string[] | undefined {
+  if (typeof data === 'object' && data !== null && 'message' in data) {
+    const message = data.message
+    return Array.isArray(message) ? message.map(String) : [String(message)]
+  }
+  return undefined
 }
 
 // O pagina dintr-o lista lunga: elementele paginii si cate sunt in total
@@ -95,31 +135,6 @@ export interface StudentDetail extends Student {
 // Datele trimise la crearea sau modificarea unui student (fara cheie: o da baza de date)
 export type StudentInput = Omit<Student, 'pk_student'>
 
-// Trimite date JSON la server (POST = creare, PATCH = modificare) si intoarce raspunsul.
-// La un raspuns cu eroare, mesajele serverului devin mesajul exceptiei (cate unul pe linie).
-export async function sendJson<T>(method: 'POST' | 'PATCH', url: string, body: unknown): Promise<T> {
-  const raspuns = await fetch(url, {
-    method,
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  })
-  const data: unknown = await raspuns.json()
-  if (!raspuns.ok) {
-    throw new Error(errorMessages(data).join('\n'))
-  }
-  return data as T
-}
-
-// Mesajele dintr-un raspuns de eroare NestJS: { message: 'text' } sau { message: ['text', ...] }.
-// data are tipul unknown: nu stim ce a trimis serverul, deci verificam inainte sa folosim.
-function errorMessages(data: unknown): string[] {
-  if (typeof data === 'object' && data !== null && 'message' in data) {
-    const message = data.message
-    return Array.isArray(message) ? message.map(String) : [String(message)]
-  }
-  return ['Eroare necunoscută']
-}
-
 export function createStudent(student: StudentInput): Promise<Student> {
   return sendJson<Student>('POST', '/api/studenti', student)
 }
@@ -127,4 +142,8 @@ export function createStudent(student: StudentInput): Promise<Student> {
 // Partial: oricare dintre campuri poate lipsi (se trimit doar cele schimbate)
 export function updateStudent(id: number, changes: Partial<StudentInput>): Promise<Student> {
   return sendJson<Student>('PATCH', `/api/studenti/${id}`, changes)
+}
+
+export function deleteStudent(id: number): Promise<void> {
+  return sendJson<void>('DELETE', `/api/studenti/${id}`)
 }

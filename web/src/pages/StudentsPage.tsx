@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import type { FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { getJson, type Page, type StudentRow } from '../api.ts'
 
@@ -11,27 +12,16 @@ export function StudentsPage() {
   const search = params.get('cautare') ?? '' // ?? = valoarea din dreapta, daca lipseste parametrul
   const page = Number(params.get('pagina') ?? '1') || 1
 
-  const [data, setData] = useState<Page<StudentRow> | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  // cerem pagina de la server de fiecare data cand se schimba cautarea sau pagina
-  useEffect(() => {
-    let ignore = false // devine true daca a pornit intre timp o cerere mai noua
-    const query = new URLSearchParams({ cautare: search, pagina: String(page), pe_pagina: String(PER_PAGE) })
-    getJson<Page<StudentRow>>(`/api/studenti?${query}`)
-      .then((r) => {
-        if (!ignore) {
-          setData(r)
-          setError(null)
-        }
-      })
-      .catch((e: Error) => {
-        if (!ignore) setError(e.message)
-      })
-    return () => {
-      ignore = true // functia de curatare: raspunsul vechi nu mai trebuie afisat
-    }
-  }, [search, page])
+  // useQuery cere pagina de la server si o pastreaza in cache, sub cheia ['studenti', search, page].
+  // Cand cheia se schimba (alta cautare sau alta pagina), cererea porneste singura.
+  const { data, error } = useQuery({
+    queryKey: ['studenti', search, page],
+    queryFn: () => {
+      const query = new URLSearchParams({ cautare: search, pagina: String(page), pe_pagina: String(PER_PAGE) })
+      return getJson<Page<StudentRow>>(`/api/studenti?${query}`)
+    },
+    placeholderData: keepPreviousData, // pagina veche ramane afisata cat se incarca cea noua
+  })
 
   // schimba parametrii din adresa; parametrii goi nu apar in adresa
   function changeParams(newSearch: string, newPage: number) {
@@ -75,7 +65,7 @@ export function StudentsPage() {
         )}
       </form>
 
-      {error && <p className="eroare">Nu pot încărca lista: {error}</p>}
+      {error && <p className="eroare">Nu pot încărca lista: {error.message}</p>}
       {!data && !error && <p className="info">Se încarcă lista studenților...</p>}
 
       {data && data.elemente.length === 0 && (

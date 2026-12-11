@@ -8,9 +8,11 @@ const citeste = (f) => readFileSync(f, 'utf8');
 
 test('api/: DTO-uri, ValidationPipe si rutele POST/PATCH', () => {
   const p = JSON.parse(citeste('api/package.json'));
-  for (const d of ['class-validator', 'class-transformer', '@nestjs/mapped-types']) {
+  for (const d of ['class-validator', 'class-transformer']) {
     assert.ok(p.dependencies[d], `lipseste dependenta ${d}`);
   }
+  // PartialType: din @nestjs/mapped-types (capitolul 5) sau din @nestjs/swagger (din capitolul 6)
+  assert.ok(p.dependencies['@nestjs/mapped-types'] || p.dependencies['@nestjs/swagger']);
   const dto = citeste('api/src/students/dto/create-student.dto.ts');
   assert.match(dto, /export class CreateStudentDto/);
   assert.match(dto, /@IsNotEmpty\(/);
@@ -29,8 +31,10 @@ test('web/: formularul controlat, cu useNavigate', () => {
   assert.match(a, /path="studenti\/:id\/modifica"/);
   const f = citeste('web/src/pages/StudentFormPage.tsx');
   assert.match(f, /useNavigate\(\)/);
-  assert.match(f, /value=\{values\./, 'campurile sunt controlate de stare');
-  assert.match(f, /onChange=\{onChange\}/);
+  // campurile: in pagina (capitolul 5) sau in componenta StudentForm (din capitolul 6)
+  const form = existsSync('web/src/components/StudentForm.tsx') ? citeste('web/src/components/StudentForm.tsx') : f;
+  assert.match(form, /value=\{values\./, 'campurile sunt controlate de stare');
+  assert.match(form, /onChange=\{onChange\}/);
   assert.match(citeste('web/src/api.ts'), /export async function sendJson/);
   assert.ok(existsSync('web/test/student-form.test.tsx'));
 });

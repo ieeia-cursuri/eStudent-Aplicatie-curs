@@ -1,7 +1,6 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import App from '../src/App.tsx'
+import { renderAt } from './render.tsx'
 import { mockFetch } from './fetch-mock.ts'
 
 afterEach(() => {
@@ -26,13 +25,6 @@ function page(names: string[], total: number, pagina = 1) {
 }
 const first10 = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10']
 
-function renderAt(address: string) {
-  return render(
-    <MemoryRouter initialEntries={[address]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
 
 describe('lista studentilor', () => {
   it('arata prima pagina si informatiile de paginare', async () => {

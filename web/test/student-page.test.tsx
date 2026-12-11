@@ -1,22 +1,14 @@
-import { cleanup, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { cleanup, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import App from '../src/App.tsx'
 import { formatAverage, formatDate } from '../src/format.ts'
-import { mockFetch } from './fetch-mock.ts'
+import { renderAt } from './render.tsx'
+import { mockFetch, Reply } from './fetch-mock.ts'
 
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
 })
 
-function renderAt(address: string) {
-  return render(
-    <MemoryRouter initialEntries={[address]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
 
 // o nota, cu forma raspunsului real al serverului
 function grade(pk: number, name: string, credite: number, nota: number) {
@@ -90,10 +82,10 @@ describe('fisa studentului', () => {
     expect(screen.getByText('neînscris')).toBeTruthy()
   })
 
-  it('un student inexistent: mesaj de eroare si legatura inapoi', async () => {
-    mockFetch({})
+  it('un student inexistent: mesajul serverului si legatura inapoi', async () => {
+    mockFetch({ '/api/studenti/999': new Reply(404, { message: 'Studentul 999 nu exista', statusCode: 404 }) })
     renderAt('/studenti/999')
-    expect(await screen.findByText(/Nu pot încărca fișa/)).toBeTruthy()
+    expect(await screen.findByText('Nu pot încărca fișa: Studentul 999 nu exista')).toBeTruthy()
     expect(screen.getByRole('link', { name: '‹ Lista studenților' }).getAttribute('href')).toBe('/studenti')
   })
 })

@@ -22,6 +22,7 @@ export function mockFetch(raspunsuri: Record<string, unknown>) {
     if (cheie in raspunsuri) {
       const r = raspunsuri[cheie]
       const reply = r instanceof Reply ? r : new Reply(200, r)
+      if (reply.status === 204) return new Response(null, { status: 204 }) // fara corp
       return new Response(JSON.stringify(reply.body), {
         status: reply.status,
         headers: { 'content-type': 'application/json' },

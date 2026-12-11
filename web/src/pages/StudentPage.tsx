@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { getJson, type StudentDetail } from '../api.ts'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link, useNavigate, useParams } from 'react-router'
+import { deleteStudent, getJson, type StudentDetail } from '../api.ts'
 import { EnrollmentCard } from '../components/EnrollmentCard.tsx'
 import { StudentInfo } from '../components/StudentInfo.tsx'
 
@@ -8,22 +8,33 @@ import { StudentInfo } from '../components/StudentInfo.tsx'
 export function StudentPage() {
   // parametrul de ruta ":id" din adresa /studenti/8
   const { id } = useParams()
-  const [student, setStudent] = useState<StudentDetail | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
 
-  useEffect(() => {
-    let ignore = false
-    getJson<StudentDetail>(`/api/studenti/${id}`)
-      .then((s) => {
-        if (!ignore) setStudent(s)
-      })
-      .catch((e: Error) => {
-        if (!ignore) setError(e.message)
-      })
-    return () => {
-      ignore = true
+  // citirea: useQuery, cu cheia ['student', id]
+  const { data: student, error } = useQuery({
+    queryKey: ['student', id],
+    queryFn: () => getJson<StudentDetail>(`/api/studenti/${id}`),
+  })
+
+  // modificarea datelor pe server: useMutation
+  const removal = useMutation({
+    mutationFn: () => deleteStudent(Number(id)),
+    onSuccess: () => {
+      // datele din cache despre studenti nu mai sunt actuale: listele se vor cere din nou
+      queryClient.invalidateQueries({ queryKey: ['studenti'] })
+      queryClient.removeQueries({ queryKey: ['student', id] })
+      navigate('/studenti')
+    },
+  })
+
+  function onDelete() {
+    if (!student) return
+    // fereastra de confirmare a browserului: true = OK, false = Cancel
+    if (window.confirm(`Ștergeți studentul ${student.nume_student} ${student.prenume_student}?`)) {
+      removal.mutate()
     }
-  }, [id])
+  }
 
   return (
     <>
@@ -31,7 +42,7 @@ export function StudentPage() {
         <Link to="/studenti">‹ Lista studenților</Link>
       </p>
       {/* afisarea conditionata: eroare, incarcare sau fisa */}
-      {error && <p className="eroare">Nu pot încărca fișa: {error}</p>}
+      {error && <p className="eroare">Nu pot încărca fișa: {error.message}</p>}
       {!student && !error && <p className="info">Se încarcă fișa studentului...</p>}
       {student && (
         <>
@@ -39,10 +50,20 @@ export function StudentPage() {
             <h1>
               {student.nume_student} {student.prenume_student}
             </h1>
-            <Link className="buton secundar" to={`/studenti/${student.pk_student}/modifica`}>
-              Modifică datele
-            </Link>
+            <div className="butoane">
+              <Link className="buton secundar" to={`/studenti/${student.pk_student}/modifica`}>
+                Modifică datele
+              </Link>
+              <button className="pericol" onClick={onDelete} disabled={removal.isPending}>
+                Șterge studentul
+              </button>
+            </div>
           </div>
+          {removal.error && (
+            <p className="eroare" role="alert">
+              {removal.error.message}
+            </p>
+          )}
           <StudentInfo student={student} />
           <h2 className="sectiune">Situația școlară</h2>
           {student.studenti_grupe.length === 0 && (

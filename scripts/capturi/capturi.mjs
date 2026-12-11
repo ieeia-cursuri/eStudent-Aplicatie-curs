@@ -47,6 +47,28 @@ const CAPTURI = {
       },
     },
   ],
+  6: [
+    { fisier: '06-fisa-butoane.png', pagina: '/studenti/1', inaltime: 380 },
+    {
+      // studentul 1 este inscris intr-o grupa: serverul refuza stergerea (409), nu se sterge nimic
+      fisier: '06-stergere-refuzata.png',
+      pagina: '/studenti/1',
+      inaltime: 420,
+      inainte: async (p) => {
+        p.once('dialog', (d) => d.accept()); // apasa OK in fereastra de confirmare
+        await p.getByRole('button', { name: 'Șterge studentul' }).click();
+        await p.getByRole('alert').waitFor();
+      },
+    },
+    {
+      fisier: '06-swagger.png',
+      pagina: '/api/docs',
+      inaltime: 900,
+      inainte: async (p) => {
+        await p.getByText('eStudent API').first().waitFor();
+      },
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

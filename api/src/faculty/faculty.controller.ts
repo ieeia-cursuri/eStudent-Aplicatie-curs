@@ -1,8 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 import { FacultyService } from './faculty.service.js';
 
 // Rutele structurii facultatii. Controlerul doar primeste cererea si
 // deleaga munca serviciului.
+@ApiTags('structura')
 @Controller()
 export class FacultyController {
   constructor(private readonly faculty: FacultyService) {}

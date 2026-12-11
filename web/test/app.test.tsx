@@ -1,8 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import App from '../src/App.tsx'
 import { Card } from '../src/components/Card.tsx'
+import { renderAt } from './render.tsx'
 import { mockFetch } from './fetch-mock.ts'
 
 beforeEach(() => {
@@ -13,14 +12,6 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-// MemoryRouter: un router care tine adresa in memorie, potrivit pentru teste
-function renderAt(address: string) {
-  return render(
-    <MemoryRouter initialEntries={[address]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
 
 describe('pagina de start', () => {
   it('afiseaza antetul si cele patru carduri', () => {

@@ -98,6 +98,13 @@ export class StudentsService {
     });
   }
 
+  // Sterge studentul; 404 daca nu exista. Daca studentul este inscris intr-o grupa, baza de date
+  // refuza (cheia straina fk_stud_grupe_stud), iar PrismaExceptionFilter raspunde cu 409.
+  async remove(id: number): Promise<void> {
+    await this.ensureExists(id);
+    await this.prisma.studenti.delete({ where: { pk_student: id } });
+  }
+
   private async ensureExists(id: number): Promise<void> {
     const count = await this.prisma.studenti.count({ where: { pk_student: id } });
     if (count === 0) throw new NotFoundException(`Studentul ${id} nu exista`);

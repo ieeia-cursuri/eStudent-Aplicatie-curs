@@ -1,7 +1,6 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import App from '../src/App.tsx'
+import { renderAt } from './render.tsx'
 import { mockFetch, Reply, sentBody } from './fetch-mock.ts'
 
 afterEach(() => {
@@ -9,13 +8,6 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-function renderAt(address: string) {
-  return render(
-    <MemoryRouter initialEntries={[address]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
 
 const saved = {
   pk_student: 21,

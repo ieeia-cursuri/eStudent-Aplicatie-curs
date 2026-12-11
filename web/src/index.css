@@ -397,3 +397,15 @@ ul.eroare {
   margin: 0 0 14px;
   padding-left: 32px;
 }
+
+/* butonul pentru operatii periculoase, ca stergerea (capitolul 6) */
+button.pericol {
+  border-color: var(--rosu);
+  background: #fff;
+  color: var(--rosu);
+}
+
+.titlu-pagina .butoane {
+  display: flex;
+  gap: 8px;
+}
