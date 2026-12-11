@@ -69,6 +69,35 @@ const CAPTURI = {
       },
     },
   ],
+  7: [
+    { fisier: '07-catalog.png', pagina: '/catalog?an=2&grupa=5&disciplina=7', intreaga: true },
+    {
+      // note scrise, inca nesalvate; 11 este marcata ca gresita
+      fisier: '07-catalog-editare.png',
+      pagina: '/catalog?an=3&grupa=5&disciplina=7',
+      inaltime: 560,
+      intreaga: true,
+      inainte: async (p) => {
+        const campuri = p.getByRole('spinbutton');
+        await campuri.nth(0).fill('9');
+        await campuri.nth(1).fill('11');
+      },
+    },
+    {
+      // salvarea scrie in baza de lucru; autorul sterge apoi notele (vezi lectia 7)
+      fisier: '07-catalog-salvat.png',
+      pagina: '/catalog?an=3&grupa=5&disciplina=7',
+      inaltime: 560,
+      intreaga: true,
+      inainte: async (p) => {
+        const campuri = p.getByRole('spinbutton');
+        await campuri.nth(0).fill('9');
+        await campuri.nth(1).fill('7');
+        await p.getByRole('button', { name: /Salvează notele/ }).click();
+        await p.getByRole('status').waitFor();
+      },
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

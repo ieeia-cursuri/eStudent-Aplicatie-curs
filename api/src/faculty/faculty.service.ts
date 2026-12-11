@@ -19,4 +19,8 @@ export class FacultyService {
   findGroups() {
     return this.prisma.grupe.findMany({ orderBy: { cod_grupa: 'asc' } });
   }
+
+  findAcademicYears() {
+    return this.prisma.ani_universitari.findMany({ orderBy: { cod_an_universitar: 'asc' } });
+  }
 }

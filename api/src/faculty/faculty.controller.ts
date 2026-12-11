@@ -26,4 +26,10 @@ export class FacultyController {
   findGroups() {
     return this.faculty.findGroups();
   }
+
+  // GET /api/ani-universitari (capitolul 7: catalogul se alege pe ani)
+  @Get('ani-universitari')
+  findAcademicYears() {
+    return this.faculty.findAcademicYears();
+  }
 }

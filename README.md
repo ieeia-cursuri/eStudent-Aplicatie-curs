@@ -48,6 +48,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | [`etapa-04`](docs/04-fisa-studentului.md) | Fișa studentului: situația școlară |
 | [`etapa-05`](docs/05-formulare.md) | Formulare: student nou și modificarea datelor |
 | [`etapa-06`](docs/06-stergere-erori-documentatie.md) | Ștergerea, erorile și documentația API-ului |
+| [`etapa-07`](docs/07-catalog.md) | Catalogul: introducerea notelor |
 
 ## Documentul Word
 

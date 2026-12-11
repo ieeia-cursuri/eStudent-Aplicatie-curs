@@ -409,3 +409,62 @@ button.pericol {
   display: flex;
   gap: 8px;
 }
+
+/* catalogul (capitolul 7) */
+.alegeri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.alegeri label,
+.salvare label {
+  display: grid;
+  gap: 4px;
+  color: var(--text-slab);
+  font-size: 14px;
+}
+
+select,
+.salvare input,
+.catalog input {
+  padding: 7px 10px;
+  border: 1px solid var(--bordura);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+.catalog {
+  max-width: 560px;
+}
+
+.catalog input {
+  width: 80px;
+}
+
+/* nota schimbata, inca nesalvata */
+.catalog tr.modificat {
+  background: #fff8e1;
+}
+
+.catalog tr.invalid input {
+  border-color: var(--rosu);
+  color: var(--rosu);
+}
+
+.salvare {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.succes {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #e8f5e9;
+  color: var(--verde);
+}

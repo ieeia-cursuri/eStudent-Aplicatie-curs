@@ -44,8 +44,13 @@ export async function getJson<T>(url: string): Promise<T> {
   return readResponse<T>(raspuns, url)
 }
 
-// Trimite o cerere care modifica date: POST = creare, PATCH = modificare, DELETE = stergere.
-export async function sendJson<T>(method: 'POST' | 'PATCH' | 'DELETE', url: string, body?: unknown): Promise<T> {
+// Trimite o cerere care modifica date: POST = creare, PUT = inlocuire, PATCH = modificare,
+// DELETE = stergere.
+export async function sendJson<T>(
+  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
+  url: string,
+  body?: unknown,
+): Promise<T> {
   const raspuns = await fetch(url, {
     method,
     headers: { 'content-type': 'application/json' },
@@ -146,4 +151,39 @@ export function updateStudent(id: number, changes: Partial<StudentInput>): Promi
 
 export function deleteStudent(id: number): Promise<void> {
   return sendJson<void>('DELETE', `/api/studenti/${id}`)
+}
+
+// Catalogul (capitolul 7)
+export interface AcademicYear {
+  pk_an_universitar: number
+  cod_an_universitar: string
+}
+
+// O linie din catalog: studentul inscris in grupa si nota lui la disciplina (sau null)
+export interface CatalogRow {
+  pk_student_grupa: number
+  pk_student: number
+  nume_student: string
+  prenume_student: string
+  nota: number | null
+  data_examen: string | null
+}
+
+export interface Catalog {
+  grupa: string
+  disciplina: string
+  an_universitar: string
+  randuri: CatalogRow[]
+}
+
+export interface SaveGrades {
+  grupa: number
+  disciplina: number
+  an: number
+  data_examen: string
+  note: { pk_student_grupa: number; nota: number | null }[]
+}
+
+export function saveGrades(data: SaveGrades): Promise<{ adaugate: number; modificate: number; sterse: number }> {
+  return sendJson('PUT', '/api/catalog', data)
 }
