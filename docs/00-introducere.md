@@ -12,6 +12,7 @@ Nimic din alte cursuri. Este suficient să știi să lucrezi cu fișiere și fol
 > **Obiectivele lucrării**
 > - instalezi Git, Node.js 24, VS Code și Docker Desktop și verifici fiecare instalare;
 > - descarci codul cursului la etapa `etapa-00`;
+> - lucrezi pe o ramură proprie, îți salvezi munca cu commit-uri și pe GitHub și o compari cu soluția etapei;
 > - pornești baza de date cu o singură comandă și o interoghezi cu `psql`;
 > - rulezi testele proiectului.
 
@@ -127,11 +128,275 @@ git checkout etapa-00
 `git checkout etapa-00` aduce fișierele exact ca la sfârșitul etapei 0. Mai târziu, `git checkout etapa-05` le aduce ca la sfârșitul capitolului 5. Fără Git, codul unei etape se poate descărca și ca arhivă ZIP, din pagina **Releases** a repository-ului.
 
 > [!TIP]
-> **Lucrați pe o ramură proprie.** După `git checkout etapa-NN`, Git spune că sunteți în starea *detached HEAD*. Dacă vreți să scrieți cod pornind de acolo, creați o ramură: `git switch -c lucrul-meu`.
+> **Lucrați pe o ramură proprie.** După `git checkout etapa-NN`, Git spune că sunteți în starea *detached HEAD*. Dacă vreți să scrieți cod pornind de acolo, creați o ramură: `git switch -c lucrul-meu`. Secțiunea următoare, 0.5, explică pe larg ce înseamnă și cum vă salvați munca.
 
 Deschideți folderul în VS Code: `code .` (punctul înseamnă „folderul curent”).
 
-## 0.5 Baza de date eStudent
+## 0.5 Cum lucrați cu etapele și cum vă salvați munca
+
+Dacă folosiți Git pentru prima dată, citiți această secțiune înainte de capitolul 1. Ea răspunde la trei întrebări: cum ajungeți la codul unei etape, cum scrieți cod propriu fără să-l pierdeți și cum vă comparați rezultatul cu soluția.
+
+### Fără Git: citiți, descărcați, comparați
+
+Puteți urma cursul și fără să scrieți nicio comandă Git:
+
+- **Lecțiile** se citesc direct pe GitHub, în folderul `docs/` al repository-ului [ieeia-cursuri/eStudent-Aplicatie-curs](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs), sau pe site-ul cursului, https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/.
+- **Codul unei etape** se descarcă din pagina **Releases** a repository-ului: alegeți etapa (de exemplu `etapa-03`), apoi **Source code (zip)**. În aceeași pagină găsiți și documentul Word al cursului, așa cum era la acea etapă.
+- **Diferențele dintre două etape** se văd în browser. De exemplu, tot ce s-a schimbat de la etapa 2 la etapa 3: https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-02...etapa-03. Schimbați numerele din adresă pentru alte etape.
+- **Pentru rulare** aveți nevoie de Docker Desktop. Baza de date pornește cu `docker compose up -d db`. Din etapa 13, toată aplicația (baza, serverul și interfața) pornește cu o singură comandă: `docker compose up -d --build --wait`. Până atunci, serverul și interfața se pornesc cu Node.js, cum arată fiecare capitol.
+
+Când vreți să scrieți cod propriu, Git devine util: vă păstrează fiecare variantă și vă arată exact prin ce diferă munca voastră de soluție.
+
+### Patru noțiuni: commit, tag, ramură, HEAD
+
+#### Teorie
+
+- **Commit** – o „fotografie” a tuturor fișierelor proiectului la un moment dat, cu un mesaj care spune ce s-a schimbat. Commit-urile se înșiră unul după altul și formează **istoricul**. Fiecare are un cod unic, de exemplu `b4f9a91`.
+- **Tag** (etichetă) – un **semn de carte fix**, pus pe un commit. `etapa-03` arată mereu același commit: codul de la sfârșitul capitolului 3. Tag-urile cursului nu se mută niciodată.
+- **Ramură** (*branch*) – un **semn de carte care avansează**. Când faceți un commit pe o ramură, ramura se mută singură pe commit-ul nou. Ramura principală a cursului se numește `main` și conține ultima versiune.
+- **HEAD** – înseamnă **„tu ești aici”**: commit-ul ale cărui fișiere le vedeți acum în folder. De obicei, HEAD arată spre o ramură și, prin ea, spre ultimul ei commit.
+
+#### În proiect
+
+Istoricul cursului, simplificat. Fiecare `o` este un commit:
+
+```text
+  etapa-00   etapa-01   etapa-02   etapa-03          etapa-14
+     |          |          |          |                 |
+     o----------o----------o----------o---- ... --------o  <- main  <- HEAD
+```
+
+Fiecare tag arată spre commit-ul de la sfârșitul unei etape. `main` arată spre ultimul commit. După `git clone`, HEAD arată spre `main`, deci în folder vedeți ultima versiune a cursului.
+
+#### Rezultat
+
+`git log --oneline --decorate` afișează istoricul, cu tag-urile și ramurile fiecărui commit. De exemplu, primele etape:
+
+```text
+b4f9a91 (tag: etapa-02) Etapa 2: Structura facultății, din baza de date
+b4d529c (tag: etapa-01) Etapa 1: Primul server și prima pagină
+```
+
+### Starea „detached HEAD” și ramura proprie
+
+#### Teorie
+
+`git checkout etapa-02` mută HEAD pe commit-ul etichetat `etapa-02`, iar fișierele din folder devin cele de la sfârșitul etapei 2. Un tag nu avansează, deci HEAD nu mai stă pe o ramură, ci direct pe un commit. Git numește această stare **detached HEAD** („HEAD desprins”):
+
+```text
+  etapa-00   etapa-01   etapa-02   etapa-03          etapa-14
+     |          |          |          |                 |
+     o----------o----------o----------o---- ... --------o  <- main
+                           ^
+                          HEAD
+```
+
+Ca să priviți codul unei etape, starea aceasta e perfectă. Problema apare dacă scrieți cod și faceți commit-uri în ea. Commit-urile noi (`A`, `B`) pornesc din `etapa-02`, dar **nicio ramură nu le ține minte**: doar HEAD arată spre ele.
+
+```text
+                       etapa-02
+                           |
+     o----------o----------o----------o---- ... --------o  <- main
+                            \
+                             A----B  <- HEAD  (nicio ramură nu le ține minte)
+```
+
+După `git switch main`, HEAD pleacă spre `main`, iar `A` și `B` rămân fără niciun nume. Nu le mai vedeți în `git log`, iar Git le șterge singur după o vreme. Git vă avertizează, dar avertismentul se trece ușor cu vederea.
+
+#### În proiect
+
+Soluția este să creați o ramură proprie chiar de la început, într-un singur pas:
+
+```powershell
+git switch -c lucrul-meu etapa-02
+```
+
+`switch -c` (*create*) creează ramura `lucrul-meu` pe commit-ul `etapa-02` și vă mută pe ea. Fișierele din folder sunt cele de la sfârșitul etapei 2, ca după `checkout`, dar acum lucrați pe o ramură. Fiecare commit nou o face să avanseze:
+
+```text
+                       etapa-02
+                           |
+     o----------o----------o----------o---- ... --------o  <- main
+                            \
+                             A----B  <- lucrul-meu  <- HEAD
+```
+
+> [!TIP]
+> **Regula de reținut: tag-ul e pentru privit, ramura e pentru lucrat.**
+
+#### Rezultat
+
+Mesajul afișat de `git checkout etapa-02` (Git 2.51), în care Git însuși recomandă `git switch -c`:
+
+```text
+Note: switching to 'etapa-02'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+...
+HEAD is now at b4f9a91 Etapa 2: Structura facultății, din baza de date
+```
+
+Avertismentul care apare dacă ați făcut totuși un commit în starea *detached HEAD* și plecați spre `main`:
+
+```text
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  ba66df3 Incercarea mea
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> ba66df3
+```
+
+Dacă vedeți acest mesaj, munca nu e încă pierdută: rulați imediat comanda propusă, cu un nume de ramură (`git branch salvare ba66df3`, cu codul din mesajul vostru). Iar cu ramura creată de la început:
+
+```text
+PS> git switch -c lucrul-meu etapa-02
+Switched to a new branch 'lucrul-meu'
+```
+
+### Cum vă salvați munca: trei niveluri
+
+#### Teorie
+
+Munca voastră poate fi salvată în trei locuri, fiecare mai sigur decât cel dinainte:
+
+| Nivel | Ce faceți | Unde ajunge munca | Vă apără de |
+|---|---|---|---|
+| 1. Fișierul | **Ctrl+S** în VS Code | pe disc | închiderea editorului |
+| 2. Istoricul local | `git add` + `git commit` | în istoricul Git din folderul proiectului | o modificare greșită: vă întoarceți la orice commit |
+| 3. Copia online | `git push` | pe GitHub, în contul vostru | pierderea sau schimbarea calculatorului |
+
+#### În proiect
+
+**Nivelul 2: commit-ul.** Trei comenzi, pe ramura voastră:
+
+```powershell
+git status
+git add .
+git commit -m "Etapa 3: serviciul studentilor"
+```
+
+- `git status` arată ce s-a schimbat de la ultimul commit: fișierele modificate și fișierele noi (*untracked*, pe care Git nu le urmărește încă).
+- `git add .` pregătește toate schimbările din folderul curent (punctul) pentru commit.
+- `git commit -m "..."` face „fotografia”, cu un mesaj scurt despre ce ați lucrat.
+
+> [!TIP]
+> **Faceți commit-uri dese, ca niște puncte de salvare dintr-un joc.** De fiecare dată când ceva merge (un test trece, o pagină se afișează), faceți un commit. Dacă după aceea stricați ceva, vă întoarceți la ultimul punct bun.
+
+**Nivelul 3: copia online.** Repository-ul cursului se poate doar citi: **nu puteți face `git push` în el**. Vă faceți deci propria copie pe GitHub, numită **fork**:
+
+1. Intrați în cont pe GitHub (unul gratuit e suficient) și deschideți https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs.
+2. Apăsați **Fork** (sus, în dreapta), apoi **Create fork**. Pe GitHub apare repository-ul `numele-vostru/eStudent-Aplicatie-curs`, unde `numele-vostru` este numele contului vostru. Un fork al unui repository public este și el public.
+3. În folderul proiectului de pe calculator, adăugați copia voastră ca a doua adresă (*remote*), cu numele `al-meu`, apoi trimiteți ramura:
+
+```powershell
+git remote add al-meu https://github.com/numele-vostru/eStudent-Aplicatie-curs.git
+git push -u al-meu lucrul-meu
+```
+
+`origin` rămâne adresa cursului, de unde primiți etapele. `al-meu` este adresa voastră, unde vă salvați munca. `-u` (*upstream*) ține minte legătura dintre ramura `lucrul-meu` și copia ei online. După aceea, un simplu `git push` e suficient. La primul push, Git vă cere să vă autentificați pe GitHub, într-o fereastră a browserului.
+
+**Rutina zilnică**, după ce ați lucrat:
+
+```powershell
+git add .
+git commit -m "ce am lucrat azi"
+git push
+```
+
+#### Rezultat
+
+`git status` după ce ați modificat `api/src/app.module.ts` și ați creat folderul `api/src/students/`:
+
+```text
+On branch lucrul-meu
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   api/src/app.module.ts
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	api/src/students/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Commit-ul:
+
+```text
+[lucrul-meu ea1a332] Etapa 3: serviciul studentilor
+ 3 files changed, 68 insertions(+), 1 deletion(-)
+ create mode 100644 api/src/students/students.module.ts
+ create mode 100644 api/src/students/students.service.ts
+```
+
+La primul `git push -u al-meu lucrul-meu`, ultimul rând confirmă legătura: `branch 'lucrul-meu' set up to track 'al-meu/lucrul-meu'.`
+
+### Comparați-vă cu soluția
+
+#### În proiect
+
+Ați pornit de la `etapa-02` și ați scris singuri etapa 3. Soluția este tag-ul `etapa-03`:
+
+```powershell
+git diff etapa-03
+git diff --stat etapa-03 -- api/src web/src
+```
+
+- `git diff etapa-03` arată, rând cu rând, prin ce diferă fișierele voastre de soluția etapei 3. Rândurile cu `-` sunt în soluție și lipsesc la voi; rândurile cu `+` sunt la voi și nu sunt în soluție. Ieșirea lungă se parcurge cu săgețile; ieșiți cu tasta `q`.
+- Diferă și lecțiile, testele și documentul Word, pentru că ele vin odată cu etapa. Ca să vedeți doar codul, puneți după `--` folderele care vă interesează. `--stat` afișează doar lista fișierelor și numărul de rânduri diferite.
+
+Ca să vă mutați între versiuni, schimbați ramura:
+
+```powershell
+git switch main
+git switch lucrul-meu
+```
+
+`git switch main` aduce în folder ultima versiune a cursului, iar `git switch lucrul-meu` vă întoarce la munca voastră. Faceți întâi commit: cu modificări nesalvate în Git, schimbarea ramurii se oprește cu eroarea `Your local changes to the following files would be overwritten by checkout`.
+
+#### Rezultat
+
+`git diff --stat etapa-03 -- api/src web/src`, după ce ați scris serviciul studenților, dar nu și controlerul și pagina:
+
+```text
+ api/src/students/students.controller.ts |  26 -------
+ web/src/App.tsx                         |  38 ++++++----
+ web/src/api.ts                          |  17 -----
+ web/src/components/Card.tsx             |  10 +--
+ web/src/components/Layout.tsx           |  21 ------
+ web/src/index.css                       |  97 --------------------------
+ web/src/main.tsx                        |   8 +--
+ web/src/pages/HomePage.tsx              |  25 -------
+ web/src/pages/NotFoundPage.tsx          |  13 ----
+ web/src/pages/StudentsPage.tsx          | 119 --------------------------------
+ 10 files changed, 29 insertions(+), 345 deletions(-)
+```
+
+Fișierele voastre `students.module.ts` și `students.service.ts` nu apar în listă: sunt identice cu soluția. Mai aveți de scris controlerul și interfața.
+
+### Varianta fără linie de comandă
+
+Aceiași pași se pot face și cu butoane:
+
+- **GitHub Desktop** (https://desktop.github.com): *Clone repository*, *Current branch → New branch*, *Commit to lucrul-meu*, apoi *Publish branch* (prima dată) și *Push*. Pentru copia online aveți nevoie tot de un fork: dacă nu aveți voie să scrieți în repository-ul cursului, GitHub Desktop vă propune singur să-l faceți.
+- **Panoul Source Control din VS Code** (iconița cu ramificații din bara din stânga): lista fișierelor modificate, butonul **+** (echivalentul lui `git add`), câmpul pentru mesaj și butonul **Commit**, apoi **Publish Branch** prima dată (alegeți remote-ul `al-meu`) și **Sync Changes** după aceea (trimite commit-urile noi, ca `git push`). Numele ramurii apare în colțul din stânga jos; un clic pe el vă lasă să creați o ramură sau să schimbați ramura.
+
+> [!NOTE]
+> **Observație: unde rulați comenzile git.** Pe Windows, comenzile `git` din această secțiune merg la fel în PowerShell și în **Git Bash**, terminalul instalat odată cu Git (clic dreapta în folder → *Open Git Bash here*). Restul comenzilor din curs sunt scrise pentru PowerShell.
+
+## 0.6 Baza de date eStudent
 
 ### Teorie
 
@@ -183,7 +448,7 @@ CREATE TABLE note (
 
 Datele sunt alese ca să avem situații interesante pentru aplicație: o studentă care repetă anul (Moisă Cristina), un student transferat (Hogaș Ionel), un student fără nicio înscriere (Condurache George), studenți fără email sau fără număr matricol și note sub 5.
 
-## 0.6 Pornirea bazei de date
+## 0.7 Pornirea bazei de date
 
 ### Teorie
 
@@ -242,7 +507,7 @@ estudent-app-db   postgres:18   Up 6 minutes (healthy)   127.0.0.1:5440->5432/tc
 > [!WARNING]
 > **Port ocupat.** Dacă `docker compose up` spune `port is already allocated` sau `bind: address already in use`, portul 5440 este folosit de alt program. Creați fișierul `.env` cu `DB_PORT=5441` (sau alt port liber) și porniți din nou. Țineți minte portul: serverul din capitolul 2 trebuie să-l folosească.
 
-## 0.7 Interogarea bazei cu psql
+## 0.8 Interogarea bazei cu psql
 
 ### Teorie
 
@@ -329,7 +594,7 @@ SELECT s.nume_student || ' ' || s.prenume_student AS student, d.denumire_discipl
 
 Aceste interogări le va face, începând cu capitolul 2, serverul nostru, iar rezultatul va apărea în pagini web.
 
-## 0.8 Contul aplicației: principiul privilegiului minim
+## 0.9 Contul aplicației: principiul privilegiului minim
 
 ### Teorie
 
@@ -359,7 +624,7 @@ ERROR:  must be owner of table note
 > [!WARNING]
 > **Parolele de laborator.** Parolele din acest repository (`postgres`, `estudent_app_parola`) sunt intenționat simple și publice: servesc doar pentru laboratorul de pe calculatorul vostru. Într-o instalare reală se aleg parole puternice și nu se pun în Git.
 
-## 0.9 Testele proiectului
+## 0.10 Testele proiectului
 
 ### Teorie
 
@@ -391,7 +656,7 @@ Testele bazei de date (tests/db/):
 TOATE TESTELE AU TRECUT.
 ```
 
-## 0.10 Probleme frecvente
+## 0.11 Probleme frecvente
 
 | Mesajul | Cauza | Soluția |
 |---|---|---|
@@ -401,7 +666,7 @@ TOATE TESTELE AU TRECUT.
 | `Conflict. The container name "/estudent-app-db" is already in use` | există deja un container cu acest nume, de la o încercare anterioară | `docker rm -f estudent-app-db`, apoi `docker compose up -d db` |
 | tabelele lipsesc sau datele sunt vechi după ce ați schimbat scripturile | scripturile rulează doar la prima pornire | `docker compose down -v` (șterge volumul!), apoi `docker compose up -d db` |
 
-## 0.11 Documentul Word
+## 0.12 Documentul Word
 
 Lecțiile sunt fișiere Markdown în `docs/`. Din ele se generează documentul Word al cursului, `word/eStudent-Aplicatie-curs.docx`, cu programul **pandoc** și scriptul `scripts/genereaza-word.ps1`. Documentul de la eticheta `etapa-NN` conține capitolele 0..N. Nu îl modificați de mână: se regenerează la fiecare etapă.
 
@@ -428,6 +693,7 @@ Prima comandă pornește baza (prima dată descarcă imaginea `postgres:18`, apr
 3. De ce notele sunt legate de `studenti_grupe` și nu direct de `studenti`?
 4. Ce rol are contul `estudent_app` și de ce nu folosim `postgres` în aplicație?
 5. Ce înseamnă `127.0.0.1:5440:5432` în `docker-compose.yml`?
+6. Ce diferență este între tag-ul `etapa-03` și o ramură? De ce lucrați pe ramura `lucrul-meu` și nu direct după `git checkout etapa-03`?
 
 <details>
 <summary>Răspunsuri</summary>
@@ -437,5 +703,6 @@ Prima comandă pornește baza (prima dată descarcă imaginea `postgres:18`, apr
 3. Pentru că o notă are sens doar într-un context: anul universitar și grupa în care studentul a dat examenul. Același student poate avea înscrieri în mai mulți ani (de exemplu, Moisă Cristina repetă anul III).
 4. `estudent_app` poate doar citi și modifica date. Dacă serverul ar fi compromis, atacatorul nu ar putea șterge tabele sau crea utilizatori (principiul privilegiului minim).
 5. Portul 5432 din container este publicat pe portul 5440 al calculatorului, doar pe adresa locală 127.0.0.1: baza este accesibilă de pe calculatorul nostru, dar nu și din rețea.
+6. Tag-ul este un semn de carte fix: arată mereu commit-ul de la sfârșitul etapei 3. Ramura avansează la fiecare commit. După `git checkout etapa-03` sunteți în starea *detached HEAD*: commit-urile făcute acolo nu sunt ținute minte de nicio ramură și se pot pierde când schimbați ramura. Pe `lucrul-meu`, fiecare commit rămâne în istoric (tag-ul e pentru privit, ramura e pentru lucrat).
 
 </details>
