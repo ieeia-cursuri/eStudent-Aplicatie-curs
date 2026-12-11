@@ -17,6 +17,10 @@ const CAPTURI = {
     { fisier: '01-pagina-start.png', pagina: '/', inaltime: 420 },
     { fisier: '01-api-stare.png', pagina: '/api/stare', latime: 640, inaltime: 120 },
   ],
+  2: [
+    { fisier: '02-structura-facultatii.png', pagina: '/', intreaga: true },
+    { fisier: '02-api-domenii.png', pagina: '/api/domenii', latime: 900, inaltime: 120 },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

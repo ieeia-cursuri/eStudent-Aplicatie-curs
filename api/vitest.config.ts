@@ -7,6 +7,9 @@ export default defineConfig({
   test: {
     globals: true,
     root: './',
+    // calculatoarele lente din laborator pornesc greu prima aplicatie Nest
+    hookTimeout: 30000,
+    testTimeout: 30000,
     include: ['**/*.spec.ts'],
   },
 });

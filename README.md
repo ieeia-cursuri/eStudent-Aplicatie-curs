@@ -43,6 +43,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 |---|---|
 | [`etapa-00`](docs/00-introducere.md) | Introducere: aplicația eStudent și mediul de lucru |
 | [`etapa-01`](docs/01-primul-server-si-prima-pagina.md) | Primul server și prima pagină |
+| [`etapa-02`](docs/02-structura-facultatii.md) | Structura facultății, din baza de date |
 
 ## Documentul Word
 
@@ -56,6 +57,8 @@ powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
 
 ```
 sql/              scripturile bazei de date (schema, datele, contul aplicației)
+api/              serverul NestJS (din capitolul 1)
+web/              interfața React + Vite (din capitolul 1)
 docs/             lecțiile, câte un fișier Markdown pe capitol
 tests/            testele: structura, baza de date; ruleaza.mjs le pornește pe toate
 scripts/          generatorul documentului Word, instrumentul de capturi
