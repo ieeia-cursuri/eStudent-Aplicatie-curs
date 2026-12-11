@@ -13,6 +13,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
+import { Roles } from '../auth/roles.decorator.js';
 import { CreateStudentDto } from './dto/create-student.dto.js';
 import { UpdateStudentDto } from './dto/update-student.dto.js';
 import { StudentsService } from './students.service.js';
@@ -21,6 +22,8 @@ import { StudentsService } from './students.service.js';
 const MAX_PER_PAGE = 50;
 
 @ApiTags('studenti') // grupa rutelor in documentatia /api/docs
+// capitolul 10: secretariatul si profesorii vad studentii; doar secretariatul ii modifica
+@Roles('secretariat', 'profesor')
 @Controller('studenti')
 export class StudentsController {
   constructor(private readonly students: StudentsService) {}
@@ -49,18 +52,21 @@ export class StudentsController {
 
   // POST /api/studenti: corpul cererii (JSON) devine un CreateStudentDto verificat.
   // Raspunsul implicit pentru POST este 201 Created, cu studentul creat.
+  @Roles('secretariat')
   @Post()
   create(@Body() dto: CreateStudentDto) {
     return this.students.create(dto);
   }
 
   // PATCH /api/studenti/7: modificarea partiala (doar campurile trimise)
+  @Roles('secretariat')
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateStudentDto) {
     return this.students.update(id, dto);
   }
 
   // DELETE /api/studenti/7: raspunsul 204 No Content (fara corp) inseamna "sters"
+  @Roles('secretariat')
   @Delete(':id')
   @HttpCode(204)
   async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {

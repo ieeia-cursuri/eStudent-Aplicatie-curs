@@ -61,6 +61,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | [`etapa-07`](docs/07-catalog.md) | Catalogul: introducerea notelor |
 | [`etapa-08`](docs/08-inscrieri.md) | Înscrierea în anul universitar nou |
 | [`etapa-09`](docs/09-autentificare.md) | Autentificarea |
+| [`etapa-10`](docs/10-roluri.md) | Rolurile: secretariat, profesor, student |
 
 ## Documentul Word
 

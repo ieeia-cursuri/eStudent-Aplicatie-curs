@@ -18,6 +18,28 @@ export const SECRETARIAT: Session = {
   },
 }
 
+// Celelalte roluri (capitolul 10)
+export const PROFESOR: Session = {
+  token: 'token-profesor',
+  utilizator: {
+    pk_utilizator: 2,
+    nume_utilizator: 'profesor',
+    nume_complet: 'Profesor de laborator',
+    rol: 'profesor',
+    pk_student: null,
+  },
+}
+export const STUDENT: Session = {
+  token: 'token-student',
+  utilizator: {
+    pk_utilizator: 3,
+    nume_utilizator: 'ioana.andries',
+    nume_complet: 'Ioana Andrieș',
+    rol: 'student',
+    pk_student: 1,
+  },
+}
+
 // Deseneaza aplicatia la o adresa data, ca in browser:
 //   MemoryRouter - un router care tine adresa in memorie, potrivit pentru teste;
 //   un QueryClient nou pentru fiecare test, ca testele sa nu-si imparta cache-ul.

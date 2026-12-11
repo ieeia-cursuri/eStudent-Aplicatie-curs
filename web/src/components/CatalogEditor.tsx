@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { saveGrades, type Catalog } from '../api.ts'
+import { useAuth } from '../auth-context.ts'
 import { isValidGrade, toGrade } from '../grades.ts'
+import { hasRole } from '../roles.ts'
 import { GradesTable } from './GradesTable.tsx'
 
 interface CatalogEditorProps {
@@ -19,6 +21,8 @@ function today(): string {
 // Introducerea notelor pentru un catalog: tine minte notele schimbate si le salveaza.
 export function CatalogEditor({ catalog, group, discipline, year }: CatalogEditorProps) {
   const queryClient = useQueryClient()
+  // capitolul 10: doar profesorii dau note; ceilalti vad catalogul
+  const canEdit = hasRole(useAuth().user, 'profesor')
   // doar notele schimbate de profesor: pk_student_grupa -> textul din camp
   const [edits, setEdits] = useState<Map<number, string>>(new Map())
   const [examDate, setExamDate] = useState(today())
@@ -54,7 +58,11 @@ export function CatalogEditor({ catalog, group, discipline, year }: CatalogEdito
   const invalid = [...edits.values()].some((v) => !isValidGrade(v))
 
   if (catalog.randuri.length === 0) {
-    return <p className="info">Niciun student nu este înscris în grupa {catalog.grupa} în {catalog.an_universitar}.</p>
+    return (
+      <p className="info">
+        Niciun student nu este înscris în grupa {catalog.grupa} în {catalog.an_universitar}.
+      </p>
+    )
   }
 
   return (
@@ -62,16 +70,19 @@ export function CatalogEditor({ catalog, group, discipline, year }: CatalogEdito
       <h2 className="sectiune">
         {catalog.disciplina} · grupa {catalog.grupa} · {catalog.an_universitar}
       </h2>
-      <GradesTable rows={catalog.randuri} edits={edits} onChange={onChange} />
-      <div className="salvare">
-        <label>
-          Data examenului
-          <input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} />
-        </label>
-        <button onClick={() => save.mutate()} disabled={edits.size === 0 || invalid || save.isPending}>
-          {save.isPending ? 'Se salvează...' : `Salvează notele (${edits.size})`}
-        </button>
-      </div>
+      <GradesTable rows={catalog.randuri} edits={edits} onChange={onChange} readOnly={!canEdit} />
+      {!canEdit && <p className="info">Doar profesorii pot modifica notele.</p>}
+      {canEdit && (
+        <div className="salvare">
+          <label>
+            Data examenului
+            <input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} />
+          </label>
+          <button onClick={() => save.mutate()} disabled={edits.size === 0 || invalid || save.isPending}>
+            {save.isPending ? 'Se salvează...' : `Salvează notele (${edits.size})`}
+          </button>
+        </div>
+      )}
       {invalid && <p className="eroare">Notele sunt numere întregi între 1 și 10 (sau câmp gol, fără notă).</p>}
       {save.error && (
         <p className="eroare" role="alert">

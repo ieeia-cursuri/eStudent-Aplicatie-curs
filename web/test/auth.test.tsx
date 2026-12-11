@@ -51,7 +51,7 @@ describe('autentificarea', () => {
   it('„Ieșire” inchide sesiunea', async () => {
     mockFetch({ [LIST]: page })
     renderAt('/studenti')
-    expect(screen.getByText('Secretariatul facultății (secretariat)')).toBeTruthy()
+    expect(screen.getByText('Secretariatul facultății (Secretariat)')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Ieșire' }))
     expect(await screen.findByRole('heading', { name: 'Autentificare' })).toBeTruthy()
     expect(loadSession()).toBeNull()

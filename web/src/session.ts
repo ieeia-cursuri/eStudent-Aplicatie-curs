@@ -1,3 +1,5 @@
+import type { Role } from './roles.ts'
+
 // Sesiunea utilizatorului (capitolul 9): tokenul primit la autentificare si datele utilizatorului.
 // O pastram in localStorage, ca sa ramana dupa reincarcarea paginii sau redeschiderea browserului.
 
@@ -6,7 +8,7 @@ export interface AuthUser {
   pk_utilizator: number
   nume_utilizator: string
   nume_complet: string
-  rol: string
+  rol: Role // capitolul 10: unul dintre cele trei roluri, nu orice text
   pk_student: number | null
 }
 

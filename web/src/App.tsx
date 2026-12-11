@@ -5,6 +5,7 @@ import { CatalogPage } from './pages/CatalogPage.tsx'
 import { EnrolmentsPage } from './pages/EnrolmentsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
+import { MyRecordPage } from './pages/MyRecordPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { StudentFormPage } from './pages/StudentFormPage.tsx'
 import { StudentPage } from './pages/StudentPage.tsx'
@@ -20,12 +21,20 @@ function App() {
         <Route path="login" element={<LoginPage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<HomePage />} />
-          <Route path="studenti" element={<StudentsPage />} />
-          <Route path="studenti/nou" element={<StudentFormPage />} />
-          <Route path="studenti/:id" element={<StudentPage />} />
-          <Route path="studenti/:id/modifica" element={<StudentFormPage />} />
-          <Route path="catalog" element={<CatalogPage />} />
-          <Route path="inscrieri" element={<EnrolmentsPage />} />
+          {/* capitolul 10: paginile fiecarui rol (aceleasi reguli ca pe server) */}
+          <Route element={<RequireAuth roles={['secretariat', 'profesor']} />}>
+            <Route path="studenti" element={<StudentsPage />} />
+            <Route path="studenti/:id" element={<StudentPage />} />
+            <Route path="catalog" element={<CatalogPage />} />
+          </Route>
+          <Route element={<RequireAuth roles={['secretariat']} />}>
+            <Route path="studenti/nou" element={<StudentFormPage />} />
+            <Route path="studenti/:id/modifica" element={<StudentFormPage />} />
+            <Route path="inscrieri" element={<EnrolmentsPage />} />
+          </Route>
+          <Route element={<RequireAuth roles={['student']} />}>
+            <Route path="situatia-mea" element={<MyRecordPage />} />
+          </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

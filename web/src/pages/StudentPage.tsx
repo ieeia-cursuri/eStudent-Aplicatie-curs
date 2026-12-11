@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router'
 import { deleteStudent, getJson, type StudentDetail } from '../api.ts'
+import { useAuth } from '../auth-context.ts'
 import { EnrollmentCard } from '../components/EnrollmentCard.tsx'
 import { StudentInfo } from '../components/StudentInfo.tsx'
+import { hasRole } from '../roles.ts'
 
 // Fisa studentului: /studenti/:id. Pagina este compusa din componente mai mici.
 export function StudentPage() {
@@ -10,6 +12,7 @@ export function StudentPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+  const { user } = useAuth()
 
   // citirea: useQuery, cu cheia ['student', id]
   const { data: student, error } = useQuery({
@@ -50,14 +53,17 @@ export function StudentPage() {
             <h1>
               {student.nume_student} {student.prenume_student}
             </h1>
-            <div className="butoane">
-              <Link className="buton secundar" to={`/studenti/${student.pk_student}/modifica`}>
-                Modifică datele
-              </Link>
-              <button className="pericol" onClick={onDelete} disabled={removal.isPending}>
-                Șterge studentul
-              </button>
-            </div>
+            {/* capitolul 10: doar secretariatul modifica sau sterge studenti */}
+            {hasRole(user, 'secretariat') && (
+              <div className="butoane">
+                <Link className="buton secundar" to={`/studenti/${student.pk_student}/modifica`}>
+                  Modifică datele
+                </Link>
+                <button className="pericol" onClick={onDelete} disabled={removal.isPending}>
+                  Șterge studentul
+                </button>
+              </div>
+            )}
           </div>
           {removal.error && (
             <p className="eroare" role="alert">

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mockFetch, Reply, sentBody } from './fetch-mock.ts'
-import { renderAt } from './render.tsx'
+import { PROFESOR, renderAt } from './render.tsx'
 
 afterEach(() => {
   cleanup()
@@ -49,7 +49,7 @@ describe('pagina Catalog', () => {
       '/api/catalog?grupa=5&disciplina=7&an=3': catalog,
       'PUT /api/catalog': { adaugate: 1, modificate: 1, sterse: 0 },
     })
-    renderAt('/catalog?an=3&grupa=5&disciplina=7')
+    renderAt('/catalog?an=3&grupa=5&disciplina=7', PROFESOR) // doar profesorii dau note
     expect(await screen.findByRole('heading', { name: 'Sisteme · grupa 6403 · 2026-2027' })).toBeTruthy()
     const save = screen.getByRole('button', { name: /Salvează notele/ }) as HTMLButtonElement
     expect(save.disabled).toBe(true) // nimic schimbat inca
@@ -76,7 +76,7 @@ describe('pagina Catalog', () => {
 
   it('o nota gresita blocheaza salvarea', async () => {
     mockFetch({ ...common, '/api/catalog?grupa=5&disciplina=7&an=3': catalog })
-    renderAt('/catalog?an=3&grupa=5&disciplina=7')
+    renderAt('/catalog?an=3&grupa=5&disciplina=7', PROFESOR) // doar profesorii dau note
     fireEvent.change(await screen.findByLabelText('Nota Hogaș Ionel'), { target: { value: '11' } })
     expect(screen.getByText(/Notele sunt numere întregi între 1 și 10/)).toBeTruthy()
     expect((screen.getByRole('button', { name: /Salvează notele/ }) as HTMLButtonElement).disabled).toBe(true)
@@ -88,7 +88,7 @@ describe('pagina Catalog', () => {
       '/api/catalog?grupa=5&disciplina=7&an=3': catalog,
       'PUT /api/catalog': new Reply(400, { message: 'Unii studenți nu sunt înscriși', statusCode: 400 }),
     })
-    renderAt('/catalog?an=3&grupa=5&disciplina=7')
+    renderAt('/catalog?an=3&grupa=5&disciplina=7', PROFESOR) // doar profesorii dau note
     fireEvent.change(await screen.findByLabelText('Nota Hogaș Ionel'), { target: { value: '7' } })
     fireEvent.click(screen.getByRole('button', { name: /Salvează notele/ }))
     expect((await screen.findByRole('alert')).textContent).toBe('Unii studenți nu sunt înscriși')

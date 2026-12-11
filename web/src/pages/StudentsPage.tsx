@@ -1,6 +1,8 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { useAuth } from '../auth-context.ts'
+import { hasRole } from '../roles.ts'
 import { getJson, type Page, type StudentRow } from '../api.ts'
 
 const PER_PAGE = 10 // cati studenti afisam pe o pagina
@@ -9,6 +11,7 @@ const PER_PAGE = 10 // cati studenti afisam pe o pagina
 // Textul cautat si numarul paginii stau in adresa: /studenti?cautare=pop&pagina=2
 export function StudentsPage() {
   const [params, setParams] = useSearchParams()
+  const { user } = useAuth()
   const search = params.get('cautare') ?? '' // ?? = valoarea din dreapta, daca lipseste parametrul
   const page = Number(params.get('pagina') ?? '1') || 1
 
@@ -44,9 +47,12 @@ export function StudentsPage() {
     <>
       <div className="titlu-pagina">
         <h1>Studenți</h1>
-        <Link className="buton" to="/studenti/nou">
-          + Student nou
-        </Link>
+        {/* capitolul 10: doar secretariatul adauga studenti */}
+        {hasRole(user, 'secretariat') && (
+          <Link className="buton" to="/studenti/nou">
+            + Student nou
+          </Link>
+        )}
       </div>
       <form className="cautare" role="search" onSubmit={onSubmit}>
         {/* key: campul se reface cand se schimba cautarea din adresa (de exemplu, din meniu) */}
@@ -68,9 +74,7 @@ export function StudentsPage() {
       {error && <p className="eroare">Nu pot încărca lista: {error.message}</p>}
       {!data && !error && <p className="info">Se încarcă lista studenților...</p>}
 
-      {data && data.elemente.length === 0 && (
-        <p className="info">Niciun student nu corespunde căutării „{search}”.</p>
-      )}
+      {data && data.elemente.length === 0 && <p className="info">Niciun student nu corespunde căutării „{search}”.</p>}
 
       {data && data.elemente.length > 0 && (
         <>

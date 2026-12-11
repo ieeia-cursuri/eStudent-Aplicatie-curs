@@ -20,7 +20,7 @@ describe('Catalogul (e2e)', () => {
     app = moduleFixture.createNestApplication();
     configureApp(app);
     await app.init();
-    agent = await signedIn(app);
+    agent = await signedIn(app, 'profesor'); // capitolul 10: doar profesorii dau note
   });
 
   afterAll(async () => {

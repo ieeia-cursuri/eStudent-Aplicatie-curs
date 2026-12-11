@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { AuthUser, TokenPayload } from './auth-user.js';
+import { isRole } from './role.js';
 
 // Un hash bcrypt al unei parole pe care nu o stie nimeni. Il folosim cand utilizatorul nu exista,
 // ca raspunsul sa dureze la fel de mult ca pentru o parola gresita (vezi signIn).
@@ -39,7 +40,9 @@ export class AuthService {
 }
 
 // doar campurile publice; hash-ul parolei nu paraseste serviciul
-function toAuthUser(u: AuthUser & { parola_hash: string }): AuthUser {
+function toAuthUser(u: Omit<AuthUser, 'rol'> & { rol: string; parola_hash: string }): AuthUser {
+  // baza de date garanteaza rolul (ck_utilizatori_rol); verificam totusi, ca tipul sa fie Role
+  if (!isRole(u.rol)) throw new Error(`Rol necunoscut: ${u.rol}`);
   return {
     pk_utilizator: u.pk_utilizator,
     nume_utilizator: u.nume_utilizator,

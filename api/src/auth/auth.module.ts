@@ -4,6 +4,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthController } from './auth.controller.js';
 import { AuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
+import { RolesGuard } from './roles.guard.js';
 
 // Cheia secreta cu care se semneaza tokenurile, din variabila JWT_SECRET (.env).
 // Algoritmul HS256 cere cel putin 32 de octeti; o cheie scurta se ghiceste mai usor.
@@ -27,6 +28,8 @@ function jwtSecret(): string {
     AuthService,
     // APP_GUARD: garda devine globala, pentru toate rutele tuturor modulelor
     { provide: APP_GUARD, useClass: AuthGuard },
+    // a doua garda globala (capitolul 10): rolurile. Gardile ruleaza in ordinea inregistrarii.
+    { provide: APP_GUARD, useClass: RolesGuard },
   ],
 })
 export class AuthModule {}

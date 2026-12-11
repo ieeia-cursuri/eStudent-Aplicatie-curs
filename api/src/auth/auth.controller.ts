@@ -1,7 +1,8 @@
-import { Body, Controller, Get, HttpCode, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import type { AuthRequest } from './auth.guard.js';
+import type { AuthUser } from './auth-user.js';
 import { AuthService } from './auth.service.js';
+import { CurrentUser } from './current-user.decorator.js';
 import { SignInDto } from './dto/sign-in.dto.js';
 import { Public } from './public.decorator.js';
 
@@ -20,7 +21,8 @@ export class AuthController {
 
   // GET /api/autentificare/eu: utilizatorul caruia ii apartine tokenul
   @Get('eu')
-  me(@Req() request: AuthRequest) {
-    return request.user;
+  // @CurrentUser() (capitolul 10) inlocuieste @Req() request si request.user
+  me(@CurrentUser() user: AuthUser) {
+    return user;
   }
 }

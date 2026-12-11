@@ -1,7 +1,7 @@
 // Capturile de ecran din lectii: deschide interfata (Vite, http://localhost:5173)
 // in Chrome si salveaza imaginile in docs/img/. Serverul (api) si interfata (web)
 // trebuie sa fie pornite, pe baza de lucru.
-// Utilizare: node scripts/capturi/capturi.mjs <etapa>     (ex. 1)
+// Utilizare: node scripts/capturi/capturi.mjs <etapa> [fisier]     (ex. 1)
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -173,10 +173,37 @@ const CAPTURI = {
     },
     { fisier: '09-autentificat.png', pagina: '/', inaltime: 420, autentificare },
   ],
+  10: [
+    {
+      fisier: '10-situatia-mea.png',
+      pagina: '/situatia-mea',
+      intreaga: true,
+      autentificare: (p, web) => autentificare(p, web, 'ioana.andries'),
+    },
+    {
+      fisier: '10-acces-interzis.png',
+      pagina: '/studenti',
+      inaltime: 300,
+      autentificare: (p, web) => autentificare(p, web, 'ioana.andries'),
+    },
+    {
+      fisier: '10-fisa-profesor.png',
+      pagina: '/studenti/8',
+      inaltime: 420,
+      autentificare: (p, web) => autentificare(p, web, 'profesor'),
+    },
+    {
+      fisier: '10-catalog-secretariat.png',
+      pagina: '/catalog?an=2&grupa=5&disciplina=7',
+      intreaga: true,
+      autentificare,
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);
-const lista = CAPTURI[etapa];
+// al doilea argument (optional): doar captura cu acest nume de fisier
+const lista = CAPTURI[etapa]?.filter((c) => !process.argv[3] || c.fisier === process.argv[3]);
 if (!lista) throw new Error(`Nu exista capturi pentru etapa ${process.argv[2]}`);
 
 const browser = await porneste();
