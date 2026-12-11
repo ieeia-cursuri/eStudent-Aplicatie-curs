@@ -266,6 +266,12 @@ const CAPTURI = {
       },
     },
   ],
+  13: [
+    // interfata construita pentru productie, din containerul estudent-app-web (nginx): fara eticheta de mediu
+    { fisier: '13-docker.png', web: 'http://localhost:8088', pagina: '/studenti/8', inaltime: 520, autentificare },
+    // interfata din "npm run dev": antetul cu eticheta VITE_MEDIU
+    { fisier: '13-dezvoltare.png', pagina: '/', element: '.antet', autentificare },
+  ],
 };
 
 const etapa = Number(process.argv[2]);
@@ -281,8 +287,10 @@ for (const c of lista) {
     locale: 'ro-RO',
   });
   const pagina = await context.newPage();
-  if (c.autentificare) await c.autentificare(pagina, WEB);
-  await pagina.goto(WEB + c.pagina, { waitUntil: 'networkidle' });
+  // c.web: alta adresa a interfetei (capitolul 13: aplicatia din Docker, http://localhost:8088)
+  const web = c.web ?? WEB;
+  if (c.autentificare) await c.autentificare(pagina, web);
+  await pagina.goto(web + c.pagina, { waitUntil: 'networkidle' });
   if (c.inainte) await c.inainte(pagina);
   await pagina.waitForTimeout(300);
   const tinta = c.element ? pagina.locator(c.element) : pagina;

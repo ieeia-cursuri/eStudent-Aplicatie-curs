@@ -7,7 +7,7 @@ Secretariatul primește lista studenților din anul I ca tabel Excel. În loc s�
 ## Ce trebuie să știi dinainte
 
 - [Capitolul 5](05-formulare.md): DTO-urile și `class-validator`; `FormData` folosit la formularul de căutare.
-- [Capitolul 6](06-stergere-erori.md): `PrismaExceptionFilter` (constrângerile încălcate devin `409`).
+- [Capitolul 6](06-stergere-erori-documentatie.md): `PrismaExceptionFilter` (constrângerile încălcate devin `409`).
 - [Capitolul 9](09-autentificare.md) și [capitolul 10](10-roluri.md): gărzile, antetul `Authorization`, `@Roles(...)`.
 - Din Excel: „Salvare ca” → tipul „CSV UTF-8”.
 

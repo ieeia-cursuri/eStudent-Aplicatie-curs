@@ -35,6 +35,12 @@ for (const f of lectii) {
     }
   });
 
+  test(`${f}: legaturile spre alte lectii exista`, () => {
+    for (const m of text.matchAll(/\]\((\d\d-[^)#]+\.md)/g)) {
+      assert.ok(existsSync(`docs/${m[1]}`), `lipseste lectia ${m[1]}`);
+    }
+  });
+
   test(`${f}: fara date personale`, () => {
     assert.doesNotMatch(text, /C:\\Users\\|@academic\./i);
   });

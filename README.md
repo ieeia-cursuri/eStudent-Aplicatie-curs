@@ -39,6 +39,14 @@ cd api; npm install; npm run start:dev     # serverul: http://localhost:3000/api
 cd web; npm install; npm run dev           # interfața: http://localhost:5173
 ```
 
+### Toată aplicația în Docker (din capitolul 13)
+
+```powershell
+docker compose up -d --build --wait   # baza, serverul și interfața, construite pentru producție
+```
+
+Aplicația se deschide la http://localhost:8088 (portul se schimbă cu `WEB_PORT` într-un fișier `.env` lângă `docker-compose.yml`; modelul: `.env.example`). Prima construire durează câteva minute. Oprirea: `docker compose stop`.
+
 ## Testele
 
 ```powershell
@@ -64,6 +72,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | [`etapa-10`](docs/10-roluri.md) | Rolurile: secretariat, profesor, student |
 | [`etapa-11`](docs/11-rapoarte.md) | Rapoarte și grafice |
 | [`etapa-12`](docs/12-import-export.md) | Importul și exportul datelor |
+| [`etapa-13`](docs/13-docker.md) | Configurarea și livrarea cu Docker |
 
 ## Documentul Word
 

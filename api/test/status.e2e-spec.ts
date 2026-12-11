@@ -29,6 +29,11 @@ describe('GET /api/stare (e2e)', () => {
     expect(r.body).toMatchObject({ aplicatie: 'eStudent', versiune: '0.1.0' });
   });
 
+  it('GET /api/stare/baza: baza de date raspunde, fara autentificare', async () => {
+    const r = await request(app.getHttpServer()).get('/api/stare/baza').expect(200);
+    expect(r.body).toEqual({ baza_de_date: 'ok' });
+  });
+
   it('o ruta inexistenta da 404', async () => {
     await request(app.getHttpServer()).get('/api/nu-exista').expect(404);
   });

@@ -1,0 +1,16 @@
+# Ce NU se copiaza in imagine (COPY . .): pachetele si rezultatele locale se refac in imagine,
+# iar .env (secretele locale) nu are ce cauta intr-o imagine Docker.
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.env
+src/generated
+test
+# instructiunile pentru asistentii AI adaugate de generatoare
+AGENTS.md
+CLAUDE.md
+.agents
+.claude
+.windsurf
+skills-lock.json

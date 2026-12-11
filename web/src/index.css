@@ -576,3 +576,15 @@ button.iesire {
 .rezumat strong {
   color: var(--text);
 }
+
+/* configurarea (capitolul 13): eticheta mediului de lucru, in dreapta antetului */
+.antet .mediu {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid #f4c95d;
+  border-radius: 999px;
+  color: #f4c95d;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

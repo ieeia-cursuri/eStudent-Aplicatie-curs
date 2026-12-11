@@ -1,15 +1,17 @@
 # eStudent - serviciile Docker.
 #
-#   docker compose up -d db        porneste baza de date (containerul estudent-app-db)
-#   docker compose ps              starea containerului (healthy = gata de lucru)
-#   docker compose stop            oprire (datele raman in volum)
-#   docker compose down -v         oprire si STERGEREA datelor (baza se recreeaza la urmatoarea pornire)
+#   docker compose up -d db                porneste doar baza de date (containerul estudent-app-db), pentru lucru
+#   docker compose up -d --build --wait    capitolul 13: TOATA aplicatia (baza, serverul, interfata),
+#                                          construita pentru productie: http://localhost:8088
+#   docker compose ps                      starea containerelor (healthy = gata de lucru)
+#   docker compose stop                    oprire (datele raman in volum)
+#   docker compose down -v                 oprire si STERGEREA datelor (baza se recreeaza la urmatoarea pornire)
 #
 # La PRIMA pornire (volum gol), PostgreSQL ruleaza automat, in ordine alfabetica,
 # scripturile din sql/ (montat in /docker-entrypoint-initdb.d): baza se creeaza
 # si se populeaza singura.
 #
-# Portul si parola se pot schimba intr-un fisier .env langa acest fisier
+# Porturile, parola si cheia JWT se pot schimba intr-un fisier .env langa acest fisier
 # (modelul: .env.example). Fara .env se folosesc valorile implicite de laborator.
 name: estudent-app
 
@@ -37,6 +39,41 @@ services:
       interval: 3s
       timeout: 3s
       retries: 40
+
+  # Capitolul 13: serverul NestJS, construit din api/Dockerfile.
+  api:
+    build: ./api
+    image: estudent-app-api
+    container_name: estudent-app-api
+    environment:
+      # in reteaua Docker, baza de date se numeste "db" (numele serviciului) si asculta pe 5432
+      DATABASE_URL: postgresql://estudent_app:estudent_app_parola@db:5432/estudent
+      JWT_SECRET: ${JWT_SECRET:-laborator-estudent-cheie-secreta-de-cel-putin-32-caractere}
+      TZ: Europe/Bucharest
+    # fara "ports": serverul nu se vede din afara; ajungem la el doar prin nginx (serviciul web)
+    depends_on:
+      db:
+        condition: service_healthy # porneste dupa ce baza de date este gata
+    healthcheck:
+      # serverul este "sanatos" cand raspunde si poate lucra cu baza (capitolul 13: /api/stare/baza)
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/stare/baza').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      # la pornire (start_period) intreaba des, la 2 secunde; apoi doar la 30 de secunde
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+
+  # Capitolul 13: interfata construita de Vite, trimisa de nginx (web/Dockerfile, web/nginx.conf).
+  web:
+    build: ./web
+    image: estudent-app-web
+    container_name: estudent-app-web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8088}:80"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   estudent-app-date:
