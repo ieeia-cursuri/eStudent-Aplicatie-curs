@@ -4,6 +4,8 @@ Gestiunea studenților și a notelor unei facultăți, construită pas cu pas cu
 
 Cursul are 14 capitole. Fiecare capitol se termină cu o funcționalitate nouă care merge și explică, în paralel, un concept NestJS și un concept React/Vite. Fiecare etapă are o etichetă Git (`etapa-00` … `etapa-14`): codul exact de la sfârșitul capitolului, lecția și testele.
 
+📖 **Citește cursul online:** [ieeia-cursuri.github.io/eStudent-Aplicatie-curs](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/) (lecțiile, cu căutare).
+
 ## Cerințe
 
 - Git, Node.js 24 LTS, Docker Desktop, Visual Studio Code (instalarea pas cu pas: [lecția 0](docs/00-introducere.md)).
@@ -89,6 +91,17 @@ sau `node tests/ruleaza.mjs --e2e`. Cu `$env:E2E_BROWSER = 'msedge'` se foloseș
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
+```
+
+## Site-ul cursului
+
+Lecțiile se pot citi și ca site: **[ieeia-cursuri.github.io/eStudent-Aplicatie-curs](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/)**. Site-ul are meniu cu lucrările, căutare și, sub titlul fiecărei lecții, butoanele etapei: codul (zip), documentul Word, fișierele de pe GitHub și diferențele față de etapa anterioară. Arată conținutul ultimei etape (`main`); codul unei etape anume îl iei de la tag-ul ei.
+
+Site-ul se reconstruiește automat la fiecare push pe `main` (`.github/workflows/site.yml`), cu [MkDocs](https://www.mkdocs.org/) și tema Material, din aceleași fișiere `docs/*.md` ca documentul Word. Ca să-l vezi local înainte de publicare (opțional, cere Python 3):
+
+```powershell
+pip install -r scripts/site-requirements.txt
+mkdocs serve        # apoi deschizi http://127.0.0.1:8000/eStudent-Aplicatie-curs/
 ```
 
 ## Structura
