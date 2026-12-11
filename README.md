@@ -63,6 +63,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | [`etapa-09`](docs/09-autentificare.md) | Autentificarea |
 | [`etapa-10`](docs/10-roluri.md) | Rolurile: secretariat, profesor, student |
 | [`etapa-11`](docs/11-rapoarte.md) | Rapoarte și grafice |
+| [`etapa-12`](docs/12-import-export.md) | Importul și exportul datelor |
 
 ## Documentul Word
 

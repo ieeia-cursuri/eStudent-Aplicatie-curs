@@ -89,6 +89,16 @@ export class StudentsService {
     return this.prisma.studenti.create({ data: { ...dto, data_nasterii: toDate(dto.data_nasterii) } });
   }
 
+  // Capitolul 12: adauga toti studentii dintr-un fisier, cu o singura comanda INSERT.
+  // createMany este o singura instructiune SQL: se adauga toti sau niciunul
+  // (de exemplu, daca un numar matricol exista deja, PrismaExceptionFilter raspunde cu 409).
+  async createMany(dtos: CreateStudentDto[]): Promise<{ importati: number }> {
+    const result = await this.prisma.studenti.createMany({
+      data: dtos.map((dto) => ({ ...dto, data_nasterii: toDate(dto.data_nasterii) })),
+    });
+    return { importati: result.count };
+  }
+
   // Modifica doar campurile primite; 404 daca studentul nu exista.
   async update(id: number, dto: UpdateStudentDto) {
     await this.ensureExists(id);

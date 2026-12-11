@@ -222,6 +222,50 @@ const CAPTURI = {
       },
     },
   ],
+  12: [
+    { fisier: '12-lista-import.png', pagina: '/studenti', inaltime: 300, autentificare },
+    {
+      // un fisier cu greseli: serverul raspunde 400 cu cate un mesaj pe linie
+      fisier: '12-import-erori.png',
+      pagina: '/studenti/import',
+      inaltime: 600,
+      autentificare,
+      inainte: async (p) => {
+        const csv = 'nume_student;prenume_student;nr_matricol;data_nasterii;email\r\n' +
+          'Popa;Ana;1101;2006-04-12;ana.popa@student.exemplu.ro\r\n;Dan;1102;;\r\nRusu;Ion;11o3;2006-02-30;ion.rusu\r\n';
+        await p.getByLabel('Fișierul CSV').setInputFiles({ name: 'studenti-gresit.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+        await p.getByRole('button', { name: 'Importă' }).click();
+        await p.getByRole('alert').waitFor();
+      },
+    },
+    {
+      // fisierul exemplu din docs/exemple (studentii adaugati se sterg dupa captura)
+      fisier: '12-import-reusit.png',
+      pagina: '/studenti/import',
+      inaltime: 560,
+      autentificare,
+      inainte: async (p) => {
+        await p.getByLabel('Fișierul CSV').setInputFiles('docs/exemple/studenti-noi.csv');
+        await p.getByRole('button', { name: 'Importă' }).click();
+        await p.getByRole('status').waitFor();
+      },
+    },
+    {
+      // butonul Descarca CSV; fisierul descarcat se pastreaza in .lucru/ pentru lectie
+      fisier: '12-catalog-csv.png',
+      pagina: '/catalog?an=2&grupa=5&disciplina=7',
+      inaltime: 420,
+      autentificare: (p, web) => autentificare(p, web, 'profesor'),
+      inainte: async (p) => {
+        const [descarcare] = await Promise.all([
+          p.waitForEvent('download'),
+          p.getByRole('button', { name: 'Descarcă CSV' }).click(),
+        ]);
+        await descarcare.saveAs('.lucru/' + descarcare.suggestedFilename());
+        console.log('descarcat', descarcare.suggestedFilename());
+      },
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

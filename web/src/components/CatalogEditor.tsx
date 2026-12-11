@@ -1,9 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { saveGrades, type Catalog } from '../api.ts'
+import { downloadFile, saveGrades, type Catalog } from '../api.ts'
 import { useAuth } from '../auth-context.ts'
 import { isValidGrade, toGrade } from '../grades.ts'
 import { hasRole } from '../roles.ts'
+import { saveFile } from '../save-file.ts'
 import { GradesTable } from './GradesTable.tsx'
 
 interface CatalogEditorProps {
@@ -44,6 +45,12 @@ export function CatalogEditor({ catalog, group, discipline, year }: CatalogEdito
     },
   })
 
+  // capitolul 12: catalogul ca fisier CSV (pentru Excel); il pot descarca toti cei care il vad
+  const download = useMutation({
+    mutationFn: () => downloadFile(`/api/catalog/export?grupa=${group}&disciplina=${discipline}&an=${year}`),
+    onSuccess: ({ blob, fileName }) => saveFile(blob, fileName),
+  })
+
   function onChange(pk: number, value: string) {
     const original = catalog.randuri.find((r) => r.pk_student_grupa === pk)?.nota
     const originalText = original == null ? '' : String(original)
@@ -70,6 +77,12 @@ export function CatalogEditor({ catalog, group, discipline, year }: CatalogEdito
       <h2 className="sectiune">
         {catalog.disciplina} · grupa {catalog.grupa} · {catalog.an_universitar}
       </h2>
+      <p className="comenzi">
+        <button type="button" className="legatura" onClick={() => download.mutate()} disabled={download.isPending}>
+          Descarcă CSV
+        </button>
+        {download.error && <span className="eroare"> {download.error.message}</span>}
+      </p>
       <GradesTable rows={catalog.randuri} edits={edits} onChange={onChange} readOnly={!canEdit} />
       {!canEdit && <p className="info">Doar profesorii pot modifica notele.</p>}
       {canEdit && (

@@ -4,6 +4,7 @@ import { RequireAuth } from './components/RequireAuth.tsx'
 import { CatalogPage } from './pages/CatalogPage.tsx'
 import { EnrolmentsPage } from './pages/EnrolmentsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
+import { ImportPage } from './pages/ImportPage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { MyRecordPage } from './pages/MyRecordPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
@@ -31,6 +32,7 @@ function App() {
           </Route>
           <Route element={<RequireAuth roles={['secretariat']} />}>
             <Route path="studenti/nou" element={<StudentFormPage />} />
+            <Route path="studenti/import" element={<ImportPage />} />
             <Route path="studenti/:id/modifica" element={<StudentFormPage />} />
             <Route path="inscrieri" element={<EnrolmentsPage />} />
           </Route>

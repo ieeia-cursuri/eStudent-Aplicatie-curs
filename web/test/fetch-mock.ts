@@ -1,12 +1,15 @@
 import { vi } from 'vitest'
 
-// Un raspuns simulat cu un cod anume (de exemplu 400, cu mesajele de eroare)
+// Un raspuns simulat cu un cod anume (de exemplu 400, cu mesajele de eroare).
+// Capitolul 12: un corp de tip text se trimite ca atare (un fisier), cu antetele date.
 export class Reply {
   status: number
   body: unknown
-  constructor(status: number, body: unknown) {
+  headers: Record<string, string>
+  constructor(status: number, body: unknown, headers: Record<string, string> = {}) {
     this.status = status
     this.body = body
+    this.headers = headers
   }
 }
 
@@ -23,6 +26,7 @@ export function mockFetch(raspunsuri: Record<string, unknown>) {
       const r = raspunsuri[cheie]
       const reply = r instanceof Reply ? r : new Reply(200, r)
       if (reply.status === 204) return new Response(null, { status: 204 }) // fara corp
+      if (typeof reply.body === 'string') return new Response(reply.body, { status: reply.status, headers: reply.headers })
       return new Response(JSON.stringify(reply.body), {
         status: reply.status,
         headers: { 'content-type': 'application/json' },

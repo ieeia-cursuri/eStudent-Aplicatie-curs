@@ -243,3 +243,28 @@ export interface GroupReport {
   promovati: number
   media: number | null
 }
+
+// Fisierele (capitolul 12)
+// Descarca un fisier de la server: continutul (un Blob, adica octeti cu un tip) si numele
+// lui, din antetul Content-Disposition: attachment; filename="catalog-6403-SAD1-2025-2026.csv"
+export async function downloadFile(url: string): Promise<{ blob: Blob; fileName: string }> {
+  const raspuns = await fetch(url, { headers: authHeaders() })
+  if (!raspuns.ok) await readResponse(raspuns, url) // arunca ApiError, cu mesajul serverului
+  const disposition = raspuns.headers.get('content-disposition') ?? ''
+  const fileName = /filename="([^"]+)"/.exec(disposition)?.[1] ?? 'fisier'
+  return { blob: await raspuns.blob(), fileName }
+}
+
+// Trimite un formular cu fisiere (FormData). FARA antetul content-type: browserul il pune
+// singur, "multipart/form-data; boundary=...", cu sirul care desparte partile formularului.
+export async function sendForm<T>(url: string, form: FormData): Promise<T> {
+  const raspuns = await fetch(url, { method: 'POST', headers: authHeaders(), body: form })
+  return readResponse<T>(raspuns, url)
+}
+
+// File = un fisier ales de utilizator (din <input type="file">); File extinde Blob cu name
+export function importStudents(file: File): Promise<{ importati: number }> {
+  const form = new FormData()
+  form.append('fisier', file) // numele campului asteptat de FileInterceptor('fisier')
+  return sendForm('/api/studenti/import', form)
+}

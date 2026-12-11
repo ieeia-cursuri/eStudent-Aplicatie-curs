@@ -49,9 +49,15 @@ export function StudentsPage() {
         <h1>Studenți</h1>
         {/* capitolul 10: doar secretariatul adauga studenti */}
         {hasRole(user, 'secretariat') && (
-          <Link className="buton" to="/studenti/nou">
-            + Student nou
-          </Link>
+          <div className="butoane">
+            {/* capitolul 12: importul dintr-un fisier CSV */}
+            <Link className="buton secundar" to="/studenti/import">
+              Import CSV
+            </Link>
+            <Link className="buton" to="/studenti/nou">
+              + Student nou
+            </Link>
+          </div>
         )}
       </div>
       <form className="cautare" role="search" onSubmit={onSubmit}>

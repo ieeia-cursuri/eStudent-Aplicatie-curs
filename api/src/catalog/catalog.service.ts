@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { SaveGradesDto } from './dto/save-grades.dto.js';
+import { toCsv } from '../common/csv.js';
 import { planGradeChanges } from './grade-changes.js';
 
 // Catalogul: regulile de business pentru introducerea notelor.
@@ -32,6 +33,7 @@ export class CatalogService {
     return {
       grupa: group.cod_grupa,
       disciplina: discipline.denumire_disciplina,
+      cod_disciplina: discipline.cod_disciplina, // capitolul 12: numele fisierului exportat
       an_universitar: year.cod_an_universitar,
       randuri: enrolments.map((e) => ({
         pk_student_grupa: e.pk_student_grupa,
@@ -42,6 +44,21 @@ export class CatalogService {
         data_examen: e.note[0]?.data_examen ?? null,
       })),
     };
+  }
+
+  // Capitolul 12: catalogul ca fisier CSV, pentru Excel sau pentru arhiva secretariatului
+  async exportCatalog(groupId: number, disciplineId: number, yearId: number) {
+    const catalog = await this.findCatalog(groupId, disciplineId, yearId);
+    const rows = catalog.randuri.map((r, index) => [
+      index + 1,
+      r.nume_student,
+      r.prenume_student,
+      r.nota,
+      r.data_examen ? r.data_examen.toISOString().slice(0, 10) : null,
+    ]);
+    const csv = toCsv([['Nr.', 'Nume', 'Prenume', 'Nota', 'Data examenului'], ...rows]);
+    const fileName = `catalog-${catalog.grupa}-${catalog.cod_disciplina}-${catalog.an_universitar ?? yearId}.csv`;
+    return { fileName, csv };
   }
 
   // Salveaza notele trimise: adauga, modifica sau sterge, doar unde s-a schimbat ceva.

@@ -39,7 +39,7 @@ Stare:
 - [x] `etapa-09` – Autentificarea
 - [x] `etapa-10` – Roluri: secretariat, profesor, student
 - [x] `etapa-11` – Rapoarte și grafice
-- [ ] `etapa-12` – Importul și exportul datelor
+- [x] `etapa-12` – Importul și exportul datelor
 - [ ] `etapa-13` – Configurarea și livrarea cu Docker
 - [ ] `etapa-14` – Securitate și testarea end-to-end
 
@@ -89,3 +89,4 @@ Deciziile marcate cu **(de confirmat)** așteaptă confirmarea titularului.
 - Capitolul 9 **(de confirmat)**: autentificarea este scrisă de mână (garda `AuthGuard` cu `CanActivate`, `@nestjs/jwt`, `bcryptjs`), ca să se vadă gărzile, metadatele și `Reflector`, folosite și în capitolul 10. NestJS 12 are pachetele oficiale `@nestjs/authentication` și `@nestjs/authorization`; lecția le recomandă pentru aplicațiile reale (caseta Sfat). Alternativa: capitolele 9–10 rescrise cu ele. `bcryptjs` în loc de `bcrypt`: fără compilare nativă la instalare. Regulile de securitate respectate: aceeași durată și același mesaj pentru utilizator necunoscut și parolă greșită (hash fals), `200` la autentificare, `JWT_SECRET` de cel puțin 32 de octeți (serverul nu pornește altfel), utilizatorul citit din bază la fiecare cerere. Conturile de laborator au parola `estudent2026`.
 - Capitolul 9: baza de lucru existentă primește tabela cu `docker exec estudent-app-db psql ... -f /docker-entrypoint-initdb.d/04_utilizatori.sql` (folderul `sql/` este montat). Nu cu `Get-Content | docker exec -i`: Windows PowerShell 5.1 strică diacriticele la trimiterea textului spre un program extern.
 - README, de la `etapa-09`: pasul `copy api\.env.example api\.env` lipsea din „Pornirea” (necesar din capitolul 2; lecția 2 îl explică, dar README nu). Tag-urile publicate nu se mută: corectura apare de la `etapa-09`.
+- Capitolul 12: exportul catalogului cu `StreamableFile` (CSV cu `;` și BOM, pentru Excel în română); importul studenților cu `FileInterceptor` (limită 1 MB, extensia `.csv`, textul verificat ca UTF-8 cu `TextDecoder({ fatal: true })`), fiecare linie validată cu `CreateStudentDto` (`plainToInstance` + `validate`), apoi `createMany` (toți sau niciunul). `@types/multer` și `"multer"` în `types` din `api/tsconfig.json`. `LoggingInterceptor` este înregistrat în `main.ts`, nu în `configureApp`, ca să nu umple ieșirea testelor; cererile refuzate de gărzi (401/403) nu apar în jurnal, iar lecția trimite la middleware (capitolul 14). **Neverificat:** deschiderea fișierului exportat în Excel (s-au verificat doar octeții: BOM, `;`, `\r\n`). Exercițiul 2 promite pentru capitolul 13 ruta publică `GET /api/stare/baza` (`{ "baza_de_date": "ok" }` sau `503` cu „Baza de date nu răspunde”).
