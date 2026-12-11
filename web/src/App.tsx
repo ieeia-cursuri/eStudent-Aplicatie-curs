@@ -1,8 +1,10 @@
 import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout.tsx'
+import { RequireAuth } from './components/RequireAuth.tsx'
 import { CatalogPage } from './pages/CatalogPage.tsx'
 import { EnrolmentsPage } from './pages/EnrolmentsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
+import { LoginPage } from './pages/LoginPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { StudentFormPage } from './pages/StudentFormPage.tsx'
 import { StudentPage } from './pages/StudentPage.tsx'
@@ -10,17 +12,21 @@ import { StudentsPage } from './pages/StudentsPage.tsx'
 
 // Componenta principala: tabelul rutelor aplicatiei.
 // Toate paginile sunt desenate in interiorul Layout (antet + meniu), in locul lui <Outlet />.
+// Paginile din interiorul lui RequireAuth se vad doar dupa autentificare (capitolul 9).
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<HomePage />} />
-        <Route path="studenti" element={<StudentsPage />} />
-        <Route path="studenti/nou" element={<StudentFormPage />} />
-        <Route path="studenti/:id" element={<StudentPage />} />
-        <Route path="studenti/:id/modifica" element={<StudentFormPage />} />
-        <Route path="catalog" element={<CatalogPage />} />
-        <Route path="inscrieri" element={<EnrolmentsPage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route element={<RequireAuth />}>
+          <Route index element={<HomePage />} />
+          <Route path="studenti" element={<StudentsPage />} />
+          <Route path="studenti/nou" element={<StudentFormPage />} />
+          <Route path="studenti/:id" element={<StudentPage />} />
+          <Route path="studenti/:id/modifica" element={<StudentFormPage />} />
+          <Route path="catalog" element={<CatalogPage />} />
+          <Route path="inscrieri" element={<EnrolmentsPage />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

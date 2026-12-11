@@ -36,7 +36,7 @@ Stare:
 - [x] `etapa-06` – Ștergerea, erorile și documentația API-ului
 - [x] `etapa-07` – Catalogul: introducerea notelor
 - [x] `etapa-08` – Înscrierea în anul universitar nou
-- [ ] `etapa-09` – Autentificarea
+- [x] `etapa-09` – Autentificarea
 - [ ] `etapa-10` – Roluri: secretariat, profesor, student
 - [ ] `etapa-11` – Rapoarte și grafice
 - [ ] `etapa-12` – Importul și exportul datelor
@@ -86,3 +86,6 @@ Deciziile marcate cu **(de confirmat)** așteaptă confirmarea titularului.
 - Capitolul 5: testele e2e rulează pe rând (`fileParallelism: false`), pentru că testele care creează studenți schimbă numărul de studenți văzut de testul listei. Testele șterg ce au creat.
 - Capitolul 5: un număr matricol sau un email duplicat dă încă `500`; lecția o spune, iar capitolul 6 îl transformă în `409`.
 - Capitolul 8: salvarea catalogului (capitolul 7) a trecut într-o tranzacție, cum anunța avertismentul din lecția 7. Regula „un student, o înscriere pe an” o păzește constrângerea `uk_stud_grupe_an`, nu o verificare în cod (cursa dintre verificare și scriere); captura refuzului simulează o a doua secretară cu o cerere `fetch`. Fereastra de dialog este un `div` cu `role="dialog"`, nu elementul `<dialog>` (jsdom din teste nu are `showModal`). Exercițiul 2 promite pentru capitolul 9 `sql/04_utilizatori.sql` și `POST /api/autentificare`.
+- Capitolul 9 **(de confirmat)**: autentificarea este scrisă de mână (garda `AuthGuard` cu `CanActivate`, `@nestjs/jwt`, `bcryptjs`), ca să se vadă gărzile, metadatele și `Reflector`, folosite și în capitolul 10. NestJS 12 are pachetele oficiale `@nestjs/authentication` și `@nestjs/authorization`; lecția le recomandă pentru aplicațiile reale (caseta Sfat). Alternativa: capitolele 9–10 rescrise cu ele. `bcryptjs` în loc de `bcrypt`: fără compilare nativă la instalare. Regulile de securitate respectate: aceeași durată și același mesaj pentru utilizator necunoscut și parolă greșită (hash fals), `200` la autentificare, `JWT_SECRET` de cel puțin 32 de octeți (serverul nu pornește altfel), utilizatorul citit din bază la fiecare cerere. Conturile de laborator au parola `estudent2026`.
+- Capitolul 9: baza de lucru existentă primește tabela cu `docker exec estudent-app-db psql ... -f /docker-entrypoint-initdb.d/04_utilizatori.sql` (folderul `sql/` este montat). Nu cu `Get-Content | docker exec -i`: Windows PowerShell 5.1 strică diacriticele la trimiterea textului spre un program extern.
+- README, de la `etapa-09`: pasul `copy api\.env.example api\.env` lipsea din „Pornirea” (necesar din capitolul 2; lecția 2 îl explică, dar README nu). Tag-urile publicate nu se mută: corectura apare de la `etapa-09`.

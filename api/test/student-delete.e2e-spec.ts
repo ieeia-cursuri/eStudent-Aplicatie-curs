@@ -1,20 +1,23 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
+import { signedIn } from './sign-in.js';
 
 // Stergerea studentilor, erorile bazei de date traduse de PrismaExceptionFilter, documentatia.
 describe('DELETE /api/studenti/:id, erori si /api/docs (e2e)', () => {
   let app: INestApplication<App>;
-  const http = () => request(app.getHttpServer());
+  // cererile trimise ca utilizator autentificat (capitolul 9)
+  let agent: Awaited<ReturnType<typeof signedIn>>;
+  const http = () => agent;
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = moduleFixture.createNestApplication();
     configureApp(app);
     await app.init();
+    agent = await signedIn(app);
   });
 
   afterAll(async () => {

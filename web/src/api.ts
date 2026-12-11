@@ -1,4 +1,5 @@
 // Accesul la serverul eStudent: functii si tipuri folosite de toate paginile.
+import { loadSession, type Session } from './session.ts'
 
 // Tipurile datelor primite de la server (aceleasi nume de campuri ca in baza de date)
 export interface Domain {
@@ -40,8 +41,20 @@ export class ApiError extends Error {
 // Cere de la server un raspuns JSON. <T> este tipul asteptat al raspunsului.
 // Un raspuns cu cod de eroare (4xx, 5xx) devine un ApiError, cu mesajele serverului.
 export async function getJson<T>(url: string): Promise<T> {
-  const raspuns = await fetch(url)
+  const raspuns = await fetch(url, { headers: authHeaders() })
   return readResponse<T>(raspuns, url)
+}
+
+// Antetul cu tokenul sesiunii (capitolul 9): serverul afla din el cine trimite cererea
+function authHeaders(): Record<string, string> {
+  const session = loadSession()
+  return session ? { authorization: `Bearer ${session.token}` } : {}
+}
+
+// Ce se intampla cand serverul raspunde 401 (sesiune expirata): stabileste AuthProvider
+let onUnauthorized: () => void = () => {}
+export function setUnauthorizedHandler(handler: () => void): void {
+  onUnauthorized = handler
 }
 
 // Trimite o cerere care modifica date: POST = creare, PUT = inlocuire, PATCH = modificare,
@@ -53,7 +66,7 @@ export async function sendJson<T>(
 ): Promise<T> {
   const raspuns = await fetch(url, {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...authHeaders() },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   return readResponse<T>(raspuns, url)
@@ -62,6 +75,8 @@ export async function sendJson<T>(
 async function readResponse<T>(raspuns: Response, url: string): Promise<T> {
   if (raspuns.status === 204) return undefined as T // 204 No Content: raspuns fara corp
   const data: unknown = await raspuns.json().catch(() => null) // corpul poate sa nu fie JSON
+  // 401 pentru o cerere trimisa cu token: sesiunea nu mai este valabila
+  if (raspuns.status === 401 && loadSession()) onUnauthorized()
   if (!raspuns.ok) {
     throw new ApiError(raspuns.status, errorMessages(data) ?? [`Serverul a răspuns ${raspuns.status} la ${url}`])
   }
@@ -213,4 +228,9 @@ export interface EnrolStudents {
 
 export function enrolStudents(data: EnrolStudents): Promise<{ inscrisi: number }> {
   return sendJson('POST', '/api/inscrieri', data)
+}
+
+// Autentificarea (capitolul 9): numele si parola -> tokenul si utilizatorul
+export function signIn(nume_utilizator: string, parola: string): Promise<Session> {
+  return sendJson<Session>('POST', '/api/autentificare', { nume_utilizator, parola })
 }

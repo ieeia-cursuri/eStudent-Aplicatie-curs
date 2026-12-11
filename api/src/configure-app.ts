@@ -21,6 +21,9 @@ export function configureApp(app: INestApplication): void {
     .setTitle('eStudent API')
     .setDescription('Studenții și notele facultății')
     .setVersion('0.1.0')
+    // tokenul se da in antetul Authorization (butonul Authorize din pagina documentatiei)
+    .addBearerAuth()
+    .addSecurityRequirements('bearer')
     .build();
   SwaggerModule.setup('api/docs', app, () => SwaggerModule.createDocument(app, config));
 }

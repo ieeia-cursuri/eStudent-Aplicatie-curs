@@ -46,7 +46,7 @@ describe('lista studentilor', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Înainte ›' }))
     expect(await screen.findByText('B2')).toBeTruthy()
     expect(screen.getByText('Pagina 2 din 2 · 12 studenți')).toBeTruthy()
-    expect(f).toHaveBeenLastCalledWith('/api/studenti?cautare=&pagina=2&pe_pagina=10')
+    expect(f).toHaveBeenLastCalledWith('/api/studenti?cautare=&pagina=2&pe_pagina=10', expect.anything())
   })
 
   it('cautarea trimite textul la server si revine la pagina 1', async () => {
@@ -59,7 +59,7 @@ describe('lista studentilor', () => {
     fireEvent.change(screen.getByRole('textbox'), { target: { value: '  pop ' } })
     fireEvent.click(screen.getByRole('button', { name: 'Caută' }))
     expect(await screen.findByText('Popescu')).toBeTruthy()
-    expect(f).toHaveBeenLastCalledWith('/api/studenti?cautare=pop&pagina=1&pe_pagina=10')
+    expect(f).toHaveBeenLastCalledWith('/api/studenti?cautare=pop&pagina=1&pe_pagina=10', expect.anything())
     expect(screen.getByText('Pagina 1 din 1 · 1 studenți')).toBeTruthy()
   })
 

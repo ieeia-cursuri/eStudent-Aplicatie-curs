@@ -105,6 +105,7 @@ model studenti {
   data_nasterii   DateTime?        @db.Date
   email           String?          @unique(map: "uk_studenti_email") @db.VarChar(100)
   studenti_grupe  studenti_grupe[]
+  utilizatori     utilizatori?
 
   @@index([nume_student, prenume_student], map: "ix_studenti_nume")
 }
@@ -123,4 +124,15 @@ model studenti_grupe {
   @@unique([pk_student, pk_an_universitar], map: "uk_stud_grupe_an")
   @@index([pk_an_universitar], map: "ix_stud_grupe_an")
   @@index([pk_grupa], map: "ix_stud_grupe_grupa")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model utilizatori {
+  pk_utilizator   Int       @id(map: "pk_utilizatori") @default(autoincrement())
+  nume_utilizator String    @unique(map: "uk_utilizatori_nume") @db.VarChar(50)
+  parola_hash     String    @db.VarChar(100)
+  nume_complet    String    @db.VarChar(100)
+  rol             String    @db.VarChar(20)
+  pk_student      Int?      @unique(map: "uk_utilizatori_student")
+  studenti        studenti? @relation(fields: [pk_student], references: [pk_student], onDelete: NoAction, onUpdate: NoAction, map: "fk_utilizatori_stud")
 }

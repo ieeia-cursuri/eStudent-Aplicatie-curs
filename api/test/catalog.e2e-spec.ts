@@ -1,15 +1,17 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
+import { signedIn } from './sign-in.js';
 
 // Catalogul: disciplinele grupei, citirea si salvarea notelor (baza de test).
 // Grupa 6403 (cheia 5) are in 2026-2027 (cheia 3) doi studenti inscrisi, inca fara note.
 describe('Catalogul (e2e)', () => {
   let app: INestApplication<App>;
-  const http = () => request(app.getHttpServer());
+  // cererile trimise ca utilizator autentificat (capitolul 9)
+  let agent: Awaited<ReturnType<typeof signedIn>>;
+  const http = () => agent;
   const SAD1 = 7; // disciplina din specializarea si anul grupei 6403
   const POO = 1; // disciplina altei specializari
 
@@ -18,6 +20,7 @@ describe('Catalogul (e2e)', () => {
     app = moduleFixture.createNestApplication();
     configureApp(app);
     await app.init();
+    agent = await signedIn(app);
   });
 
   afterAll(async () => {

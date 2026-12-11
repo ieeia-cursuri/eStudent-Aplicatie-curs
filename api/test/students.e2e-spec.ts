@@ -1,20 +1,23 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
+import { signedIn } from './sign-in.js';
 
 // Lista studentilor: cautare, paginare, validarea parametrilor (baza de test, 20 de studenti).
 describe('GET /api/studenti (e2e)', () => {
   let app: INestApplication<App>;
-  const get = (url: string) => request(app.getHttpServer()).get(url);
+  // cererile trimise ca utilizator autentificat (capitolul 9)
+  let agent: Awaited<ReturnType<typeof signedIn>>;
+  const get = (url: string) => agent.get(url);
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = moduleFixture.createNestApplication();
     configureApp(app);
     await app.init();
+    agent = await signedIn(app);
   });
 
   afterAll(async () => {

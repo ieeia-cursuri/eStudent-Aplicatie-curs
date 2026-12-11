@@ -1,17 +1,19 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
+import { signedIn } from './sign-in.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 
 // Inscrierea in anul universitar nou (baza de test).
 // In 2026-2027 (cheia 3) sunt inscrisi doar 4 dintre cei 20 de studenti; Hogas Ionel (cheia 7) este unul dintre ei.
 describe('Inscrierile (e2e)', () => {
   let app: INestApplication<App>;
+  // cererile trimise ca utilizator autentificat (capitolul 9)
+  let agent: Awaited<ReturnType<typeof signedIn>>;
   let prisma: PrismaService;
-  const http = () => request(app.getHttpServer());
+  const http = () => agent;
   const AN_NOU = 3;
   const GRUPA_6401 = 3;
 
@@ -20,6 +22,7 @@ describe('Inscrierile (e2e)', () => {
     app = moduleFixture.createNestApplication();
     configureApp(app);
     await app.init();
+    agent = await signedIn(app);
     prisma = app.get(PrismaService);
   });
 

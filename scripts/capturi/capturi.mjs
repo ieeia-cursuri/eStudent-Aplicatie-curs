@@ -11,6 +11,16 @@ const WEB = process.env.WEB_URL ?? 'http://localhost:5173';
 const IMG = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'docs', 'img');
 mkdirSync(IMG, { recursive: true });
 
+// Din capitolul 9, paginile cer autentificare: completeaza formularul de login
+// (cont de laborator, sql/04_utilizatori.sql) si asteapta pagina de start.
+async function autentificare(p, web, utilizator = 'secretariat') {
+  await p.goto(web + '/login');
+  await p.getByLabel('Nume de utilizator').fill(utilizator);
+  await p.getByLabel('Parola').fill('estudent2026');
+  await p.getByRole('button', { name: 'Intră în aplicație' }).click();
+  await p.getByRole('button', { name: 'Ieșire' }).waitFor();
+}
+
 // pentru fiecare etapa: lista capturilor { fisier, pagina, inainte?, latime?, inaltime?, element? }
 const CAPTURI = {
   1: [
@@ -146,6 +156,22 @@ const CAPTURI = {
         await d.locator('.eroare').waitFor();
       },
     },
+  ],
+  9: [
+    // fara sesiune, adresa /studenti duce la pagina de autentificare
+    { fisier: '09-login.png', pagina: '/studenti', inaltime: 460 },
+    {
+      fisier: '09-login-gresit.png',
+      pagina: '/login',
+      inaltime: 520,
+      inainte: async (p) => {
+        await p.getByLabel('Nume de utilizator').fill('secretariat');
+        await p.getByLabel('Parola').fill('parola-gresita');
+        await p.getByRole('button', { name: 'Intră în aplicație' }).click();
+        await p.getByRole('alert').waitFor();
+      },
+    },
+    { fisier: '09-autentificat.png', pagina: '/', inaltime: 420, autentificare },
   ],
 };
 

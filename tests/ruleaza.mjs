@@ -29,7 +29,7 @@ const MEDIU_TESTE = {
   TEST_DB_PORT: PORT,
   // serverul se conecteaza cu contul aplicatiei (drepturi doar pe date)
   DATABASE_URL: `postgresql://estudent_app:estudent_app_parola@127.0.0.1:${PORT}/estudent`,
-  JWT_SECRET: 'secret-doar-pentru-teste',
+  JWT_SECRET: 'secret-doar-pentru-teste-nu-pentru-productie',
 };
 
 let esecuri = 0;

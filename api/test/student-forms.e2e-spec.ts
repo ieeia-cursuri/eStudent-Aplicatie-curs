@@ -1,14 +1,16 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
+import { signedIn } from './sign-in.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 
 // Crearea si modificarea studentilor: POST si PATCH /api/studenti, cu validarea datelor.
 describe('POST si PATCH /api/studenti (e2e)', () => {
   let app: INestApplication<App>;
+  // cererile trimise ca utilizator autentificat (capitolul 9)
+  let agent: Awaited<ReturnType<typeof signedIn>>;
   let prisma: PrismaService;
   const created: number[] = []; // studentii adaugati de teste, stersi la sfarsit
 
@@ -17,6 +19,7 @@ describe('POST si PATCH /api/studenti (e2e)', () => {
     app = moduleFixture.createNestApplication();
     configureApp(app);
     await app.init();
+    agent = await signedIn(app);
     prisma = app.get(PrismaService);
   });
 
@@ -26,9 +29,8 @@ describe('POST si PATCH /api/studenti (e2e)', () => {
     await app.close();
   });
 
-  const post = (body: object) => request(app.getHttpServer()).post('/api/studenti').send(body);
-  const patch = (id: number | string, body: object) =>
-    request(app.getHttpServer()).patch(`/api/studenti/${id}`).send(body);
+  const post = (body: object) => agent.post('/api/studenti').send(body);
+  const patch = (id: number | string, body: object) => agent.patch(`/api/studenti/${id}`).send(body);
 
   it('POST: creeaza studentul si raspunde 201 cu cheia noua', async () => {
     const r = await post({

@@ -56,7 +56,7 @@ describe('fisa studentului', () => {
     const f = mockFetch({ '/api/studenti/8': student })
     renderAt('/studenti/8')
     expect(await screen.findByRole('heading', { level: 1, name: 'Iacob Adelina' })).toBeTruthy()
-    expect(f).toHaveBeenCalledWith('/api/studenti/8')
+    expect(f).toHaveBeenCalledWith('/api/studenti/8', expect.anything())
     expect(screen.getByText('05.11.2004')).toBeTruthy()
     expect(screen.getByText('1008')).toBeTruthy()
   })
