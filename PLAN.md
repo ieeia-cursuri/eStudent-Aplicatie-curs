@@ -30,7 +30,7 @@ Stare:
 - [x] `etapa-00` – Instalarea mediului de lucru și baza de date eStudent
 - [x] `etapa-01` – Primul server și prima pagină
 - [x] `etapa-02` – Structura facultății, din baza de date
-- [ ] `etapa-03` – Lista studenților: căutare și paginare
+- [x] `etapa-03` – Lista studenților: căutare și paginare
 - [ ] `etapa-04` – Fișa studentului: situația școlară
 - [ ] `etapa-05` – Formulare: student nou și modificarea datelor
 - [ ] `etapa-06` – Ștergerea, erorile și documentația API-ului
@@ -81,3 +81,4 @@ Deciziile marcate cu **(de confirmat)** așteaptă confirmarea titularului.
 - Capitolul 2: `prisma init` 7.10 creează `prisma7.config.ts` (nu `prisma.config.ts`) și, ca Nest CLI, instrucțiuni pentru asistenți AI (`.claude/`, `.windsurf/`, `.agents/`, `skills-lock.json`), excluse din Git. Generatorul are `importFileExtension = "js"` (modulele ES din NestJS). `pretest`/`prebuild` rulează `prisma generate`, pentru că `src/generated/` nu este în Git.
 - Capitolul 2: Vitest are `hookTimeout`/`testTimeout` de 30 s în `api/`: pe calculatorul autorului, imediat după o repornire, crearea primului modul de test a depășit limita implicită de 10 s.
 - Capitolul 2: instalarea pachetului `prisma` a durat 8 minute pe calculatorul autorului și s-a blocat cât timp serverul NestJS rula în modul `--watch` (fișiere blocate în `node_modules` pe Windows). Lecția nu o menționează încă; de verificat pe calculatoarele din laborator.
+- Capitolul 3: antetul s-a mutat din `App.tsx` în `components/Layout.tsx`; testul de structură al capitolului 1 acceptă ambele locuri. Căutarea ține cont de diacritice („andries” nu găsește „Andrieș”); lecția o spune, fără extensia `unaccent`.

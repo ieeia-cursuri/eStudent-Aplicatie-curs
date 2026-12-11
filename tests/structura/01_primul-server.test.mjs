@@ -40,5 +40,7 @@ test('web/: componentele Header si Card', () => {
   for (const f of ['src/App.tsx', 'src/components/Header.tsx', 'src/components/Card.tsx', 'test/app.test.tsx']) {
     assert.ok(existsSync(`web/${f}`), `lipseste web/${f}`);
   }
-  assert.match(citeste('web/src/App.tsx'), /<Header /);
+  // antetul este folosit de App (capitolele 1-2) sau de Layout (din capitolul 3)
+  const layout = existsSync('web/src/components/Layout.tsx') ? citeste('web/src/components/Layout.tsx') : '';
+  assert.match(citeste('web/src/App.tsx') + layout, /<Header /);
 });

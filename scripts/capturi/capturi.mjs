@@ -21,6 +21,11 @@ const CAPTURI = {
     { fisier: '02-structura-facultatii.png', pagina: '/', intreaga: true },
     { fisier: '02-api-domenii.png', pagina: '/api/domenii', latime: 900, inaltime: 120 },
   ],
+  3: [
+    { fisier: '03-lista-studentilor.png', pagina: '/studenti', intreaga: true },
+    { fisier: '03-cautare.png', pagina: '/studenti?cautare=ion', inaltime: 400, intreaga: true },
+    { fisier: '03-pagina-2.png', pagina: '/studenti?pagina=2', intreaga: true },
+  ],
 };
 
 const etapa = Number(process.argv[2]);

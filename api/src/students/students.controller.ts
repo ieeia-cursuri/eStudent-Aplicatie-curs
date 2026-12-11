@@ -1,0 +1,26 @@
+import { BadRequestException, Controller, DefaultValuePipe, Get, ParseIntPipe, Query } from '@nestjs/common';
+import { StudentsService } from './students.service.js';
+
+// cel mult atatea linii pe pagina, ca un client sa nu poata cere toata baza deodata
+const MAX_PER_PAGE = 50;
+
+@Controller('studenti')
+export class StudentsController {
+  constructor(private readonly students: StudentsService) {}
+
+  // GET /api/studenti?cautare=bur&pagina=1&pe_pagina=10
+  // Pipe-urile transforma si verifica parametrii inainte sa ajunga in metoda:
+  //   DefaultValuePipe - valoarea implicita, daca parametrul lipseste;
+  //   ParseIntPipe     - textul din adresa devine numar; "abc" da 400 Bad Request.
+  @Get()
+  findAll(
+    @Query('cautare', new DefaultValuePipe('')) search: string,
+    @Query('pagina', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('pe_pagina', new DefaultValuePipe(10), ParseIntPipe) perPage: number,
+  ) {
+    if (page < 1 || perPage < 1 || perPage > MAX_PER_PAGE) {
+      throw new BadRequestException(`pagina >= 1 si pe_pagina intre 1 si ${MAX_PER_PAGE}`);
+    }
+    return this.students.findAll(search.trim(), page, perPage);
+  }
+}

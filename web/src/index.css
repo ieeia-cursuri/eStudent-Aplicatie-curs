@@ -184,3 +184,100 @@ h1 {
   background: #fdecea;
   color: var(--rosu);
 }
+
+/* meniul (capitolul 3) */
+.meniu {
+  display: flex;
+  gap: 4px;
+  padding: 0 32px;
+  background: var(--albastru-deschis);
+}
+
+.meniu a {
+  padding: 10px 16px;
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.meniu a:hover {
+  opacity: 1;
+}
+
+/* NavLink adauga clasa "active" legaturii paginii curente */
+.meniu a.active {
+  opacity: 1;
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 #fff;
+}
+
+.card h2 a {
+  color: inherit;
+}
+
+/* cautarea, tabelul si paginarea (capitolul 3) */
+.cautare {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.cautare input {
+  flex: 0 1 320px;
+  padding: 8px 10px;
+  border: 1px solid var(--bordura);
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--albastru-deschis);
+  border-radius: 6px;
+  background: var(--albastru-deschis);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.secundar {
+  background: #fff;
+  color: var(--albastru-deschis);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--bordura);
+}
+
+.tabel th,
+.tabel td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--bordura);
+  text-align: left;
+}
+
+.tabel th {
+  background: #eef1f6;
+  color: var(--albastru);
+  font-size: 14px;
+}
+
+.tabel tbody tr:hover {
+  background: #f7f9fc;
+}
+
+.paginare {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  color: var(--text-slab);
+}

@@ -44,6 +44,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | [`etapa-00`](docs/00-introducere.md) | Introducere: aplicația eStudent și mediul de lucru |
 | [`etapa-01`](docs/01-primul-server-si-prima-pagina.md) | Primul server și prima pagină |
 | [`etapa-02`](docs/02-structura-facultatii.md) | Structura facultății, din baza de date |
+| [`etapa-03`](docs/03-lista-studentilor.md) | Lista studenților: căutare și paginare |
 
 ## Documentul Word
 
