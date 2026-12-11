@@ -84,6 +84,12 @@ describe('lista studentilor', () => {
     expect((await screen.findByRole('link', { name: 'A1' })).getAttribute('href')).toBe('/studenti/100')
   })
 
+  it('are butonul „+ Student nou”', async () => {
+    mockFetch({ '/api/studenti?cautare=&pagina=1&pe_pagina=10': page(first10, 12) })
+    renderAt('/studenti')
+    expect(screen.getByRole('link', { name: '+ Student nou' }).getAttribute('href')).toBe('/studenti/nou')
+  })
+
   it('arata un mesaj de eroare cand serverul raspunde cu eroare', async () => {
     mockFetch({})
     renderAt('/studenti')

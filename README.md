@@ -46,6 +46,7 @@ Scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440)
 | [`etapa-02`](docs/02-structura-facultatii.md) | Structura facultății, din baza de date |
 | [`etapa-03`](docs/03-lista-studentilor.md) | Lista studenților: căutare și paginare |
 | [`etapa-04`](docs/04-fisa-studentului.md) | Fișa studentului: situația școlară |
+| [`etapa-05`](docs/05-formulare.md) | Formulare: student nou și modificarea datelor |
 
 ## Documentul Word
 

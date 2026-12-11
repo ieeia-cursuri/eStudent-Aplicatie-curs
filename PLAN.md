@@ -32,7 +32,7 @@ Stare:
 - [x] `etapa-02` – Structura facultății, din baza de date
 - [x] `etapa-03` – Lista studenților: căutare și paginare
 - [x] `etapa-04` – Fișa studentului: situația școlară
-- [ ] `etapa-05` – Formulare: student nou și modificarea datelor
+- [x] `etapa-05` – Formulare: student nou și modificarea datelor
 - [ ] `etapa-06` – Ștergerea, erorile și documentația API-ului
 - [ ] `etapa-07` – Catalogul: introducerea notelor
 - [ ] `etapa-08` – Înscrierea în anul universitar nou
@@ -82,3 +82,6 @@ Deciziile marcate cu **(de confirmat)** așteaptă confirmarea titularului.
 - Capitolul 2: Vitest are `hookTimeout`/`testTimeout` de 30 s în `api/`: pe calculatorul autorului, imediat după o repornire, crearea primului modul de test a depășit limita implicită de 10 s.
 - Capitolul 2: instalarea pachetului `prisma` a durat 8 minute pe calculatorul autorului și s-a blocat cât timp serverul NestJS rula în modul `--watch` (fișiere blocate în `node_modules` pe Windows). Lecția nu o menționează încă; de verificat pe calculatoarele din laborator.
 - Capitolul 3: antetul s-a mutat din `App.tsx` în `components/Layout.tsx`; testul de structură al capitolului 1 acceptă ambele locuri. Căutarea ține cont de diacritice („andries” nu găsește „Andrieș”); lecția o spune, fără extensia `unaccent`.
+- Capitolul 5: `ValidationPipe` global **fără** `transform: true`. Cu `transform`, pipe-ul global transformă `?pagina=abc` în `NaN` înaintea lui `DefaultValuePipe`, care înlocuiește `NaN` cu valoarea implicită: cererea greșită primea `200` în loc de `400`. `stopAtFirstError` dă un singur mesaj pe câmp; decoratorii se verifică de jos în sus, deci regula de bază (`@IsNotEmpty`) este ultima.
+- Capitolul 5: testele e2e rulează pe rând (`fileParallelism: false`), pentru că testele care creează studenți schimbă numărul de studenți văzut de testul listei. Testele șterg ce au creat.
+- Capitolul 5: un număr matricol sau un email duplicat dă încă `500`; lecția o spune, iar capitolul 6 îl transformă în `409`.

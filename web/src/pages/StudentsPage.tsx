@@ -52,7 +52,12 @@ export function StudentsPage() {
 
   return (
     <>
-      <h1>Studenți</h1>
+      <div className="titlu-pagina">
+        <h1>Studenți</h1>
+        <Link className="buton" to="/studenti/nou">
+          + Student nou
+        </Link>
+      </div>
       <form className="cautare" role="search" onSubmit={onSubmit}>
         {/* key: campul se reface cand se schimba cautarea din adresa (de exemplu, din meniu) */}
         <input

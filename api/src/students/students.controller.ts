@@ -1,12 +1,17 @@
 import {
   BadRequestException,
+  Body,
   Controller,
   DefaultValuePipe,
   Get,
   Param,
   ParseIntPipe,
+  Patch,
+  Post,
   Query,
 } from '@nestjs/common';
+import { CreateStudentDto } from './dto/create-student.dto.js';
+import { UpdateStudentDto } from './dto/update-student.dto.js';
 import { StudentsService } from './students.service.js';
 
 // cel mult atatea linii pe pagina, ca un client sa nu poata cere toata baza deodata
@@ -36,5 +41,18 @@ export class StudentsController {
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.students.findOne(id);
+  }
+
+  // POST /api/studenti: corpul cererii (JSON) devine un CreateStudentDto verificat.
+  // Raspunsul implicit pentru POST este 201 Created, cu studentul creat.
+  @Post()
+  create(@Body() dto: CreateStudentDto) {
+    return this.students.create(dto);
+  }
+
+  // PATCH /api/studenti/7: modificarea partiala (doar campurile trimise)
+  @Patch(':id')
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateStudentDto) {
+    return this.students.update(id, dto);
   }
 }

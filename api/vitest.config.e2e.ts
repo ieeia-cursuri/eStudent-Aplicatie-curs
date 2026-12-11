@@ -12,6 +12,9 @@ export default defineConfig({
     hookTimeout: 30000,
     testTimeout: 30000,
     include: ['**/*.e2e-spec.ts'],
+    // fisierele de test folosesc aceeasi baza de date: le rulam pe rand, nu in paralel
+    // (un test care adauga un student ar schimba numarul de studenti vazut de altul)
+    fileParallelism: false,
     setupFiles: ['dotenv/config'],
   },
 });

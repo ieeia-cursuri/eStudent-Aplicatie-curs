@@ -1,14 +1,29 @@
 import { vi } from 'vitest'
 
-// Inlocuieste functia globala fetch cu una simulata: pentru fiecare adresa din
-// "raspunsuri" intoarce JSON-ul dat; orice alta adresa primeste 404.
+// Un raspuns simulat cu un cod anume (de exemplu 400, cu mesajele de eroare)
+export class Reply {
+  status: number
+  body: unknown
+  constructor(status: number, body: unknown) {
+    this.status = status
+    this.body = body
+  }
+}
+
+// Inlocuieste functia globala fetch cu una simulata. Cheile din "raspunsuri" sunt adrese
+// ('/api/domenii', pentru GET) sau metoda si adresa ('POST /api/studenti').
+// Valoarea este JSON-ul intors cu 200, sau un Reply cu alt cod; orice alta cerere primeste 404.
 // Testele interfetei nu au nevoie de server sau de baza de date.
 export function mockFetch(raspunsuri: Record<string, unknown>) {
-  const f = vi.fn(async (url: string | URL | Request) => {
+  const f = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
     const adresa = String(url)
-    if (adresa in raspunsuri) {
-      return new Response(JSON.stringify(raspunsuri[adresa]), {
-        status: 200,
+    const metoda = init?.method ?? 'GET'
+    const cheie = metoda === 'GET' ? adresa : `${metoda} ${adresa}`
+    if (cheie in raspunsuri) {
+      const r = raspunsuri[cheie]
+      const reply = r instanceof Reply ? r : new Reply(200, r)
+      return new Response(JSON.stringify(reply.body), {
+        status: reply.status,
         headers: { 'content-type': 'application/json' },
       })
     }
@@ -16,4 +31,10 @@ export function mockFetch(raspunsuri: Record<string, unknown>) {
   })
   vi.stubGlobal('fetch', f)
   return f
+}
+
+// Corpul JSON trimis la apelul cu numarul "index" al lui fetch
+export function sentBody(f: ReturnType<typeof mockFetch>, index: number): unknown {
+  const init = f.mock.calls[index][1]
+  return JSON.parse(String(init?.body))
 }

@@ -1,6 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { earnedCredits, weightedAverage } from './average.js';
+import { CreateStudentDto } from './dto/create-student.dto.js';
+import { UpdateStudentDto } from './dto/update-student.dto.js';
 
 // O pagina din lista studentilor: elementele si informatiile pentru paginare.
 export interface Page<T> {
@@ -81,6 +83,32 @@ export class StudentsService {
     });
     return { ...student, studenti_grupe: inscrieri };
   }
+
+  // Adauga un student. Datele au fost deja verificate de ValidationPipe.
+  create(dto: CreateStudentDto) {
+    return this.prisma.studenti.create({ data: { ...dto, data_nasterii: toDate(dto.data_nasterii) } });
+  }
+
+  // Modifica doar campurile primite; 404 daca studentul nu exista.
+  async update(id: number, dto: UpdateStudentDto) {
+    await this.ensureExists(id);
+    return this.prisma.studenti.update({
+      where: { pk_student: id },
+      data: { ...dto, data_nasterii: toDate(dto.data_nasterii) },
+    });
+  }
+
+  private async ensureExists(id: number): Promise<void> {
+    const count = await this.prisma.studenti.count({ where: { pk_student: id } });
+    if (count === 0) throw new NotFoundException(`Studentul ${id} nu exista`);
+  }
+}
+
+// "2004-03-12" -> obiect Date (Prisma cere Date pentru coloanele de tip date).
+// undefined (camp netrimis) ramane undefined, adica "nu schimba"; null sterge valoarea.
+function toDate(value: string | null | undefined): Date | null | undefined {
+  if (value === undefined || value === null) return value;
+  return new Date(value);
 }
 
 // O linie din lista studentilor (doar coloanele afisate in tabel)
