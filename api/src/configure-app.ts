@@ -1,4 +1,6 @@
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { PrismaExceptionFilter } from './common/prisma-exception.filter.js';
 
 // Setarile comune ale aplicatiei, intr-o functie separata de main.ts: in capitolul 14,
 // testele pornesc serverul cu exact aceleasi setari ca cel real.
@@ -12,4 +14,13 @@ export function configureApp(app: INestApplication): void {
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, stopAtFirstError: true }),
   );
+  // erorile bazei de date devin raspunsuri 409 / 404 cu mesaje clare (capitolul 6)
+  app.useGlobalFilters(new PrismaExceptionFilter());
+  // documentatia API-ului, generata din controlere si DTO-uri: /api/docs (capitolul 6)
+  const config = new DocumentBuilder()
+    .setTitle('eStudent API')
+    .setDescription('Studenții și notele facultății')
+    .setVersion('0.1.0')
+    .build();
+  SwaggerModule.setup('api/docs', app, () => SwaggerModule.createDocument(app, config));
 }

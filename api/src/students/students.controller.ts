@@ -3,13 +3,16 @@ import {
   Body,
   Controller,
   DefaultValuePipe,
+  Delete,
   Get,
+  HttpCode,
   Param,
   ParseIntPipe,
   Patch,
   Post,
   Query,
 } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 import type { Page, StudentRow } from '@estudent/shared';
 import { CreateStudentDto } from './dto/create-student.dto.js';
 import { UpdateStudentDto } from './dto/update-student.dto.js';
@@ -18,6 +21,7 @@ import { StudentsService } from './students.service.js';
 // cel mult atatea linii pe pagina, ca un client sa nu poata cere toata baza deodata
 const MAX_PER_PAGE = 50;
 
+@ApiTags('studenti') // grupa rutelor in documentatia /api/docs
 @Controller('studenti')
 export class StudentsController {
   constructor(private readonly students: StudentsService) {}
@@ -55,5 +59,12 @@ export class StudentsController {
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateStudentDto) {
     return this.students.update(id, dto);
+  }
+
+  // DELETE /api/studenti/7: raspunsul 204 No Content (fara corp) inseamna "sters"
+  @Delete(':id')
+  @HttpCode(204)
+  async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    await this.students.remove(id);
   }
 }
