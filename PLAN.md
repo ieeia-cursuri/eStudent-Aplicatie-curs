@@ -34,7 +34,7 @@ Stare:
 - [x] `etapa-04` – Fișa studentului: situația școlară
 - [x] `etapa-05` – Formulare: student nou și modificarea datelor
 - [x] `etapa-06` – Ștergerea, erorile și documentația API-ului
-- [ ] `etapa-07` – Catalogul: introducerea notelor
+- [x] `etapa-07` – Catalogul: introducerea notelor
 - [ ] `etapa-08` – Înscrierea în anul universitar nou
 - [ ] `etapa-09` – Autentificarea
 - [ ] `etapa-10` – Roluri: secretariat, profesor, student

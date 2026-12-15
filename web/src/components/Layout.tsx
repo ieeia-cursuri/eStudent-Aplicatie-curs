@@ -12,6 +12,7 @@ export function Layout() {
           Acasă
         </NavLink>
         <NavLink to="/studenti">Studenți</NavLink>
+        <NavLink to="/catalog">Catalog</NavLink>
       </nav>
       <main>
         <Outlet />
