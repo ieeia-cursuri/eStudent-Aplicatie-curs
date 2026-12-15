@@ -5,7 +5,8 @@ Gestiunea studenților și a notelor unei facultăți, construită pas cu pas cu
 Aici este **codul aplicației**, etapă cu etapă. Cursul are 14 capitole; fiecare se termină cu o funcționalitate nouă care merge. Fiecare etapă are o etichetă Git (tag-ul `etapa-00` … `etapa-14`) cu codul exact de la sfârșitul capitolului.
 
 - 📖 **Lecțiile:** pe site-ul cursului, [ieeia-cursuri.github.io/eStudent-Aplicatie-curs](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/) (cu căutare; sub titlul fiecărei lecții sunt butoanele etapei: codul, documentul Word, diferențele).
-- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-00`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-00)).
+- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-01`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-01)).
+- 🔍 **Ce s-a schimbat de la o etapă la alta:** în browser, de exemplu [`etapa-00...etapa-01`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-00...etapa-01), sau cu `git diff etapa-00 etapa-01`.
 
 ## Cerințe
 
@@ -20,20 +21,41 @@ git checkout etapa-00          # sau etapa-NN, capitolul dorit
 docker compose up -d db        # baza de date: containerul estudent-app-db, portul 5440
 ```
 
-Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-00` (lecția 0, secțiunea 0.5, explică de ce).
+Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-01` (lecția 0, secțiunea 0.5, explică de ce).
 
 La prima pornire, baza `estudent` se creează și se populează singură din scripturile `baza-si-teste/sql/`.
+
+Din capitolul 1, proiectul este un monorepo (*npm workspaces*): pachetele serverului, ale interfeței și tipurile comune se instalează o singură dată, din rădăcină:
+
+```powershell
+npm install
+```
+
+Apoi serverul și interfața se pornesc în două ferestre separate, tot din rădăcină:
+
+```powershell
+npm run start:dev -w api       # serverul: http://localhost:3000/api
+```
+
+```powershell
+npm run dev -w web             # interfața: http://localhost:5173
+```
 
 ## Cuprinsul
 
 | Etapa (codul) | Capitolul (lecția) |
 |---|---|
 | [`etapa-00`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-00) | [Introducere: aplicația eStudent și mediul de lucru](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/00-introducere/) |
+| [`etapa-01`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-01) | [Primul server și prima pagină](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/01-primul-server-si-prima-pagina/) |
 
 ## Structura
 
 ```
 baza-si-teste/     scripturile bazei de date și, din capitolul 14, testele
   sql/             schema, datele, contul aplicației (rulate la prima pornire a bazei)
+api/               serverul NestJS (din capitolul 1)
+web/               interfața React + Vite (din capitolul 1)
+shared/            tipurile comune serverului și interfeței, doar tipuri (din capitolul 1)
+package.json       rădăcina monorepo-ului: "workspaces": ["api", "web", "shared"]
 docker-compose.yml serviciile Docker
 ```

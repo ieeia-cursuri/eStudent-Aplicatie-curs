@@ -19,11 +19,28 @@ docker compose up -d db        # baza de date: containerul estudent-app-db, port
 
 La prima pornire, baza `estudent` se creează și se populează singură din scripturile `baza-si-teste/sql/`.
 
+Din capitolul 1, proiectul este un monorepo (*npm workspaces*): pachetele serverului, ale interfeței și tipurile comune se instalează o singură dată, din rădăcină:
+
+```powershell
+npm install
+```
+
+Apoi serverul și interfața se pornesc în două ferestre separate, tot din rădăcină:
+
+```powershell
+npm run start:dev -w api       # serverul: http://localhost:3000/api
+```
+
+```powershell
+npm run dev -w web             # interfața: http://localhost:5173
+```
+
 ## Cuprinsul
 
 | Etapa | Capitolul |
 |---|---|
 | [`etapa-00`](docs/00-introducere.md) | Introducere: aplicația eStudent și mediul de lucru |
+| [`etapa-01`](docs/01-primul-server-si-prima-pagina.md) | Primul server și prima pagină |
 
 ## Documentul Word
 
@@ -44,6 +61,10 @@ powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
 ```
 baza-si-teste/     scripturile bazei de date și, din capitolul 14, testele
   sql/             schema, datele, contul aplicației (rulate la prima pornire a bazei)
+api/               serverul NestJS (din capitolul 1)
+web/               interfața React + Vite (din capitolul 1)
+shared/            tipurile comune serverului și interfeței, doar tipuri (din capitolul 1)
+package.json       rădăcina monorepo-ului: "workspaces": ["api", "web", "shared"]
 docker-compose.yml serviciile Docker
 
 doar pe ramura curs:

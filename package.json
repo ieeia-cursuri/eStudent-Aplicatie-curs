@@ -1,0 +1,6 @@
+{
+  "name": "estudent",
+  "private": true,
+  "description": "Aplicatia web eStudent: serverul (api), interfata (web) si tipurile comune (shared)",
+  "workspaces": ["api", "web", "shared"]
+}
