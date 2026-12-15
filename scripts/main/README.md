@@ -5,8 +5,8 @@ Gestiunea studenților și a notelor unei facultăți, construită pas cu pas cu
 Aici este **codul aplicației**, etapă cu etapă. Cursul are 14 capitole; fiecare se termină cu o funcționalitate nouă care merge. Fiecare etapă are o etichetă Git (tag-ul `etapa-00` … `etapa-14`) cu codul exact de la sfârșitul capitolului.
 
 - 📖 **Lecțiile:** pe site-ul cursului, [ieeia-cursuri.github.io/eStudent-Aplicatie-curs](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/) (cu căutare; sub titlul fiecărei lecții sunt butoanele etapei: codul, documentul Word, diferențele).
-- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-07`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-07)).
-- 🔍 **Ce s-a schimbat de la o etapă la alta:** în browser, de exemplu [`etapa-06...etapa-07`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-06...etapa-07), sau cu `git diff etapa-06 etapa-07`.
+- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-08`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-08)).
+- 🔍 **Ce s-a schimbat de la o etapă la alta:** în browser, de exemplu [`etapa-07...etapa-08`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-07...etapa-08), sau cu `git diff etapa-07 etapa-08`.
 
 ## Cerințe
 
@@ -21,7 +21,7 @@ git checkout etapa-00          # sau etapa-NN, capitolul dorit
 docker compose up -d db        # baza de date: containerul estudent-app-db, portul 5440
 ```
 
-Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-07` (lecția 0, secțiunea 0.5, explică de ce).
+Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-08` (lecția 0, secțiunea 0.5, explică de ce).
 
 La prima pornire, baza `estudent` se creează și se populează singură din scripturile `baza-si-teste/sql/`.
 
@@ -53,6 +53,7 @@ npm run dev -w web             # interfața: http://localhost:5173
 | [`etapa-05`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-05) | [Formulare: student nou și modificarea datelor](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/05-formulare/) |
 | [`etapa-06`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-06) | [Ștergerea, erorile și documentația API-ului](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/06-stergere-erori-documentatie/) |
 | [`etapa-07`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-07) | [Catalogul: introducerea notelor](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/07-catalog/) |
+| [`etapa-08`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-08) | [Înscrierea în anul universitar nou](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/08-inscrieri/) |
 
 ## Structura
 

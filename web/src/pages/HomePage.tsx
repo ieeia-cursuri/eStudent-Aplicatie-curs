@@ -18,6 +18,7 @@ export function HomePage({ status }: HomePageProps) {
       <div className="carduri">
         <Card title="Structura facultății" description="Domenii, specializări și grupe." available />
         <Card title="Studenți" description="Lista studenților, căutare, fișa fiecărui student." to="/studenti" />
+        <Card title="Înscrieri" description="Înscrierea studenților în grupe, pe ani universitari." to="/inscrieri" />
         <Card title="Catalog" description="Introducerea notelor pe grupe și discipline." to="/catalog" />
         <Card title="Rapoarte" description="Medii, promovabilitate, grafice." />
       </div>

@@ -35,7 +35,7 @@ Stare:
 - [x] `etapa-05` – Formulare: student nou și modificarea datelor
 - [x] `etapa-06` – Ștergerea, erorile și documentația API-ului
 - [x] `etapa-07` – Catalogul: introducerea notelor
-- [ ] `etapa-08` – Înscrierea în anul universitar nou
+- [x] `etapa-08` – Înscrierea în anul universitar nou
 - [ ] `etapa-09` – Autentificarea
 - [ ] `etapa-10` – Roluri: secretariat, profesor, student
 - [ ] `etapa-11` – Rapoarte și grafice
@@ -83,3 +83,4 @@ Deciziile marcate cu **(de confirmat)** așteaptă confirmarea titularului.
 - Capitolul 3: antetul s-a mutat din `App.tsx` în `components/Layout.tsx`. Căutarea ține cont de diacritice („andries” nu găsește „Andrieș”); lecția o spune, fără extensia `unaccent`.
 - Capitolul 5: `ValidationPipe` global **fără** `transform: true`. Cu `transform`, pipe-ul global transformă `?pagina=abc` în `NaN` înaintea lui `DefaultValuePipe`, care înlocuiește `NaN` cu valoarea implicită: cererea greșită primea `200` în loc de `400`. `stopAtFirstError` dă un singur mesaj pe câmp; decoratorii se verifică de jos în sus, deci regula de bază (`@IsNotEmpty`) este ultima.
 - Capitolul 5: un număr matricol sau un email duplicat dă încă `500`; lecția o spune, iar capitolul 6 îl transformă în `409`.
+- Capitolul 8: salvarea catalogului (capitolul 7) a trecut într-o tranzacție, cum anunța avertismentul din lecția 7. Regula „un student, o înscriere pe an” o păzește constrângerea `uk_stud_grupe_an`, nu o verificare în cod (cursa dintre verificare și scriere); captura refuzului simulează o a doua secretară cu o cerere `fetch`. Fereastra de dialog este un `div` cu `role="dialog"`, nu elementul `<dialog>` (jsdom din teste nu are `showModal`). Exercițiul 2 promite pentru capitolul 9 `sql/04_utilizatori.sql` și `POST /api/autentificare`.
