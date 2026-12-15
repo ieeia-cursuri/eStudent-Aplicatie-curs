@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
+import { AuthProvider } from './components/AuthProvider.tsx'
 import { createQueryClient } from './query-client.ts'
 
 const queryClient = createQueryClient()
@@ -17,13 +18,16 @@ const status = await fetch('/api/stare')
 
 // Punctul de pornire al interfetei: componenta App este desenata in <div id="root">.
 // BrowserRouter leaga rutele aplicatiei de adresa din bara browserului;
-// QueryClientProvider da tuturor componentelor acces la cache-ul TanStack Query.
+// QueryClientProvider da tuturor componentelor acces la cache-ul TanStack Query;
+// AuthProvider le da utilizatorul autentificat (capitolul 9).
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <App status={status} />
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <App status={status} />
+        </BrowserRouter>
+      </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
 )
