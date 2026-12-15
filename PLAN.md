@@ -33,7 +33,7 @@ Stare:
 - [x] `etapa-03` – Lista studenților: căutare și paginare
 - [x] `etapa-04` – Fișa studentului: situația școlară
 - [x] `etapa-05` – Formulare: student nou și modificarea datelor
-- [ ] `etapa-06` – Ștergerea, erorile și documentația API-ului
+- [x] `etapa-06` – Ștergerea, erorile și documentația API-ului
 - [ ] `etapa-07` – Catalogul: introducerea notelor
 - [ ] `etapa-08` – Înscrierea în anul universitar nou
 - [ ] `etapa-09` – Autentificarea

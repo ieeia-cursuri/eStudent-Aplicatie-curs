@@ -45,6 +45,7 @@ npm run dev -w web             # interfața: http://localhost:5173
 | [`etapa-03`](docs/03-lista-studentilor.md) | Lista studenților: căutare și paginare |
 | [`etapa-04`](docs/04-fisa-studentului.md) | Fișa studentului: situația școlară |
 | [`etapa-05`](docs/05-formulare.md) | Formulare: student nou și modificarea datelor |
+| [`etapa-06`](docs/06-stergere-erori-documentatie.md) | Ștergerea, erorile și documentația API-ului |
 
 ## Documentul Word
 
