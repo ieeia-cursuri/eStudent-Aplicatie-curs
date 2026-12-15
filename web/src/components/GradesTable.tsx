@@ -5,10 +5,11 @@ interface GradesTableProps {
   rows: CatalogRow[]
   edits: Map<number, string> // notele schimbate, dupa pk_student_grupa
   onChange: (pkStudentGroup: number, value: string) => void
+  readOnly?: boolean // capitolul 10: catalogul vazut de secretariat, fara modificari
 }
 
 // Tabelul editabil al catalogului: cate un camp pentru nota fiecarui student
-export function GradesTable({ rows, edits, onChange }: GradesTableProps) {
+export function GradesTable({ rows, edits, onChange, readOnly = false }: GradesTableProps) {
   return (
     <table className="tabel catalog">
       <thead>
@@ -36,6 +37,7 @@ export function GradesTable({ rows, edits, onChange }: GradesTableProps) {
                   min={1}
                   max={10}
                   value={value}
+                  readOnly={readOnly}
                   aria-label={`Nota ${r.nume_student} ${r.prenume_student}`}
                   onChange={(e) => onChange(r.pk_student_grupa, e.target.value)}
                 />

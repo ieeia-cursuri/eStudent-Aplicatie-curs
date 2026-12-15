@@ -37,7 +37,7 @@ Stare:
 - [x] `etapa-07` – Catalogul: introducerea notelor
 - [x] `etapa-08` – Înscrierea în anul universitar nou
 - [x] `etapa-09` – Autentificarea
-- [ ] `etapa-10` – Roluri: secretariat, profesor, student
+- [x] `etapa-10` – Roluri: secretariat, profesor, student
 - [ ] `etapa-11` – Rapoarte și grafice
 - [ ] `etapa-12` – Servicii web: confirmarea adresei de email
 - [ ] `etapa-13` – Configurarea și livrarea cu Docker

@@ -552,3 +552,9 @@ button.iesire {
   max-width: 380px;
   margin: 40px auto;
 }
+
+/* catalogul doar pentru citire (capitolul 10): notele arata ca text, nu ca niste campuri */
+.catalog input:read-only {
+  border-color: transparent;
+  background: transparent;
+}
