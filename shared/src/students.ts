@@ -59,6 +59,7 @@ export interface Enrollment {
 // Fisa studentului: datele lui si inscrierile pe ani
 export interface StudentDetail extends Student {
   studenti_grupe: Enrollment[];
+  email_confirmat_la: string | null; // capitolul 12: momentul confirmarii adresei; null = neconfirmata
 }
 
 // Capitolul 5: datele trimise la crearea unui student (POST /api/studenti).

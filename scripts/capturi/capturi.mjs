@@ -2,7 +2,7 @@
 // in Chrome si salveaza imaginile in docs/img/. Serverul (api) si interfata (web)
 // trebuie sa fie pornite, pe baza de lucru.
 // Utilizare: node scripts/capturi/capturi.mjs <etapa> [fisier]     (ex. 1)
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { porneste } from './browser.mjs';
@@ -19,6 +19,15 @@ async function autentificare(p, web, utilizator = 'secretariat') {
   await p.getByLabel('Parola').fill('estudent2026');
   await p.getByRole('button', { name: 'Intră în aplicație' }).click();
   await p.getByRole('button', { name: 'Ieșire' }).waitFor();
+}
+
+// Capitolul 12: fara cheie Brevo, serverul scrie linkul de confirmare in consola.
+// MAIL_LOG = fisierul in care a fost redirectionata consola serverului; luam ultimul token.
+function ultimulToken() {
+  const log = readFileSync(process.env.MAIL_LOG ?? 'api.log', 'utf8');
+  const tokenuri = [...log.matchAll(/confirmare-email\?token=([A-Za-z0-9_-]{43})/g)];
+  if (tokenuri.length === 0) throw new Error('niciun link de confirmare in ' + process.env.MAIL_LOG);
+  return tokenuri.at(-1)[1];
 }
 
 // pentru fiecare etapa: lista capturilor { fisier, pagina, inainte?, latime?, inaltime?, element? }
@@ -199,6 +208,27 @@ const CAPTURI = {
       autentificare,
     },
   ],
+  12: [
+    {
+      // fisa unui student nou (cheia 21), dupa apasarea butonului "Retrimite mailul"
+      fisier: '12-fisa-neconfirmat.png',
+      pagina: '/studenti/21',
+      inaltime: 470,
+      autentificare,
+      inainte: async (p) => {
+        await p.getByRole('button', { name: 'Retrimite mailul' }).click();
+        await p.getByRole('status').waitFor();
+        await p.waitForTimeout(1200); // numaratoarea inversa a inceput
+      },
+    },
+    // linkul din ultimul mail (scris in consola serverului), deschis fara autentificare
+    { fisier: '12-confirmare.png', pagina: () => '/confirmare-email?token=' + ultimulToken(), latime: 900, inaltime: 330,
+      inainte: (p) => p.getByRole('status').waitFor() },
+    { fisier: '12-link-folosit.png', pagina: () => '/confirmare-email?token=' + ultimulToken(), latime: 900, inaltime: 330,
+      inainte: (p) => p.getByRole('alert').waitFor() },
+    { fisier: '12-fisa-confirmat.png', pagina: '/studenti/21', element: '.date-student', autentificare,
+      inainte: (p) => p.getByText('confirmat', { exact: true }).hover() },
+  ],
   11: [
     {
       fisier: '11-rapoarte.png',
@@ -238,7 +268,8 @@ for (const c of lista) {
   });
   const pagina = await context.newPage();
   if (c.autentificare) await c.autentificare(pagina, WEB);
-  await pagina.goto(WEB + c.pagina, { waitUntil: 'networkidle' });
+  const adresa = typeof c.pagina === 'function' ? c.pagina() : c.pagina;
+  await pagina.goto(WEB + adresa, { waitUntil: 'networkidle' });
   if (c.inainte) await c.inainte(pagina);
   await pagina.waitForTimeout(300);
   const tinta = c.element ? pagina.locator(c.element) : pagina;

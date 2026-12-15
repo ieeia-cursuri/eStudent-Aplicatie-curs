@@ -576,3 +576,30 @@ button.iesire {
 .rezumat strong {
   color: var(--text);
 }
+
+/* capitolul 12: starea adresei de email si butonul "Retrimite mailul" */
+.stare-email {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.stare-email.confirmat {
+  background: #e8f5e9;
+  color: var(--verde);
+}
+.stare-email.neconfirmat {
+  background: #fff4e5;
+  color: #8a5300;
+}
+.retrimite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.retrimite .succes,
+.retrimite .eroare {
+  margin: 0;
+}

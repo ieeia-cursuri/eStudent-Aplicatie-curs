@@ -83,12 +83,20 @@ export class StudentsService {
   }
 
   // Modifica doar campurile primite; 404 daca studentul nu exista.
+  // O adresa de email noua trebuie confirmata din nou (capitolul 12): emailChanged spune asta.
   async update(id: number, dto: UpdateStudentDto) {
-    await this.ensureExists(id);
-    return this.prisma.studenti.update({
+    const current = await this.prisma.studenti.findUnique({ where: { pk_student: id }, select: { email: true } });
+    if (!current) throw new NotFoundException(`Studentul ${id} nu exista`);
+    const emailChanged = dto.email !== undefined && dto.email !== current.email;
+    const student = await this.prisma.studenti.update({
       where: { pk_student: id },
-      data: { ...dto, data_nasterii: toDate(dto.data_nasterii) },
+      data: {
+        ...dto,
+        data_nasterii: toDate(dto.data_nasterii),
+        ...(emailChanged ? { email_confirmat_la: null } : {}),
+      },
     });
+    return { student, emailChanged };
   }
 
   // Sterge studentul; 404 daca nu exista. Daca studentul este inscris intr-o grupa, baza de date

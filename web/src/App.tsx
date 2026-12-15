@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout.tsx'
 import { RequireAuth } from './components/RequireAuth.tsx'
 import { CatalogPage } from './pages/CatalogPage.tsx'
+import { ConfirmEmailPage } from './pages/ConfirmEmailPage.tsx'
 import { EnrolmentsPage } from './pages/EnrolmentsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
@@ -25,6 +26,8 @@ function App({ status }: AppProps) {
     <Routes>
       <Route element={<Layout />}>
         <Route path="login" element={<LoginPage />} />
+        {/* capitolul 12: pagina deschisa din mail; publica, studentul nu trebuie sa fie autentificat */}
+        <Route path="confirmare-email" element={<ConfirmEmailPage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<HomePage status={status} />} />
           {/* capitolul 10: paginile fiecarui rol (aceleasi reguli ca pe server) */}

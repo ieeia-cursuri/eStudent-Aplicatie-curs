@@ -9,8 +9,10 @@ export type {
   Candidate,
   Catalog,
   CatalogRow,
+  ConfirmEmail,
   Discipline,
   Domain,
+  EmailConfirmation,
   EnrolledStudent,
   Enrollment,
   EnrollmentGroup,
@@ -33,6 +35,8 @@ export type {
   StudentRow,
 } from '@estudent/shared'
 import type {
+  ConfirmEmail,
+  EmailConfirmation,
   EnrolStudents,
   EnrolStudentsResult,
   SaveGrades,
@@ -123,6 +127,18 @@ export function updateStudent(id: number, changes: Partial<StudentInput>): Promi
 
 export function deleteStudent(id: number): Promise<void> {
   return sendJson<void>('DELETE', `/api/studenti/${id}`)
+}
+
+// Capitolul 12: confirmarea adresei de email. Serverul raspunde cu adresa si un mesaj.
+// Butonul "Retrimite mailul" de pe fisa (doar secretariatul)
+export function resendConfirmation(id: number): Promise<EmailConfirmation> {
+  return sendJson<EmailConfirmation>('POST', `/api/studenti/${id}/confirmare-email`)
+}
+
+// Pagina deschisa din linkul primit pe mail (ruta publica a serverului)
+export function confirmEmail(token: string): Promise<EmailConfirmation> {
+  const data: ConfirmEmail = { token }
+  return sendJson<EmailConfirmation>('POST', '/api/confirmare-email', data)
 }
 
 // Catalogul (capitolul 7)

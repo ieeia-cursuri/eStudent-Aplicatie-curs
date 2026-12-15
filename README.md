@@ -28,6 +28,12 @@ copy api\.env.example api\.env
 O bază creată înainte de capitolul 9 primește tabela utilizatorilor cu
 `docker exec estudent-app-db psql -U postgres -d estudent -f /docker-entrypoint-initdb.d/04_utilizatori.sql`.
 Conturile de laborator (`secretariat`, `profesor`, `ioana.andries`) au parola `estudent2026`.
+La fel, o bază creată înainte de capitolul 12 primește tabela linkurilor de confirmare cu
+`docker exec estudent-app-db psql -U postgres -d estudent -f /docker-entrypoint-initdb.d/05_confirmari_email.sql`.
+
+Din capitolul 12, serverul trimite mailuri prin serviciul web Brevo **doar dacă** `api/.env` are o cheie API
+(`BREVO_API_KEY`, creată de fiecare în contul propriu; nu intră niciodată în Git). Fără cheie, linkul de
+confirmare apare în fereastra serverului, iar aplicația merge la fel.
 
 Din capitolul 1, proiectul este un monorepo (*npm workspaces*): pachetele serverului, ale interfeței și tipurile comune se instalează o singură dată, din rădăcină:
 
@@ -61,6 +67,7 @@ npm run dev -w web             # interfața: http://localhost:5173
 | [`etapa-09`](docs/09-autentificare.md) | Autentificarea |
 | [`etapa-10`](docs/10-roluri.md) | Rolurile: secretariat, profesor, student |
 | [`etapa-11`](docs/11-rapoarte.md) | Rapoarte și grafice |
+| [`etapa-12`](docs/12-servicii-web.md) | Servicii web: confirmarea adresei de email |
 
 ## Documentul Word
 
