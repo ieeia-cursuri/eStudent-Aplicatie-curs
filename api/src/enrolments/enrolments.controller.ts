@@ -1,9 +1,11 @@
 import { Body, Controller, Get, ParseIntPipe, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
+import { Roles } from '../auth/roles.decorator.js';
 import { EnrolStudentsDto } from './dto/enrol-students.dto.js';
 import { EnrolmentsService } from './enrolments.service.js';
 
 @ApiTags('inscrieri')
+@Roles('secretariat') // capitolul 10: inscrierile sunt treaba secretariatului
 @Controller('inscrieri')
 export class EnrolmentsController {
   constructor(private readonly enrolments: EnrolmentsService) {}
