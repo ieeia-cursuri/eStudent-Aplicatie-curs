@@ -31,6 +31,22 @@ const CAPTURI = {
     { fisier: '04-fara-inscrieri.png', pagina: '/studenti/6', inaltime: 460 },
     { fisier: '04-inexistent.png', pagina: '/studenti/999', inaltime: 260 },
   ],
+  5: [
+    { fisier: '05-lista-buton.png', pagina: '/studenti', inaltime: 300 },
+    { fisier: '05-modifica.png', pagina: '/studenti/1/modifica', inaltime: 620 },
+    {
+      // formular trimis cu date gresite: serverul raspunde 400, nu se salveaza nimic
+      fisier: '05-student-nou-erori.png',
+      pagina: '/studenti/nou',
+      inaltime: 760,
+      inainte: async (p) => {
+        await p.getByLabel('Număr matricol').fill('-5');
+        await p.getByLabel('Email').fill('ioana@');
+        await p.getByRole('button', { name: 'Salvează' }).click();
+        await p.getByRole('alert').waitFor();
+      },
+    },
+  ],
 };
 
 const etapa = Number(process.argv[2]);
