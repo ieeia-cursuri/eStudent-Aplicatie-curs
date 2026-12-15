@@ -3,20 +3,26 @@
 // Tipurile datelor primite de la server sunt in shared/ (aceleasi pentru server si interfata);
 // le dam mai departe paginilor de aici, impreuna cu functiile de acces la server.
 export type {
+  AcademicYear,
+  Catalog,
+  CatalogRow,
   Discipline,
   Domain,
   Enrollment,
   EnrollmentGroup,
   Grade,
+  GradeEntry,
   Group,
   Page,
+  SaveGrades,
+  SaveGradesResult,
   Specialization,
   Student,
   StudentDetail,
   StudentInput,
   StudentRow,
 } from '@estudent/shared'
-import type { Student, StudentInput } from '@estudent/shared'
+import type { SaveGrades, SaveGradesResult, Student, StudentInput } from '@estudent/shared'
 
 // O eroare primita de la server: codul HTTP si mesajele trimise de server (capitolul 6).
 // Clasa extinde Error, deci se poate arunca si prinde ca orice exceptie.
@@ -39,8 +45,13 @@ export async function getJson<T>(url: string): Promise<T> {
   return readResponse<T>(raspuns, url)
 }
 
-// Trimite o cerere care modifica date: POST = creare, PATCH = modificare, DELETE = stergere.
-export async function sendJson<T>(method: 'POST' | 'PATCH' | 'DELETE', url: string, body?: unknown): Promise<T> {
+// Trimite o cerere care modifica date: POST = creare, PUT = inlocuire, PATCH = modificare,
+// DELETE = stergere.
+export async function sendJson<T>(
+  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
+  url: string,
+  body?: unknown,
+): Promise<T> {
   const raspuns = await fetch(url, {
     method,
     headers: { 'content-type': 'application/json' },
@@ -79,4 +90,9 @@ export function updateStudent(id: number, changes: Partial<StudentInput>): Promi
 
 export function deleteStudent(id: number): Promise<void> {
   return sendJson<void>('DELETE', `/api/studenti/${id}`)
+}
+
+// Catalogul (capitolul 7)
+export function saveGrades(data: SaveGrades): Promise<SaveGradesResult> {
+  return sendJson('PUT', '/api/catalog', data)
 }
