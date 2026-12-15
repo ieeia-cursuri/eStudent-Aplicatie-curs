@@ -31,7 +31,7 @@ Stare:
 - [x] `etapa-01` – Primul server și prima pagină
 - [x] `etapa-02` – Structura facultății, din baza de date
 - [x] `etapa-03` – Lista studenților: căutare și paginare
-- [ ] `etapa-04` – Fișa studentului: situația școlară
+- [x] `etapa-04` – Fișa studentului: situația școlară
 - [ ] `etapa-05` – Formulare: student nou și modificarea datelor
 - [ ] `etapa-06` – Ștergerea, erorile și documentația API-ului
 - [ ] `etapa-07` – Catalogul: introducerea notelor

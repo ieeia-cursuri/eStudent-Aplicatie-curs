@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { StudentPage } from './pages/StudentPage.tsx'
 import { StudentsPage } from './pages/StudentsPage.tsx'
 
 interface AppProps {
@@ -17,6 +18,7 @@ function App({ status }: AppProps) {
       <Route element={<Layout />}>
         <Route index element={<HomePage status={status} />} />
         <Route path="studenti" element={<StudentsPage />} />
+        <Route path="studenti/:id" element={<StudentPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

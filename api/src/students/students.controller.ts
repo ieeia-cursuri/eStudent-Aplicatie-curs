@@ -1,4 +1,12 @@
-import { BadRequestException, Controller, DefaultValuePipe, Get, ParseIntPipe, Query } from '@nestjs/common';
+import {
+  BadRequestException,
+  Controller,
+  DefaultValuePipe,
+  Get,
+  Param,
+  ParseIntPipe,
+  Query,
+} from '@nestjs/common';
 import type { Page, StudentRow } from '@estudent/shared';
 import { StudentsService } from './students.service.js';
 
@@ -23,5 +31,11 @@ export class StudentsController {
       throw new BadRequestException(`pagina >= 1 si pe_pagina intre 1 si ${MAX_PER_PAGE}`);
     }
     return this.students.findAll(search.trim(), page, perPage);
+  }
+
+  // GET /api/studenti/7: ":id" este un parametru de ruta, o parte variabila a caii
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.students.findOne(id);
   }
 }

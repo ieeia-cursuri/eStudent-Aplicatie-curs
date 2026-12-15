@@ -26,6 +26,11 @@ const CAPTURI = {
     { fisier: '03-cautare.png', pagina: '/studenti?cautare=ion', inaltime: 400, intreaga: true },
     { fisier: '03-pagina-2.png', pagina: '/studenti?pagina=2', intreaga: true },
   ],
+  4: [
+    { fisier: '04-fisa-studentului.png', pagina: '/studenti/8', intreaga: true },
+    { fisier: '04-fara-inscrieri.png', pagina: '/studenti/6', inaltime: 460 },
+    { fisier: '04-inexistent.png', pagina: '/studenti/999', inaltime: 260 },
+  ],
 };
 
 const etapa = Number(process.argv[2]);
