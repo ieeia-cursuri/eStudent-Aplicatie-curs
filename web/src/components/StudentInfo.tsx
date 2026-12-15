@@ -12,7 +12,18 @@ export function StudentInfo({ student }: { student: StudentDetail }) {
       <dt>Data nașterii</dt>
       <dd>{formatDate(student.data_nasterii)}</dd>
       <dt>Email</dt>
-      <dd>{student.email ?? '–'}</dd>
+      <dd>
+        {student.email ?? '–'}
+        {/* capitolul 12: starea adresei; titlul (tooltip) arata data confirmarii */}
+        {student.email &&
+          (student.email_confirmat_la ? (
+            <span className="stare-email confirmat" title={`confirmată la ${formatDate(student.email_confirmat_la)}`}>
+              confirmat
+            </span>
+          ) : (
+            <span className="stare-email neconfirmat">neconfirmat</span>
+          ))}
+      </dd>
       <dt>Grupa (ultimul an)</dt>
       <dd>{last?.grupe.cod_grupa ?? 'neînscris'}</dd>
     </dl>

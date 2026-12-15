@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { deleteStudent, getJson, type StudentDetail } from '../api.ts'
 import { useAuth } from '../auth-context.ts'
 import { EnrollmentCard } from '../components/EnrollmentCard.tsx'
+import { ResendConfirmation } from '../components/ResendConfirmation.tsx'
 import { StudentInfo } from '../components/StudentInfo.tsx'
 import { hasRole } from '../roles.ts'
 
@@ -71,6 +72,10 @@ export function StudentPage() {
             </p>
           )}
           <StudentInfo student={student} />
+          {/* capitolul 12: adresa neconfirmata -> secretariatul poate retrimite mailul */}
+          {hasRole(user, 'secretariat') && student.email && !student.email_confirmat_la && (
+            <ResendConfirmation studentId={student.pk_student} />
+          )}
           <h2 className="sectiune">Situația școlară</h2>
           {student.studenti_grupe.length === 0 && (
             <p className="info">Studentul nu a fost înscris în niciun an universitar.</p>

@@ -8,3 +8,4 @@ export type * from './catalog.js';
 export type * from './enrolments.js';
 export type * from './auth.js';
 export type * from './reports.js';
+export type * from './email-confirmation.js';

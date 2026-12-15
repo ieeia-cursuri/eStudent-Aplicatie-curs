@@ -7,6 +7,8 @@ import { StatusModule } from './status/status.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CatalogModule } from './catalog/catalog.module.js';
 import { StudentsModule } from './students/students.module.js';
+import { MailModule } from './mail/mail.module.js';
+import { EmailConfirmationModule } from './email-confirmation/email-confirmation.module.js';
 
 // Modulul radacina: aici se aduna toate modulele aplicatiei.
 @Module({
@@ -19,6 +21,8 @@ import { StudentsModule } from './students/students.module.js';
     CatalogModule,
     EnrolmentsModule,
     ReportsModule,
+    MailModule,
+    EmailConfirmationModule,
   ],
 })
 export class AppModule {}

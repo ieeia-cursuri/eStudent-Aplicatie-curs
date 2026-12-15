@@ -6,6 +6,7 @@ import {
   Delete,
   Get,
   HttpCode,
+  Logger,
   Param,
   ParseIntPipe,
   Patch,
@@ -15,6 +16,7 @@ import {
 import { ApiTags } from '@nestjs/swagger';
 import type { Page, StudentRow } from '@estudent/shared';
 import { Roles } from '../auth/roles.decorator.js';
+import { EmailConfirmationService } from '../email-confirmation/email-confirmation.service.js';
 import { CreateStudentDto } from './dto/create-student.dto.js';
 import { UpdateStudentDto } from './dto/update-student.dto.js';
 import { StudentsService } from './students.service.js';
@@ -27,7 +29,12 @@ const MAX_PER_PAGE = 50;
 @Roles('secretariat', 'profesor')
 @Controller('studenti')
 export class StudentsController {
-  constructor(private readonly students: StudentsService) {}
+  private readonly logger = new Logger(StudentsController.name);
+
+  constructor(
+    private readonly students: StudentsService,
+    private readonly confirmations: EmailConfirmationService,
+  ) {}
 
   // GET /api/studenti?cautare=bur&pagina=1&pe_pagina=10
   // Pipe-urile transforma si verifica parametrii inainte sa ajunga in metoda:
@@ -53,17 +60,22 @@ export class StudentsController {
 
   // POST /api/studenti: corpul cererii (JSON) devine un CreateStudentDto verificat.
   // Raspunsul implicit pentru POST este 201 Created, cu studentul creat.
+  // Capitolul 12: dupa salvare, mailul de confirmare a adresei de email.
   @Roles('secretariat')
   @Post()
-  create(@Body() dto: CreateStudentDto) {
-    return this.students.create(dto);
+  async create(@Body() dto: CreateStudentDto) {
+    const student = await this.students.create(dto);
+    await this.sendConfirmation(student);
+    return student;
   }
 
   // PATCH /api/studenti/7: modificarea partiala (doar campurile trimise)
   @Roles('secretariat')
   @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateStudentDto) {
-    return this.students.update(id, dto);
+  async update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateStudentDto) {
+    const { student, emailChanged } = await this.students.update(id, dto);
+    if (emailChanged) await this.sendConfirmation(student);
+    return student;
   }
 
   // DELETE /api/studenti/7: raspunsul 204 No Content (fara corp) inseamna "sters"
@@ -72,5 +84,18 @@ export class StudentsController {
   @HttpCode(204)
   async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
     await this.students.remove(id);
+  }
+
+  // Trimite mailul de confirmare DUPA ce studentul a fost salvat, in afara tranzactiei.
+  // Daca serviciul de mail nu raspunde, studentul ramane salvat: secretariatul poate
+  // retrimite mailul de pe fisa (POST /api/studenti/:id/confirmare-email).
+  private async sendConfirmation(student: { pk_student: number; email: string | null }): Promise<void> {
+    if (!student.email) return;
+    try {
+      await this.confirmations.sendLink(student.pk_student);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      this.logger.warn(`Mailul de confirmare pentru studentul ${student.pk_student} nu a fost trimis: ${reason}`);
+    }
   }
 }

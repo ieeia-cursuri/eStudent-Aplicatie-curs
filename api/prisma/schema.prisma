@@ -98,14 +98,16 @@ model specializari {
 }
 
 model studenti {
-  pk_student      Int              @id(map: "pk_studenti") @default(autoincrement())
-  nume_student    String           @db.VarChar(50)
-  prenume_student String           @db.VarChar(50)
-  nr_matricol     Int?             @unique(map: "uk_studenti_matricol")
-  data_nasterii   DateTime?        @db.Date
-  email           String?          @unique(map: "uk_studenti_email") @db.VarChar(100)
-  studenti_grupe  studenti_grupe[]
-  utilizatori     utilizatori?
+  pk_student         Int                @id(map: "pk_studenti") @default(autoincrement())
+  nume_student       String             @db.VarChar(50)
+  prenume_student    String             @db.VarChar(50)
+  nr_matricol        Int?               @unique(map: "uk_studenti_matricol")
+  data_nasterii      DateTime?          @db.Date
+  email              String?            @unique(map: "uk_studenti_email") @db.VarChar(100)
+  email_confirmat_la DateTime?          @db.Timestamptz(6)
+  confirmari_email   confirmari_email[]
+  studenti_grupe     studenti_grupe[]
+  utilizatori        utilizatori?
 
   @@index([nume_student, prenume_student], map: "ix_studenti_nume")
 }
@@ -135,4 +137,16 @@ model utilizatori {
   rol             String    @db.VarChar(20)
   pk_student      Int?      @unique(map: "uk_utilizatori_student")
   studenti        studenti? @relation(fields: [pk_student], references: [pk_student], onDelete: NoAction, onUpdate: NoAction, map: "fk_utilizatori_stud")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model confirmari_email {
+  pk_confirmare Int       @id(map: "pk_confirmari_email") @default(autoincrement())
+  pk_student    Int
+  email         String    @db.VarChar(100)
+  token_hash    String    @unique(map: "uk_confirmari_token") @db.Char(64)
+  creat_la      DateTime  @default(now()) @db.Timestamptz(6)
+  expira_la     DateTime  @db.Timestamptz(6)
+  folosit_la    DateTime? @db.Timestamptz(6)
+  studenti      studenti  @relation(fields: [pk_student], references: [pk_student], onDelete: Cascade, onUpdate: NoAction, map: "fk_confirmari_stud")
 }
