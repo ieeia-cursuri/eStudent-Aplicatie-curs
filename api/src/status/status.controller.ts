@@ -1,12 +1,14 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { ServerStatus } from '@estudent/shared';
+import { Public } from '../auth/public.decorator.js';
 
 // Controlerul raspunde la cererile care incep cu /api/stare.
 @ApiTags('stare')
 @Controller('stare')
 export class StatusController {
   // GET /api/stare: serverul spune ca functioneaza
+  @Public() // starea serverului se poate verifica fara autentificare
   @Get()
   getStatus(): ServerStatus {
     return {

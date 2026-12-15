@@ -8,6 +8,7 @@ const CONSTRAINT_MESSAGES: Record<string, string> = {
   uk_studenti_matricol: 'Există deja un student cu acest număr matricol',
   uk_studenti_email: 'Există deja un student cu această adresă de email',
   fk_stud_grupe_stud: 'Studentul este înscris într-o grupă și nu poate fi șters',
+  fk_utilizatori_stud: 'Studentul are un cont de utilizator și nu poate fi șters',
   // capitolul 8: inscrierile
   uk_stud_grupe_an: 'Unul dintre studenți este deja înscris în acest an universitar; nu s-a înscris niciunul',
 };

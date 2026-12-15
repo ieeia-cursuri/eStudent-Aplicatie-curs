@@ -530,3 +530,25 @@ button.legatura {
   margin: 0 0 6px;
   font-size: 14px;
 }
+
+/* autentificarea (capitolul 9) */
+.meniu .utilizator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: #dbe4f3;
+  font-size: 14px;
+}
+
+button.iesire {
+  padding: 4px 10px;
+  border-color: #dbe4f3;
+  background: transparent;
+  font-size: 14px;
+}
+
+.login {
+  max-width: 380px;
+  margin: 40px auto;
+}

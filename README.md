@@ -19,6 +19,16 @@ docker compose up -d db        # baza de date: containerul estudent-app-db, port
 
 La prima pornire, baza `estudent` se creează și se populează singură din scripturile `baza-si-teste/sql/`.
 
+Din capitolul 2, serverul are nevoie de fișierul `api/.env` (adresa bazei de date; din capitolul 9, și cheia `JWT_SECRET`). Se creează o dată, din model:
+
+```powershell
+copy api\.env.example api\.env
+```
+
+O bază creată înainte de capitolul 9 primește tabela utilizatorilor cu
+`docker exec estudent-app-db psql -U postgres -d estudent -f /docker-entrypoint-initdb.d/04_utilizatori.sql`.
+Conturile de laborator (`secretariat`, `profesor`, `ioana.andries`) au parola `estudent2026`.
+
 Din capitolul 1, proiectul este un monorepo (*npm workspaces*): pachetele serverului, ale interfeței și tipurile comune se instalează o singură dată, din rădăcină:
 
 ```powershell
@@ -48,6 +58,7 @@ npm run dev -w web             # interfața: http://localhost:5173
 | [`etapa-06`](docs/06-stergere-erori-documentatie.md) | Ștergerea, erorile și documentația API-ului |
 | [`etapa-07`](docs/07-catalog.md) | Catalogul: introducerea notelor |
 | [`etapa-08`](docs/08-inscrieri.md) | Înscrierea în anul universitar nou |
+| [`etapa-09`](docs/09-autentificare.md) | Autentificarea |
 
 ## Documentul Word
 
