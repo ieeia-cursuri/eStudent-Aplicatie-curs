@@ -117,3 +117,70 @@ h1 {
   font-size: 14px;
   color: var(--text-slab);
 }
+
+/* structura facultatii (capitolul 2) */
+.sectiune {
+  margin: 32px 0 12px;
+  font-size: 20px;
+  color: var(--albastru);
+}
+
+.structura {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+}
+
+.domeniu {
+  padding: 16px 20px;
+  border: 1px solid var(--bordura);
+  border-left: 4px solid var(--albastru-deschis);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.domeniu h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.domeniu ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.domeniu li {
+  margin: 8px 0;
+}
+
+.slab {
+  color: var(--text-slab);
+  font-weight: 400;
+}
+
+.grupe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.grupa {
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #e8eef8;
+  color: var(--albastru);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.info {
+  color: var(--text-slab);
+}
+
+.eroare {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: var(--rosu);
+}

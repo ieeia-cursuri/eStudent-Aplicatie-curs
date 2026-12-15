@@ -29,7 +29,7 @@ Stare:
 
 - [x] `etapa-00` – Instalarea mediului de lucru și baza de date eStudent
 - [x] `etapa-01` – Primul server și prima pagină
-- [ ] `etapa-02` – Structura facultății, din baza de date
+- [x] `etapa-02` – Structura facultății, din baza de date
 - [ ] `etapa-03` – Lista studenților: căutare și paginare
 - [ ] `etapa-04` – Fișa studentului: situația școlară
 - [ ] `etapa-05` – Formulare: student nou și modificarea datelor
@@ -77,4 +77,6 @@ Deciziile marcate cu **(de confirmat)** așteaptă confirmarea titularului.
 
 ## Corecturi și note
 
-(se completează pe măsură ce avansează etapele)
+- Capitolul 1: generatorul NestJS 12 adaugă `@nestjs/observe`, `@nestjs/mau` și fișierele asistenților AI (decizia 9); lecția arată cum se scot. Exemplul „Hello World” (`app.controller/service`) este șters.
+- Capitolul 2: `prisma init` 7.10 creează `prisma7.config.ts` (nu `prisma.config.ts`) și, ca Nest CLI, instrucțiuni pentru asistenți AI (`.claude/`, `.windsurf/`, `.agents/`, `skills-lock.json`), excluse din Git. Generatorul are `importFileExtension = "js"` (modulele ES din NestJS). `prebuild` și `prestart:dev`/`prestart:debug` rulează `prisma generate`, pentru că `src/generated/` nu este în Git (o copie nouă a proiectului pornește direct cu `npm run start:dev -w api`).
+- Capitolul 2: instalarea pachetului `prisma` a durat 8 minute pe calculatorul autorului și s-a blocat cât timp serverul NestJS rula în modul `--watch` (fișiere blocate în `node_modules` pe Windows). Lecția nu o menționează încă; de verificat pe calculatoarele din laborator.
