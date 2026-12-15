@@ -558,3 +558,21 @@ button.iesire {
   border-color: transparent;
   background: transparent;
 }
+
+/* rapoartele (capitolul 11) */
+.raport {
+  margin-bottom: 28px;
+}
+
+.raport .tabel {
+  max-width: 640px;
+  margin-bottom: 16px;
+}
+
+.rezumat {
+  color: var(--text-slab);
+}
+
+.rezumat strong {
+  color: var(--text);
+}

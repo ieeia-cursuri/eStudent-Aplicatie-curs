@@ -7,3 +7,4 @@ export type * from './students.js';
 export type * from './catalog.js';
 export type * from './enrolments.js';
 export type * from './auth.js';
+export type * from './reports.js';
