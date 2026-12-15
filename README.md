@@ -51,6 +51,14 @@ npm run start:dev -w api       # serverul: http://localhost:3000/api
 npm run dev -w web             # interfața: http://localhost:5173
 ```
 
+### Toată aplicația în Docker (din capitolul 13)
+
+```powershell
+docker compose up -d --build --wait   # baza, serverul și interfața, construite pentru producție
+```
+
+Aplicația se deschide la http://localhost:8088 (portul se schimbă cu `WEB_PORT` într-un fișier `.env` lângă `docker-compose.yml`; modelul: `.env.example`, unde se poate pune și cheia Brevo). Prima construire durează câteva minute. Oprirea: `docker compose stop`.
+
 ## Cuprinsul
 
 | Etapa | Capitolul |
@@ -68,6 +76,7 @@ npm run dev -w web             # interfața: http://localhost:5173
 | [`etapa-10`](docs/10-roluri.md) | Rolurile: secretariat, profesor, student |
 | [`etapa-11`](docs/11-rapoarte.md) | Rapoarte și grafice |
 | [`etapa-12`](docs/12-servicii-web.md) | Servicii web: confirmarea adresei de email |
+| [`etapa-13`](docs/13-docker.md) | Configurarea și livrarea cu Docker |
 
 ## Documentul Word
 

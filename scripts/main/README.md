@@ -5,8 +5,8 @@ Gestiunea studenților și a notelor unei facultăți, construită pas cu pas cu
 Aici este **codul aplicației**, etapă cu etapă. Cursul are 14 capitole; fiecare se termină cu o funcționalitate nouă care merge. Fiecare etapă are o etichetă Git (tag-ul `etapa-00` … `etapa-14`) cu codul exact de la sfârșitul capitolului.
 
 - 📖 **Lecțiile:** pe site-ul cursului, [ieeia-cursuri.github.io/eStudent-Aplicatie-curs](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/) (cu căutare; sub titlul fiecărei lecții sunt butoanele etapei: codul, documentul Word, diferențele).
-- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-12`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-12)).
-- 🔍 **Ce s-a schimbat de la o etapă la alta:** în browser, de exemplu [`etapa-11...etapa-12`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-11...etapa-12), sau cu `git diff etapa-11 etapa-12`.
+- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-13`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-13)).
+- 🔍 **Ce s-a schimbat de la o etapă la alta:** în browser, de exemplu [`etapa-12...etapa-13`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-12...etapa-13), sau cu `git diff etapa-12 etapa-13`.
 
 ## Cerințe
 
@@ -21,7 +21,7 @@ git checkout etapa-00          # sau etapa-NN, capitolul dorit
 docker compose up -d db        # baza de date: containerul estudent-app-db, portul 5440
 ```
 
-Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-12` (lecția 0, secțiunea 0.5, explică de ce).
+Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-13` (lecția 0, secțiunea 0.5, explică de ce).
 
 La prima pornire, baza `estudent` se creează și se populează singură din scripturile `baza-si-teste/sql/`.
 
@@ -57,6 +57,14 @@ npm run start:dev -w api       # serverul: http://localhost:3000/api
 npm run dev -w web             # interfața: http://localhost:5173
 ```
 
+### Toată aplicația în Docker (din capitolul 13)
+
+```powershell
+docker compose up -d --build --wait   # baza, serverul și interfața, construite pentru producție
+```
+
+Aplicația se deschide la http://localhost:8088 (portul se schimbă cu `WEB_PORT` într-un fișier `.env` lângă `docker-compose.yml`; modelul: `.env.example`, unde se poate pune și cheia Brevo). Prima construire durează câteva minute. Oprirea: `docker compose stop`.
+
 ## Cuprinsul
 
 | Etapa (codul) | Capitolul (lecția) |
@@ -74,6 +82,7 @@ npm run dev -w web             # interfața: http://localhost:5173
 | [`etapa-10`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-10) | [Rolurile: secretariat, profesor, student](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/10-roluri/) |
 | [`etapa-11`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-11) | [Rapoarte și grafice](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/11-rapoarte/) |
 | [`etapa-12`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-12) | [Servicii web: confirmarea adresei de email](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/12-servicii-web/) |
+| [`etapa-13`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-13) | [Configurarea și livrarea cu Docker](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/13-docker/) |
 
 ## Structura
 
