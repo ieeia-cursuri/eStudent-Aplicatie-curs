@@ -281,3 +281,60 @@ button:disabled {
   margin-top: 14px;
   color: var(--text-slab);
 }
+
+/* fisa studentului (capitolul 4) */
+.inapoi {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.date-student {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 16px 20px;
+  border: 1px solid var(--bordura);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.date-student dt {
+  color: var(--text-slab);
+}
+
+.date-student dd {
+  margin: 0;
+}
+
+.an {
+  margin-bottom: 20px;
+}
+
+.an h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.nepromovat {
+  color: var(--rosu);
+  font-weight: 700;
+}
+
+.rezultat {
+  margin: 8px 0 0;
+  color: var(--text-slab);
+}
+
+.rezultat strong {
+  color: var(--text);
+}
+
+/* aceleasi latimi de coloane in tabelele tuturor anilor */
+.an .tabel {
+  table-layout: fixed;
+}
+
+.an .tabel th:first-child {
+  width: 46%;
+}
