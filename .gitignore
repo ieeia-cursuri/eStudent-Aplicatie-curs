@@ -18,7 +18,9 @@ api/skills-lock.json
 # fisiere temporare Word (cand documentul este deschis)
 ~$*.docx
 # editoare si sistem
-.vscode/
+# din .vscode/ intra in Git doar configurarea depanarii (lectia 1, sectiunea 1.10)
+.vscode/*
+!.vscode/launch.json
 .idea/
 Thumbs.db
 .DS_Store
