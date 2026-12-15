@@ -1,6 +1,7 @@
 import type { ServerStatus } from '@estudent/shared'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
 
@@ -10,9 +11,12 @@ const status = await fetch('/api/stare')
   .then((r) => (r.ok ? (r.json() as Promise<ServerStatus>) : null))
   .catch(() => null)
 
-// Punctul de pornire al interfetei: componenta App este desenata in <div id="root">
+// Punctul de pornire al interfetei: componenta App este desenata in <div id="root">.
+// BrowserRouter leaga rutele aplicatiei de adresa din bara browserului.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App status={status} />
+    <BrowserRouter>
+      <App status={status} />
+    </BrowserRouter>
   </StrictMode>,
 )
