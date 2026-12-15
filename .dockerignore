@@ -1,0 +1,26 @@
+# Ce NU se trimite la Docker cand se construiesc imaginile (contextul este radacina proiectului).
+# Pachetele si rezultatele locale se refac in imagine, iar fisierele .env (secretele locale)
+# nu au ce cauta intr-o imagine Docker. "**/" = in orice folder.
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+**/.env
+**/.env.local
+api/src/generated
+# restul proiectului nu intra in imagini
+.git
+baza-si-teste
+# folderele cursului (doar pe ramura curs)
+docs
+word
+model
+scripts
+_site
+# instructiunile pentru asistentii AI adaugate de generatoare
+**/AGENTS.md
+**/CLAUDE.md
+**/.agents
+**/.claude
+**/.windsurf
+**/skills-lock.json

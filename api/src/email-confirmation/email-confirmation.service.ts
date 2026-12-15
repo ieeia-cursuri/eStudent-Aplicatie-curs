@@ -6,6 +6,8 @@ import {
   NotFoundException,
   ServiceUnavailableException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { AppConfig } from '../config/environment.js';
 import { MailDeliveryError, MailService } from '../mail/mail.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { confirmationMessage } from './confirmation-message.js';
@@ -18,6 +20,7 @@ export class EmailConfirmationService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly mail: MailService,
+    private readonly config: ConfigService<AppConfig, true>, // capitolul 13: APP_URL
   ) {}
 
   // Creeaza un link nou si trimite mailul. Linkurile vechi, nefolosite, ale studentului se sterg.
@@ -37,7 +40,7 @@ export class EmailConfirmationService {
     ]);
 
     // 2. abia apoi, apelul serviciului web; un esec nu anuleaza ce s-a salvat
-    const link = `${appUrl()}/confirmare-email?token=${token}`;
+    const link = `${this.config.get('APP_URL', { infer: true })}/confirmare-email?token=${token}`;
     const name = `${student.prenume_student} ${student.nume_student}`;
     try {
       await this.mail.send(confirmationMessage(student.email, name, link));
@@ -76,9 +79,4 @@ export class EmailConfirmationService {
     });
     return { email: link.email };
   }
-}
-
-// Adresa interfetei web, in care se deschide linkul din mail
-function appUrl(): string {
-  return (process.env['APP_URL'] || 'http://localhost:5173').replace(/\/+$/, '');
 }
