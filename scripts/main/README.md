@@ -5,8 +5,8 @@ Gestiunea studenților și a notelor unei facultăți, construită pas cu pas cu
 Aici este **codul aplicației**, etapă cu etapă. Cursul are 14 capitole; fiecare se termină cu o funcționalitate nouă care merge. Fiecare etapă are o etichetă Git (tag-ul `etapa-00` … `etapa-14`) cu codul exact de la sfârșitul capitolului.
 
 - 📖 **Lecțiile:** pe site-ul cursului, [ieeia-cursuri.github.io/eStudent-Aplicatie-curs](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/) (cu căutare; sub titlul fiecărei lecții sunt butoanele etapei: codul, documentul Word, diferențele).
-- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-13`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-13)).
-- 🔍 **Ce s-a schimbat de la o etapă la alta:** în browser, de exemplu [`etapa-12...etapa-13`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-12...etapa-13), sau cu `git diff etapa-12 etapa-13`.
+- 📦 **Codul unei etape (zip) și documentul Word:** pagina [Releases](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases), la etapa dorită (de exemplu [`etapa-14`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/releases/tag/etapa-14)).
+- 🔍 **Ce s-a schimbat de la o etapă la alta:** în browser, de exemplu [`etapa-13...etapa-14`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/compare/etapa-13...etapa-14), sau cu `git diff etapa-13 etapa-14`.
 
 ## Cerințe
 
@@ -21,7 +21,7 @@ git checkout etapa-00          # sau etapa-NN, capitolul dorit
 docker compose up -d db        # baza de date: containerul estudent-app-db, portul 5440
 ```
 
-Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-13` (lecția 0, secțiunea 0.5, explică de ce).
+Ca să lucrezi pe cod, fă-ți o ramură proprie pornind de la etapa dorită: `git switch -c lucrul-meu etapa-14` (lecția 0, secțiunea 0.5, explică de ce).
 
 La prima pornire, baza `estudent` se creează și se populează singură din scripturile `baza-si-teste/sql/`.
 
@@ -65,6 +65,20 @@ docker compose up -d --build --wait   # baza, serverul și interfața, construit
 
 Aplicația se deschide la http://localhost:8088 (portul se schimbă cu `WEB_PORT` într-un fișier `.env` lângă `docker-compose.yml`; modelul: `.env.example`, unde se poate pune și cheia Brevo). Prima construire durează câteva minute. Oprirea: `docker compose stop`.
 
+## Testele (capitolul 14)
+
+```powershell
+node baza-si-teste/tests/ruleaza.mjs
+```
+
+Capitolele 1–13 se verifică pornind aplicația. Testele automate apar în capitolul 14: scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440), rulează testele serverului (unitare și de API) și ale interfeței și oprește baza de test. Testele end-to-end (Playwright, în browser, cu toată aplicația pornită din Docker pe portul 8089) rulează la cerere:
+
+```powershell
+cd baza-si-teste/e2e; npm install; npx playwright install chromium; npm test
+```
+
+sau `node baza-si-teste/tests/ruleaza.mjs --e2e`. Cu `$env:E2E_BROWSER = 'msedge'` (sau `'chrome'`) se folosește browserul instalat, fără descărcarea Chromium.
+
 ## Cuprinsul
 
 | Etapa (codul) | Capitolul (lecția) |
@@ -83,12 +97,15 @@ Aplicația se deschide la http://localhost:8088 (portul se schimbă cu `WEB_PORT
 | [`etapa-11`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-11) | [Rapoarte și grafice](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/11-rapoarte/) |
 | [`etapa-12`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-12) | [Servicii web: confirmarea adresei de email](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/12-servicii-web/) |
 | [`etapa-13`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-13) | [Configurarea și livrarea cu Docker](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/13-docker/) |
+| [`etapa-14`](https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs/tree/etapa-14) | [Securitate și testarea aplicației](https://ieeia-cursuri.github.io/eStudent-Aplicatie-curs/14-securitate-testare/) |
 
 ## Structura
 
 ```
 baza-si-teste/     scripturile bazei de date și, din capitolul 14, testele
   sql/             schema, datele, contul aplicației (rulate la prima pornire a bazei)
+  tests/           baza de test și scriptul ruleaza.mjs (capitolul 14)
+  e2e/             testele end-to-end cu Playwright, proiect npm separat (capitolul 14)
 api/               serverul NestJS (din capitolul 1)
 web/               interfața React + Vite (din capitolul 1)
 shared/            tipurile comune serverului și interfeței, doar tipuri (din capitolul 1)

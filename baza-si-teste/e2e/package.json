@@ -1,0 +1,13 @@
+{
+  "name": "e2e",
+  "private": true,
+  "description": "Testele end-to-end ale aplicatiei eStudent (capitolul 14): browserul real, toata aplicatia din Docker",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "raport": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

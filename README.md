@@ -59,6 +59,20 @@ docker compose up -d --build --wait   # baza, serverul și interfața, construit
 
 Aplicația se deschide la http://localhost:8088 (portul se schimbă cu `WEB_PORT` într-un fișier `.env` lângă `docker-compose.yml`; modelul: `.env.example`, unde se poate pune și cheia Brevo). Prima construire durează câteva minute. Oprirea: `docker compose stop`.
 
+## Testele (capitolul 14)
+
+```powershell
+node baza-si-teste/tests/ruleaza.mjs
+```
+
+Capitolele 1–13 se verifică pornind aplicația. Testele automate apar în capitolul 14: scriptul pornește o bază de test separată (`estudent-app-test`, portul 55440), rulează testele serverului (unitare și de API) și ale interfeței și oprește baza de test. Testele end-to-end (Playwright, în browser, cu toată aplicația pornită din Docker pe portul 8089) rulează la cerere:
+
+```powershell
+cd baza-si-teste/e2e; npm install; npx playwright install chromium; npm test
+```
+
+sau `node baza-si-teste/tests/ruleaza.mjs --e2e`. Cu `$env:E2E_BROWSER = 'msedge'` (sau `'chrome'`) se folosește browserul instalat, fără descărcarea Chromium.
+
 ## Cuprinsul
 
 | Etapa | Capitolul |
@@ -77,6 +91,7 @@ Aplicația se deschide la http://localhost:8088 (portul se schimbă cu `WEB_PORT
 | [`etapa-11`](docs/11-rapoarte.md) | Rapoarte și grafice |
 | [`etapa-12`](docs/12-servicii-web.md) | Servicii web: confirmarea adresei de email |
 | [`etapa-13`](docs/13-docker.md) | Configurarea și livrarea cu Docker |
+| [`etapa-14`](docs/14-securitate-testare.md) | Securitate și testarea aplicației |
 
 ## Documentul Word
 
@@ -97,6 +112,8 @@ powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
 ```
 baza-si-teste/     scripturile bazei de date și, din capitolul 14, testele
   sql/             schema, datele, contul aplicației (rulate la prima pornire a bazei)
+  tests/           baza de test și scriptul ruleaza.mjs (capitolul 14)
+  e2e/             testele end-to-end cu Playwright, proiect npm separat (capitolul 14)
 api/               serverul NestJS (din capitolul 1)
 web/               interfața React + Vite (din capitolul 1)
 shared/            tipurile comune serverului și interfeței, doar tipuri (din capitolul 1)

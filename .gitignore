@@ -13,6 +13,9 @@ api/.agents/
 api/.claude/
 api/.windsurf/
 api/skills-lock.json
+# rezultatele testelor Playwright (capitolul 14)
+test-results/
+playwright-report/
 # fisiere de lucru ale autorului
 .lucru/
 # fisiere temporare Word (cand documentul este deschis)
