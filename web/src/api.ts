@@ -4,12 +4,16 @@
 // le dam mai departe paginilor de aici, impreuna cu functiile de acces la server.
 export type {
   AcademicYear,
+  Candidate,
   Catalog,
   CatalogRow,
   Discipline,
   Domain,
+  EnrolledStudent,
   Enrollment,
   EnrollmentGroup,
+  EnrolStudents,
+  EnrolStudentsResult,
   Grade,
   GradeEntry,
   Group,
@@ -22,7 +26,14 @@ export type {
   StudentInput,
   StudentRow,
 } from '@estudent/shared'
-import type { SaveGrades, SaveGradesResult, Student, StudentInput } from '@estudent/shared'
+import type {
+  EnrolStudents,
+  EnrolStudentsResult,
+  SaveGrades,
+  SaveGradesResult,
+  Student,
+  StudentInput,
+} from '@estudent/shared'
 
 // O eroare primita de la server: codul HTTP si mesajele trimise de server (capitolul 6).
 // Clasa extinde Error, deci se poate arunca si prinde ca orice exceptie.
@@ -95,4 +106,9 @@ export function deleteStudent(id: number): Promise<void> {
 // Catalogul (capitolul 7)
 export function saveGrades(data: SaveGrades): Promise<SaveGradesResult> {
   return sendJson('PUT', '/api/catalog', data)
+}
+
+// Inscrierile (capitolul 8)
+export function enrolStudents(data: EnrolStudents): Promise<EnrolStudentsResult> {
+  return sendJson('POST', '/api/inscrieri', data)
 }
