@@ -1,0 +1,55 @@
+# Aplicația web eStudent – curs
+
+Gestiunea studenților și a notelor unei facultăți, construită pas cu pas cu **NestJS** (serverul) și **React + Vite** (interfața), în **TypeScript**, pe o bază de date **PostgreSQL** pornită în **Docker**.
+
+Cursul are 14 capitole. Fiecare capitol se termină cu o funcționalitate nouă care merge și explică, în paralel, un concept NestJS și un concept React/Vite. Fiecare etapă are o etichetă Git (`etapa-00` … `etapa-14`): codul exact de la sfârșitul capitolului și lecția. Funcționalitățile se verifică pornind aplicația; testarea automată are capitolul ei, 14.
+
+## Cerințe
+
+- Git, Node.js 24 LTS, Docker Desktop, Visual Studio Code (instalarea pas cu pas: [lecția 0](docs/00-introducere.md)).
+
+## Pornirea
+
+```powershell
+git clone https://github.com/ieeia-cursuri/eStudent-Aplicatie-curs.git
+cd eStudent-Aplicatie-curs
+git checkout etapa-00          # sau etapa-NN, capitolul dorit
+docker compose up -d db        # baza de date: containerul estudent-app-db, portul 5440
+```
+
+La prima pornire, baza `estudent` se creează și se populează singură din scripturile `baza-si-teste/sql/`.
+
+## Cuprinsul
+
+| Etapa | Capitolul |
+|---|---|
+| [`etapa-00`](docs/00-introducere.md) | Introducere: aplicația eStudent și mediul de lucru |
+
+## Documentul Word
+
+`word/eStudent-Aplicatie-curs.docx` se generează din lecții (`docs/`) cu pandoc:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/genereaza-word.ps1
+```
+
+## Ramurile: `main` și `curs`
+
+- `main` și tag-urile `etapa-00` … `etapa-14` conțin **doar aplicația** (codul, scripturile bazei și testele, în `baza-si-teste/`): de acolo pornesc studenții.
+- `curs` conține, în plus, lecțiile (`docs/`), documentul Word (`word/`, `model/`), scripturile cursului (`scripts/`), site-ul (`mkdocs.yml`) și planul (`PLAN.md`). Site-ul se construiește din `curs`.
+- `main` și tag-urile **se generează** din `curs`, commit cu commit: `node scripts/genereaza-main.mjs`. README-ul de pe `main` este `scripts/main/README.md`. O corectură se face pe `curs`, apoi se generează din nou `main`.
+
+## Structura
+
+```
+baza-si-teste/     scripturile bazei de date și, din capitolul 14, testele
+  sql/             schema, datele, contul aplicației (rulate la prima pornire a bazei)
+docker-compose.yml serviciile Docker
+
+doar pe ramura curs:
+docs/              lecțiile, câte un fișier Markdown pe capitol
+scripts/           generatorul documentului Word, al ramurii main și instrumentul de capturi
+model/             modelul Word (stilurile)
+word/              documentul Word generat
+mkdocs.yml         site-ul cursului
+```

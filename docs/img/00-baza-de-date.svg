@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">
+<rect width="980" height="700" fill="#ffffff"/>
+<defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F5496"/></marker></defs>
+<path d="M270,90 H220" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M370,200 V148" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M470,240 H520" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M750,170 H495 V80 H470" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M750,240 H720" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M270,430 H220" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M370,380 V310" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M370,488 V575 H520" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M750,430 H470" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<path d="M850,380 V304" fill="none" stroke="#2F5496" stroke-width="1.6" marker-end="url(#u)"/>
+<g><rect x="20" y="20" width="200" height="92" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="20" y="20" width="200" height="26" rx="6" fill="#1F3864"/><rect x="20" y="40" width="200" height="6" fill="#1F3864"/>
+<text x="30" y="38" fill="#ffffff" font-weight="bold" font-size="13.5">domenii</text>
+<text x="30" y="62" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_domeniu</text>
+<text x="30" y="80" fill="#1E1E1E">cod_domeniu</text>
+<text x="30" y="98" fill="#1E1E1E">descriere_domeniu</text>
+</g>
+<g><rect x="270" y="20" width="200" height="128" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="270" y="20" width="200" height="26" rx="6" fill="#1F3864"/><rect x="270" y="40" width="200" height="6" fill="#1F3864"/>
+<text x="280" y="38" fill="#ffffff" font-weight="bold" font-size="13.5">specializari</text>
+<text x="280" y="62" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_specializare</text>
+<text x="280" y="80" fill="#1E1E1E">cod_specializare</text>
+<text x="280" y="98" fill="#1E1E1E">descriere_specializare</text>
+<text x="280" y="116" fill="#8B1E3F" font-style="italic">→ pk_domeniu</text>
+<text x="280" y="134" fill="#1E1E1E">activ (D/N)</text>
+</g>
+<g><rect x="520" y="200" width="200" height="92" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="520" y="200" width="200" height="26" rx="6" fill="#1F3864"/><rect x="520" y="220" width="200" height="6" fill="#1F3864"/>
+<text x="530" y="218" fill="#ffffff" font-weight="bold" font-size="13.5">ani_studiu</text>
+<text x="530" y="242" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_an_studiu</text>
+<text x="530" y="260" fill="#1E1E1E">cod_an_studiu</text>
+<text x="530" y="278" fill="#1E1E1E">descriere_an_studiu</text>
+</g>
+<g><rect x="270" y="200" width="200" height="110" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="270" y="200" width="200" height="26" rx="6" fill="#1F3864"/><rect x="270" y="220" width="200" height="6" fill="#1F3864"/>
+<text x="280" y="218" fill="#ffffff" font-weight="bold" font-size="13.5">grupe</text>
+<text x="280" y="242" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_grupa</text>
+<text x="280" y="260" fill="#1E1E1E">cod_grupa</text>
+<text x="280" y="278" fill="#8B1E3F" font-style="italic">→ pk_specializare</text>
+<text x="280" y="296" fill="#8B1E3F" font-style="italic">→ pk_an_studiu</text>
+</g>
+<g><rect x="750" y="140" width="200" height="164" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="750" y="140" width="200" height="26" rx="6" fill="#1F3864"/><rect x="750" y="160" width="200" height="6" fill="#1F3864"/>
+<text x="760" y="158" fill="#ffffff" font-weight="bold" font-size="13.5">discipline</text>
+<text x="760" y="182" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_disciplina</text>
+<text x="760" y="200" fill="#1E1E1E">cod_disciplina</text>
+<text x="760" y="218" fill="#1E1E1E">denumire_disciplina</text>
+<text x="760" y="236" fill="#8B1E3F" font-style="italic">→ pk_specializare</text>
+<text x="760" y="254" fill="#8B1E3F" font-style="italic">→ pk_an_studiu</text>
+<text x="760" y="272" fill="#1E1E1E">semestru, credite</text>
+<text x="760" y="290" fill="#1E1E1E">tip_disciplina (OB/OP/FC)</text>
+</g>
+<g><rect x="20" y="380" width="200" height="146" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="20" y="380" width="200" height="26" rx="6" fill="#1F3864"/><rect x="20" y="400" width="200" height="6" fill="#1F3864"/>
+<text x="30" y="398" fill="#ffffff" font-weight="bold" font-size="13.5">studenti</text>
+<text x="30" y="422" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_student</text>
+<text x="30" y="440" fill="#1E1E1E">nume_student</text>
+<text x="30" y="458" fill="#1E1E1E">prenume_student</text>
+<text x="30" y="476" fill="#1E1E1E">nr_matricol</text>
+<text x="30" y="494" fill="#1E1E1E">data_nasterii</text>
+<text x="30" y="512" fill="#1E1E1E">email</text>
+</g>
+<g><rect x="270" y="380" width="200" height="110" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="270" y="380" width="200" height="26" rx="6" fill="#1F3864"/><rect x="270" y="400" width="200" height="6" fill="#1F3864"/>
+<text x="280" y="398" fill="#ffffff" font-weight="bold" font-size="13.5">studenti_grupe</text>
+<text x="280" y="422" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_student_grupa</text>
+<text x="280" y="440" fill="#8B1E3F" font-style="italic">→ pk_student</text>
+<text x="280" y="458" fill="#8B1E3F" font-style="italic">→ pk_grupa</text>
+<text x="280" y="476" fill="#8B1E3F" font-style="italic">→ pk_an_universitar</text>
+</g>
+<g><rect x="750" y="380" width="200" height="128" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="750" y="380" width="200" height="26" rx="6" fill="#1F3864"/><rect x="750" y="400" width="200" height="6" fill="#1F3864"/>
+<text x="760" y="398" fill="#ffffff" font-weight="bold" font-size="13.5">note</text>
+<text x="760" y="422" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_nota</text>
+<text x="760" y="440" fill="#8B1E3F" font-style="italic">→ pk_student_grupa</text>
+<text x="760" y="458" fill="#8B1E3F" font-style="italic">→ pk_disciplina</text>
+<text x="760" y="476" fill="#1E1E1E">nota (1..10)</text>
+<text x="760" y="494" fill="#1E1E1E">data_examen</text>
+</g>
+<g><rect x="520" y="520" width="200" height="110" rx="6" fill="#F6F8FA" stroke="#2F5496" stroke-width="1.4"/>
+<rect x="520" y="520" width="200" height="26" rx="6" fill="#1F3864"/><rect x="520" y="540" width="200" height="6" fill="#1F3864"/>
+<text x="530" y="538" fill="#ffffff" font-weight="bold" font-size="13.5">ani_universitari</text>
+<text x="530" y="562" fill="#1E1E1E" font-weight="bold" text-decoration="underline">pk_an_universitar</text>
+<text x="530" y="580" fill="#1E1E1E">cod_an_universitar</text>
+<text x="530" y="598" fill="#1E1E1E">data_inceput</text>
+<text x="530" y="616" fill="#1E1E1E">data_sfarsit</text>
+</g>
+<text x="20" y="662" fill="#555" font-size="12.5">Cheia primară este subliniată; „→ coloană” este o cheie străină (săgeata arată tabela părinte).</text>
+<text x="20" y="682" fill="#555" font-size="12.5">Un student are câte o înscriere (studenti_grupe) în fiecare an universitar; notele aparțin înscrierii, nu direct studentului.</text>
+</svg>
