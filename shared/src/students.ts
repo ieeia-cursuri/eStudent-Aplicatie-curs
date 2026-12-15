@@ -60,3 +60,14 @@ export interface Enrollment {
 export interface StudentDetail extends Student {
   studenti_grupe: Enrollment[];
 }
+
+// Capitolul 5: datele trimise la crearea unui student (POST /api/studenti).
+// Fara cheie (o da baza de date); campurile care pot lipsi sunt optionale.
+// La modificare (PATCH) se trimit doar campurile schimbate: Partial<StudentInput>.
+export interface StudentInput {
+  nume_student: string;
+  prenume_student: string;
+  nr_matricol?: number | null;
+  data_nasterii?: string | null;
+  email?: string | null;
+}

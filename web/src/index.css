@@ -338,3 +338,62 @@ button:disabled {
 .an .tabel th:first-child {
   width: 46%;
 }
+
+/* formulare (capitolul 5) */
+.titlu-pagina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* o legatura care arata ca un buton */
+a.buton {
+  padding: 8px 14px;
+  border: 1px solid var(--albastru-deschis);
+  border-radius: 6px;
+  background: var(--albastru-deschis);
+  color: #fff;
+  text-decoration: none;
+}
+
+a.buton.secundar {
+  background: #fff;
+  color: var(--albastru-deschis);
+}
+
+.formular {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+  padding: 20px 24px;
+  border: 1px solid var(--bordura);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.formular label {
+  display: grid;
+  gap: 4px;
+  color: var(--text-slab);
+  font-size: 14px;
+}
+
+.formular input {
+  padding: 8px 10px;
+  border: 1px solid var(--bordura);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+}
+
+.formular .butoane {
+  display: flex;
+  gap: 8px;
+}
+
+ul.eroare {
+  max-width: 460px;
+  margin: 0 0 14px;
+  padding-left: 32px;
+}
