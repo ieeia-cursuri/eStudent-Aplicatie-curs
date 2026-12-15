@@ -17,8 +17,10 @@ export type {
   EnrolStudents,
   EnrolStudentsResult,
   Grade,
+  GradeBucket,
   GradeEntry,
   Group,
+  GroupReport,
   Page,
   SaveGrades,
   SaveGradesResult,
@@ -138,3 +140,4 @@ export function signIn(nume_utilizator: string, parola: string): Promise<Session
   const data: SignIn = { nume_utilizator, parola }
   return sendJson<Session>('POST', '/api/autentificare', data)
 }
+

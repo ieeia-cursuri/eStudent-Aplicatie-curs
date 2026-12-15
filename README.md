@@ -60,6 +60,7 @@ npm run dev -w web             # interfața: http://localhost:5173
 | [`etapa-08`](docs/08-inscrieri.md) | Înscrierea în anul universitar nou |
 | [`etapa-09`](docs/09-autentificare.md) | Autentificarea |
 | [`etapa-10`](docs/10-roluri.md) | Rolurile: secretariat, profesor, student |
+| [`etapa-11`](docs/11-rapoarte.md) | Rapoarte și grafice |
 
 ## Documentul Word
 
