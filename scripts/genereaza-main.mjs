@@ -74,7 +74,8 @@ function readCommit(sha) {
 function cleanTree(sha) {
   const env = { GIT_INDEX_FILE: INDEX };
   git(['read-tree', sha], { env });
-  git(['rm', '-r', '--cached', '-q', '--ignore-unmatch', '--', ...WORK_PATHS], { env });
+  // -f: indexul temporar difera de folderul de lucru si de HEAD; --cached nu atinge fisierele din folder
+  git(['rm', '-r', '--cached', '-f', '-q', '--ignore-unmatch', '--', ...WORK_PATHS], { env });
   let readme = '';
   try {
     readme = git(['rev-parse', '--verify', '-q', `${sha}:${STUDENT_README}`]);
