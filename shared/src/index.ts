@@ -3,3 +3,4 @@
 // Se importa numai cu `import type`, deci dispar la compilare si nu ajung in codul rulat.
 export type * from './status.js';
 export type * from './faculty.js';
+export type * from './students.js';

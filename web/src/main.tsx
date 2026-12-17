@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 
 import type { ServerStatus } from '@estudent/shared'
+import { BrowserRouter } from 'react-router/internal/react-server-client'
 
 // Inainte de prima afisare intrebam serverul cum se simte (GET /api/stare, prin proxy-ul Vite).
 // Daca serverul nu raspunde, status ramane null, iar pagina spune asta.
@@ -13,6 +14,8 @@ const status = await fetch('/api/stare')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App status={status} />
+    <BrowserRouter>
+      <App status={status} />
+    </BrowserRouter>
   </StrictMode>,
 )
