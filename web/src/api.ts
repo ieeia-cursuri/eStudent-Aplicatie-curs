@@ -2,7 +2,7 @@
 
 // Tipurile datelor primite de la server sunt in shared/ (aceleasi pentru server si interfata);
 // le dam mai departe paginilor de aici, impreuna cu functiile de acces la server.
-export type { Domain, Group, Page, Specialization, StudentRow } from '@estudent/shared'
+export type { Domain, Group, Page, Specialization, StudentRow, StudentDetail } from '@estudent/shared'
 
 // Cere de la server un raspuns JSON. <T> este tipul asteptat al raspunsului.
 // Un raspuns cu cod de eroare (4xx, 5xx) devine o exceptie, cu un mesaj clar.
