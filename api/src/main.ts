@@ -1,11 +1,15 @@
+import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { configureApp } from './configure-app.js';
 
+// Punctul de pornire al serverului.
+// 'dotenv/config' citeste fisierul .env (DATABASE_URL) inainte de orice alt cod.
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   configureApp(app);
-  await app.listen(process.env.PORT ?? 3000);
-  console.log(`Serverul API ruleaza la adresa: http://localhost:${process.env.PORT ?? 3000}/api`);
+  const port = process.env.PORT ?? 3000;
+  await app.listen(port);
+  console.log(`Serverul eStudent asculta pe http://localhost:${port}/api`);
 }
 await bootstrap();
