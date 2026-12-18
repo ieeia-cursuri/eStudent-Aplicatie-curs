@@ -35,15 +35,20 @@ export function StudentPage() {
       {!student && !error && <p className="info">Se încarcă fișa studentului...</p>}
       {student && (
         <>
-          <h1>
-            {student.nume_student} {student.prenume_student}
-          </h1>
+          <div className="titlu-pagina">
+            <h1>
+              {student.nume_student} {student.prenume_student}
+            </h1>
+            <Link className="buton secundar" to={`/studenti/${student.pk_student}/modifica`}>
+              Modifică datele
+            </Link>
+          </div>
           <StudentInfo student={student} />
           <h2 className="sectiune">Situația școlară</h2>
           {student.studenti_grupe.length === 0 && (
             <p className="info">Studentul nu a fost înscris în niciun an universitar.</p>
           )}
-          {student.studenti_grupe.map((e: any) => (
+          {student.studenti_grupe.map((e) => (
             <EnrollmentCard key={e.pk_student_grupa} enrollment={e} />
           ))}
         </>
